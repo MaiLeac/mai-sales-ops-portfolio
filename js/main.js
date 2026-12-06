@@ -46,38 +46,41 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  // 3. Biểu đồ Hero (Apache ECharts Light Theme)
+  // 3. Biểu đồ Hero (Apache ECharts Swiss Editorial Palette + Font Sync)
+  const FONT_VI = '"Be Vietnam Pro", system-ui, sans-serif';
   const heroChartDom = document.getElementById('heroChart');
   let heroChart = null;
   if (heroChartDom && window.echarts) {
     heroChart = window.echarts.init(heroChartDom);
     const heroOption = {
+      textStyle: { fontFamily: FONT_VI },
       animation: !reducedMotion,
-      animationDuration: 1100,
+      animationDuration: 1000,
       animationEasing: 'cubicOut',
       tooltip: {
         trigger: 'axis',
         backgroundColor: '#ffffff',
-        borderColor: '#cbd5e1',
+        borderColor: '#d4d4d8',
         borderWidth: 1,
-        textStyle: { color: '#0f172a', fontFamily: 'JetBrains Mono, monospace', fontSize: 11.5 },
+        textStyle: { color: '#111111', fontFamily: FONT_VI, fontSize: 11.5 },
       },
       grid: { top: 20, left: 42, right: 32, bottom: 28 },
       xAxis: {
         type: 'category',
         boundaryGap: false,
         data: ['Thô', 'Làm sạch', 'Lọc trùng', 'Hợp lệ', 'XLOOKUP', 'Báo cáo'],
-        axisLine: { lineStyle: { color: '#cbd5e1' } },
-        axisLabel: { color: '#475569', fontFamily: 'Be Vietnam Pro, sans-serif', fontSize: 11.5 },
+        axisLine: { lineStyle: { color: '#d4d4d8' } },
+        axisTick: { show: false },
+        axisLabel: { color: '#52525b', fontFamily: FONT_VI, fontSize: 11.5 },
       },
       yAxis: {
         type: 'value',
         min: 0,
         max: 100,
-        splitLine: { lineStyle: { color: '#e2e8f0' } },
+        splitLine: { lineStyle: { color: '#ecece9' } },
         axisLabel: {
-          color: '#64748b',
-          fontFamily: 'JetBrains Mono, monospace',
+          color: '#71717a',
+          fontFamily: FONT_VI,
           fontSize: 10.5,
           formatter: '{value}%',
         },
@@ -86,32 +89,35 @@ document.addEventListener('DOMContentLoaded', () => {
         {
           name: 'Độ sạch dữ liệu (Mẫu)',
           type: 'line',
-          smooth: 0.35,
+          smooth: 0.25,
           symbol: 'circle',
-          symbolSize: 7,
+          symbolSize: 6,
           data: [45, 60, 72, 83, 94, 100],
-          lineStyle: { width: 2.5, color: '#059669' },
-          itemStyle: { color: '#059669', borderColor: '#ffffff', borderWidth: 2 },
+          lineStyle: { width: 2.2, color: '#166534' },
+          itemStyle: { color: '#166534', borderColor: '#ffffff', borderWidth: 2 },
           areaStyle: {
             color: new window.echarts.graphic.LinearGradient(0, 0, 0, 1, [
-              { offset: 0, color: 'rgba(5, 150, 105, 0.22)' },
-              { offset: 1, color: 'rgba(5, 150, 105, 0.02)' },
+              { offset: 0, color: 'rgba(22, 101, 52, 0.12)' },
+              { offset: 1, color: 'rgba(22, 101, 52, 0.00)' },
             ]),
           },
         },
         {
           name: 'Tỷ lệ lỗi chưa xử lý (%)',
           type: 'line',
-          smooth: 0.35,
-          symbol: 'diamond',
-          symbolSize: 6,
+          smooth: 0.25,
+          symbol: 'circle',
+          symbolSize: 5,
           data: [55, 40, 28, 17, 6, 0],
-          lineStyle: { width: 2, type: 'dashed', color: '#2563eb' },
-          itemStyle: { color: '#2563eb' },
+          lineStyle: { width: 1.8, type: 'dashed', color: '#71717a' },
+          itemStyle: { color: '#71717a' },
         },
       ],
     };
     heroChart.setOption(heroOption);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => heroChart.setOption(heroOption));
+    }
     window.addEventListener('resize', () => heroChart.resize());
   }
 

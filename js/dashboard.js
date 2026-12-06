@@ -38,6 +38,7 @@ window.initDashboard = function initDashboard(initialRows) {
     issueChartDom: document.getElementById('dashIssueChart'),
   };
 
+  const FONT_VI = '"Be Vietnam Pro", system-ui, sans-serif';
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const mainChart = window.echarts ? window.echarts.init(els.mainChartDom) : null;
   const issueChart = window.echarts ? window.echarts.init(els.issueChartDom) : null;
@@ -117,16 +118,16 @@ window.initDashboard = function initDashboard(initialRows) {
         name: 'Đơn hợp lệ ($)',
         type: 'bar',
         stack: 'current',
-        barMaxWidth: 40,
-        itemStyle: { color: '#059669', borderRadius: [0, 0, 2, 2] },
+        barMaxWidth: 34,
+        itemStyle: { color: '#166534', borderRadius: [0, 0, 1, 1] },
         data: cleanSeries,
       },
       {
         name: 'Đơn cần đối soát ($)',
         type: 'bar',
         stack: 'current',
-        barMaxWidth: 40,
-        itemStyle: { color: '#e11d48', borderRadius: [4, 4, 0, 0] },
+        barMaxWidth: 34,
+        itemStyle: { color: '#d4d4d8', borderRadius: [2, 2, 0, 0] },
         data: holdSeries,
       },
     ];
@@ -135,44 +136,47 @@ window.initDashboard = function initDashboard(initialRows) {
       series.push({
         name: 'Kỳ trước Q4/2025 ($)',
         type: 'line',
-        smooth: true,
+        smooth: false,
         symbol: 'circle',
-        symbolSize: 8,
-        lineStyle: { width: 2.5, type: 'dashed', color: '#2563eb' },
-        itemStyle: { color: '#2563eb' },
+        symbolSize: 7,
+        lineStyle: { width: 2, type: 'dashed', color: '#18181b' },
+        itemStyle: { color: '#18181b' },
         data: priorSeries,
       });
     }
 
     mainChart.setOption({
+      textStyle: { fontFamily: FONT_VI },
       animation: !reducedMotion,
-      animationDuration: 650,
+      animationDuration: 600,
       tooltip: {
         trigger: 'axis',
         backgroundColor: '#ffffff',
-        borderColor: '#cbd5e1',
+        borderColor: '#d4d4d8',
         borderWidth: 1,
-        textStyle: { color: '#0f172a', fontFamily: 'JetBrains Mono, monospace', fontSize: 12 },
+        textStyle: { color: '#111111', fontFamily: FONT_VI, fontSize: 12 },
       },
       legend: {
         bottom: 0,
-        textStyle: { color: '#475569', fontSize: 11.5 },
+        itemGap: 18,
+        textStyle: { color: '#52525b', fontFamily: FONT_VI, fontSize: 11.5 },
         itemWidth: 12,
         itemHeight: 8,
       },
-      grid: { top: 22, left: 56, right: 18, bottom: 42 },
+      grid: { top: 20, left: 54, right: 16, bottom: 40 },
       xAxis: {
         type: 'category',
         data: labels,
-        axisLine: { lineStyle: { color: '#cbd5e1' } },
-        axisLabel: { color: '#334155', fontFamily: 'Be Vietnam Pro, sans-serif', fontSize: 12 },
+        axisLine: { lineStyle: { color: '#d4d4d8' } },
+        axisTick: { show: false },
+        axisLabel: { color: '#27272a', fontFamily: FONT_VI, fontSize: 12 },
       },
       yAxis: {
         type: 'value',
-        splitLine: { lineStyle: { color: '#e2e8f0' } },
+        splitLine: { lineStyle: { color: '#f4f4f5' } },
         axisLabel: {
-          color: '#64748b',
-          fontFamily: 'JetBrains Mono, monospace',
+          color: '#71717a',
+          fontFamily: FONT_VI,
           fontSize: 11,
           formatter: v => '$' + (v / 1000).toFixed(0) + 'k',
         },
@@ -184,12 +188,12 @@ window.initDashboard = function initDashboard(initialRows) {
   function renderIssueChart(baseRows) {
     if (!issueChart) return;
     const buckets = [
-      { key: 'CLEAN', label: 'Hợp lệ', color: '#059669' },
-      { key: 'PRICE_MISMATCH', label: 'Lệch đơn giá', color: '#e11d48' },
-      { key: 'DUPLICATE_PO', label: 'Trùng mã PO', color: '#f43f5e' },
-      { key: 'MISSING_FIELD', label: 'Thiếu dữ liệu', color: '#d97706' },
-      { key: 'FORMAT_NOISE', label: 'Lỗi định dạng', color: '#2563eb' },
-      { key: 'SKU_NOT_FOUND', label: 'Thiếu mã SKU', color: '#7c3aed' },
+      { key: 'CLEAN', label: 'Hợp lệ', color: '#166534' },
+      { key: 'PRICE_MISMATCH', label: 'Lệch đơn giá', color: '#b91c1c' },
+      { key: 'DUPLICATE_PO', label: 'Trùng mã PO', color: '#27272a' },
+      { key: 'MISSING_FIELD', label: 'Thiếu dữ liệu', color: '#52525b' },
+      { key: 'FORMAT_NOISE', label: 'Lỗi định dạng', color: '#71717a' },
+      { key: 'SKU_NOT_FOUND', label: 'Thiếu mã SKU', color: '#a1a1aa' },
     ];
 
     const counts = buckets.map(b => {
@@ -198,22 +202,23 @@ window.initDashboard = function initDashboard(initialRows) {
     }).filter(b => b.value > 0);
 
     issueChart.setOption({
+      textStyle: { fontFamily: FONT_VI },
       animation: !reducedMotion,
-      animationDuration: 600,
+      animationDuration: 550,
       tooltip: {
         trigger: 'axis',
         axisPointer: { type: 'shadow' },
         backgroundColor: '#ffffff',
-        borderColor: '#cbd5e1',
+        borderColor: '#d4d4d8',
         borderWidth: 1,
-        textStyle: { color: '#0f172a', fontFamily: 'JetBrains Mono, monospace', fontSize: 12 },
+        textStyle: { color: '#111111', fontFamily: FONT_VI, fontSize: 12 },
       },
-      grid: { top: 14, left: 108, right: 32, bottom: 24 },
+      grid: { top: 12, left: 108, right: 32, bottom: 24 },
       xAxis: {
         type: 'value',
         minInterval: 1,
-        splitLine: { lineStyle: { color: '#e2e8f0' } },
-        axisLabel: { color: '#64748b', fontFamily: 'JetBrains Mono, monospace', fontSize: 11 },
+        splitLine: { lineStyle: { color: '#f4f4f5' } },
+        axisLabel: { color: '#71717a', fontFamily: FONT_VI, fontSize: 11 },
       },
       yAxis: {
         type: 'category',
@@ -221,24 +226,24 @@ window.initDashboard = function initDashboard(initialRows) {
         data: counts.map(c => c.label),
         axisLine: { show: false },
         axisTick: { show: false },
-        axisLabel: { color: '#334155', fontSize: 12 },
+        axisLabel: { color: '#27272a', fontFamily: FONT_VI, fontSize: 12 },
       },
       series: [{
         name: 'Số đơn',
         type: 'bar',
-        barMaxWidth: 22,
+        barMaxWidth: 18,
         label: {
           show: true,
           position: 'right',
-          color: '#0f172a',
-          fontFamily: 'JetBrains Mono, monospace',
+          color: '#111111',
+          fontFamily: FONT_VI,
           fontSize: 11.5,
           fontWeight: 600,
         },
         data: counts.map(c => ({
           value: c.value,
           issueKey: c.key,
-          itemStyle: { color: c.color, borderRadius: [0, 4, 4, 0] },
+          itemStyle: { color: c.color, borderRadius: [0, 2, 2, 0] },
         })),
       }],
     }, true);
@@ -355,6 +360,10 @@ window.initDashboard = function initDashboard(initialRows) {
   });
 
   render();
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => render());
+  }
 
   return {
     updateRows(newRows) {
