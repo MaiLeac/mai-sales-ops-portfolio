@@ -1,8 +1,15 @@
-# Lê Thị Thanh Mai — Sales Admin & Business Operations Portfolio
+# Lê Thị Thanh Mai — Sales Operations & Business Control Portfolio
 
-Executive portfolio & downloadable Excel / ISO templates for **Sales Admin, Business Operations, Data Control, and Purchasing Admin** roles in Hanoi.
+Reference-driven Sales Operations portfolio demonstrating practical business-case execution across:
+1. **Sales Performance & KPI Intelligence** (`templates/01_Sales_KPI_Performance_Workbook.xlsx`)
+2. **Customer Master Data & Territory Governance** (`templates/02_Customer_Master_Data_&_Territory_Workbook.xlsx`)
+3. **Sales Administration & ISO-Style Document Control** (`templates/03_Sales_Document_Control_Register.xlsx`)
+4. **Purchasing & Three-Vendor Comparison** (`templates/04_Vendor_Comparison_&_Purchasing_Tracker.xlsx`)
 
-## Included Templates (`templates/`)
-1. `01_Sales_KPI_&_Promotion_Dashboard_Template.xlsx` — Multi-sheet Sales KPI & Promotion Cost Dashboard with `SUMIFS`, `COUNTIFS`, conditional formatting, and native Excel chart (synthetic demo data).
-2. `02_ISO_Document_&_Customer_Master_Register.xlsx` — ISO 9001-style document register (`QT-KD`, `BM-KD`, `HD`) + Customer Master Data duplicate check (`COUNTIF`).
-3. `03_Purchasing_&_Gift_Supply_Tracker.xlsx` — 3-vendor quotation comparison (`MIN`, `IF`) and budget tracker for purchasing & client gifts.
+## References & Licenses
+- Portfolio IA adapted from `JamieChristian22/business-analyst-portfolio` (MIT License)
+- Dashboard UI system adapted from `TailAdmin/tailadmin-free-tailwind-dashboard-template` (MIT License)
+- Variance & territory reporting structure adapted from Microsoft Power BI Samples (`sample-retail-analysis`)
+- Order control rules & GRC risk mapping reused from `MaiLeac/order-operations-control-system`
+
+> **Synthetic Data Notice:** All interactive case-study tables, charts, and downloadable Excel sample records use clearly labeled synthetic demonstration data. Employment history reflects verified roles at Xometry, Cennos, and Sisan.

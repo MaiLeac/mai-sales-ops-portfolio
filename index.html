@@ -3,261 +3,522 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lê Thị Thanh Mai — Sales Admin & Business Operations Portfolio</title>
+  <title>Lê Thị Thanh Mai — Sales Operations &amp; Business Control Portfolio</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    html { scroll-behavior: smooth; }
   </style>
 </head>
-<body class="bg-white text-zinc-900 antialiased max-w-4xl mx-auto px-6 py-14">
+<body class="bg-slate-50 text-slate-900 antialiased">
 
-  <!-- Header / Executive Summary -->
-  <header class="mb-10 pb-8 border-b border-zinc-200">
-    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-      <div>
-        <span class="inline-block text-xs font-semibold uppercase tracking-wider text-blue-700 bg-blue-50 px-2.5 py-1 rounded mb-2">
-          Sales Admin · Business Operations · Data &amp; Order Control
-        </span>
-        <h1 class="text-3xl font-bold tracking-tight text-zinc-900">Lê Thị Thanh Mai</h1>
-        <p class="text-zinc-600 mt-1 text-sm">
-          Hà Nội · Cử nhân Kế toán (Học viện Tài chính) · Gần 5 năm kinh nghiệm Dữ liệu, Đơn hàng B2B &amp; Vận hành
-        </p>
+  <!-- Sticky Top Navigation (Reference: JamieChristian22 BA Portfolio + TailAdmin Header) -->
+  <nav class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-5xl mx-auto px-5 h-14 flex items-center justify-between gap-4">
+      <a href="#overview" class="font-bold text-sm tracking-tight text-slate-900 whitespace-nowrap">Lê Thị Thanh Mai <span class="text-blue-700 font-semibold">· Sales Ops</span></a>
+      <div class="hidden md:flex items-center gap-5 text-xs font-medium text-slate-600">
+        <a href="#kpi-case" class="hover:text-slate-900">1. KPI Intelligence</a>
+        <a href="#master-data-case" class="hover:text-slate-900">2. Customer &amp; Territory</a>
+        <a href="#doc-control-case" class="hover:text-slate-900">3. Docs &amp; ISO Control</a>
+        <a href="#purchasing-case" class="hover:text-slate-900">4. Purchasing</a>
+        <a href="#verified-experience" class="hover:text-slate-900">Verified Experience</a>
+        <a href="#references" class="hover:text-slate-900">References</a>
       </div>
-      <div class="text-sm text-zinc-600 space-y-1 sm:text-right">
-        <div><strong>Điện thoại:</strong> (+84) 847 759 130</div>
-        <div><strong>Email:</strong> <a href="mailto:lethanhmaicombo@gmail.com" class="text-blue-700 underline underline-offset-4">lethanhmaicombo@gmail.com</a></div>
-        <div><strong>GitHub:</strong> <a href="https://github.com/MaiLeac" target="_blank" class="text-blue-700 underline underline-offset-4">github.com/MaiLeac</a></div>
-      </div>
+      <a href="mailto:lethanhmaicombo@gmail.com" class="text-xs font-semibold bg-slate-900 text-white px-3 py-1.5 rounded-md hover:bg-slate-700 whitespace-nowrap">Liên hệ</a>
     </div>
-    <p class="text-zinc-700 text-sm mt-5 leading-relaxed">
-      Chuyên sâu về <strong>kiểm soát dữ liệu, đối soát đơn hàng/chứng từ B2B, theo dõi KPI &amp; chi phí bán hàng</strong> và <strong>lưu trữ hồ sơ khoa học theo quy chuẩn</strong>. Thành thạo Microsoft Excel (XLOOKUP, VLOOKUP, SUMIFS, COUNTIFS, PivotTable), Salesforce CRM, ERP nội bộ, đồng thời ứng dụng AI để tự động hóa biểu mẫu, chuẩn hóa quy trình và kiểm tra sai lệch số liệu nhanh chóng.
-    </p>
-  </header>
+  </nav>
 
-  <!-- Impact & Core Capabilities -->
-  <section class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-12 p-5 bg-zinc-50 rounded-xl border border-zinc-200">
-    <div>
-      <p class="text-2xl font-bold tracking-tight text-zinc-900">~5 Năm</p>
-      <p class="text-xs text-zinc-500 mt-1">Kinh nghiệm Data, Đơn hàng B2B &amp; Vận hành</p>
-    </div>
-    <div>
-      <p class="text-2xl font-bold tracking-tight text-zinc-900">Cử nhân</p>
-      <p class="text-xs text-zinc-500 mt-1">Kế toán — Học viện Tài chính (2018–2022)</p>
-    </div>
-    <div>
-      <p class="text-2xl font-bold tracking-tight text-zinc-900">CRM / ERP</p>
-      <p class="text-xs text-zinc-500 mt-1">Salesforce, Wayfair Partner, Excel Dashboard</p>
-    </div>
-    <div>
-      <p class="text-2xl font-bold tracking-tight text-zinc-900">ISO &amp; NCC</p>
-      <p class="text-xs text-zinc-500 mt-1">Lưu trữ hồ sơ chuẩn hóa &amp; Đàm phán mua sắm</p>
-    </div>
-  </section>
+  <main class="max-w-5xl mx-auto px-5 py-10 space-y-14">
 
-  <!-- Interactive Sales KPI Dashboard Demo -->
-  <section class="mb-14">
-    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
-      <div>
-        <h2 class="text-lg font-bold tracking-tight text-zinc-900">1. Demo Tương Tác: Dashboard Theo Dõi KPI Sales &amp; Chi Phí Khuyến Mại</h2>
-        <p class="text-xs text-zinc-500">Dữ liệu giả lập (Synthetic Demo Data) minh họa cách tổ chức báo cáo đo lường hiệu quả kinh doanh theo địa bàn &amp; kênh bán.</p>
-      </div>
-      <select id="channelFilter" onchange="renderDashboard()" class="text-xs border border-zinc-300 rounded px-2.5 py-1.5 bg-white text-zinc-800">
-        <option value="ALL">Tất cả kênh (OTC + Chuỗi + ETC)</option>
-        <option value="OTC">Kênh OTC (Nhà thuốc)</option>
-        <option value="Chuỗi">Kênh Chuỗi</option>
-        <option value="ETC">Kênh ETC (Phòng khám / BV)</option>
-      </select>
-    </div>
-
-    <div class="p-5 rounded-xl border border-zinc-200 bg-zinc-50/70">
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5" id="kpiCards"></div>
-      <div class="bg-white p-4 rounded-lg border border-zinc-200">
-        <canvas id="kpiChart" height="115"></canvas>
-      </div>
-    </div>
-  </section>
-
-  <!-- Downloadable Excel & ISO Templates -->
-  <section class="mb-14">
-    <h2 class="text-lg font-bold tracking-tight text-zinc-900 mb-2">2. Bộ Biểu Mẫu Excel &amp; Hồ Sơ ISO Sẵn Sàng Sử Dụng (.xlsx)</h2>
-    <p class="text-xs text-zinc-500 mb-5">Các file Excel mẫu được thiết kế sẵn công thức tự động (`SUMIFS`, `COUNTIFS`, `MIN`, `IF`, kiểm tra trùng mã) và biểu đồ trực quan — tải về dùng ngay.</p>
-
-    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-      <div class="p-4 rounded-xl border border-zinc-200 bg-white flex flex-col justify-between">
-        <div>
-          <span class="text-[11px] font-semibold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">4 Sheets · Native Chart</span>
-          <h3 class="font-semibold text-sm text-zinc-900 mt-2">Sales KPI &amp; Promotion Cost Dashboard</h3>
-          <p class="text-xs text-zinc-600 mt-1.5 leading-relaxed">
-            Tổng hợp doanh số thực đạt vs chỉ tiêu theo từng NVKD &amp; địa bàn (`SUMIFS`/`COUNTIFS`), cảnh báo màu đạt KPI và theo dõi tỷ lệ chi phí khuyến mại / doanh thu.
+    <!-- A. EXECUTIVE OVERVIEW -->
+    <section id="overview" class="bg-white border border-slate-200 rounded-xl p-7 shadow-sm">
+      <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-6">
+        <div class="max-w-2xl">
+          <p class="text-xs font-semibold uppercase tracking-wider text-blue-700 mb-2">Sales Operations · Sales Admin · Data &amp; Document Control (Hà Nội)</p>
+          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">Kiểm Soát Dữ Liệu Kinh Doanh, Quy Trình Đơn Hàng &amp; Vận Hành Bán Hàng</h1>
+          <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+            Portfolio này trình bày <strong>4 mẫu công việc tương tác &amp; file Excel vận hành thực tế</strong> (sử dụng dữ liệu giả lập có gắn nhãn rõ) để minh họa cách tổ chức dữ liệu khách hàng, đo lường KPI bán hàng, kiểm soát chứng từ theo quy chuẩn ISO-style và điều phối mua sắm — dựa trên nền tảng gần 5 năm làm việc thực tế với dữ liệu quy mô lớn (Cennos), đơn hàng B2B trên Salesforce/ERP (Xometry) và đào tạo Cử nhân Kế toán (Học viện Tài chính).
           </p>
         </div>
-        <a href="./templates/01_Sales_KPI_%26_Promotion_Dashboard_Template.xlsx" download class="mt-4 inline-block text-center text-xs font-semibold bg-zinc-900 text-white py-2 px-3 rounded hover:bg-zinc-700">
-          Tải file Excel (.xlsx)
+        <div class="text-xs text-slate-600 bg-slate-50 border border-slate-200 rounded-lg p-4 space-y-1.5 min-w-[230px]">
+          <div><strong class="text-slate-900">Ứng viên:</strong> Lê Thị Thanh Mai</div>
+          <div><strong class="text-slate-900">Khu vực:</strong> Hà Nội</div>
+          <div><strong class="text-slate-900">Điện thoại:</strong> (+84) 847 759 130</div>
+          <div><strong class="text-slate-900">Email:</strong> <a href="mailto:lethanhmaicombo@gmail.com" class="text-blue-700 underline">lethanhmaicombo@gmail.com</a></div>
+          <div><strong class="text-slate-900">GitHub:</strong> <a href="https://github.com/MaiLeac" target="_blank" class="text-blue-700 underline">github.com/MaiLeac</a></div>
+        </div>
+      </div>
+
+      <!-- Capability Map -->
+      <div class="mt-6 pt-6 border-t border-slate-200 grid grid-cols-1 sm:grid-cols-5 gap-3 text-xs">
+        <a href="#kpi-case" class="p-3 rounded-lg bg-slate-50 border border-slate-200 hover:border-blue-600 transition">
+          <div class="font-semibold text-slate-900">1. Sales KPI &amp; Báo cáo</div>
+          <div class="text-slate-500 mt-1">Target vs Actual, chênh lệch địa bàn, kiểm soát chi phí KM</div>
+        </a>
+        <a href="#master-data-case" class="p-3 rounded-lg bg-slate-50 border border-slate-200 hover:border-blue-600 transition">
+          <div class="font-semibold text-slate-900">2. Customer Master</div>
+          <div class="text-slate-500 mt-1">Mã KH duy nhất, lọc trùng, phân hạng &amp; điều chuyển địa bàn</div>
+        </a>
+        <a href="#doc-control-case" class="p-3 rounded-lg bg-slate-50 border border-slate-200 hover:border-blue-600 transition">
+          <div class="font-semibold text-slate-900">3. Hồ sơ &amp; ISO Control</div>
+          <div class="text-slate-500 mt-1">Báo giá, hợp đồng, phiên bản Rev &amp; chứng từ thanh toán</div>
+        </a>
+        <a href="#purchasing-case" class="p-3 rounded-lg bg-slate-50 border border-slate-200 hover:border-blue-600 transition">
+          <div class="font-semibold text-slate-900">4. Mua sắm &amp; NCC</div>
+          <div class="text-slate-500 mt-1">So sánh 3 báo giá, ngân sách, duyệt mua &amp; nghiệm thu</div>
+        </a>
+        <a href="#verified-experience" class="p-3 rounded-lg bg-slate-50 border border-slate-200 hover:border-blue-600 transition">
+          <div class="font-semibold text-slate-900">5. Kinh nghiệm kiểm chứng</div>
+          <div class="text-slate-500 mt-1">Xometry, Cennos, Sisan &amp; Order Ops Control System</div>
+        </a>
+      </div>
+    </section>
+
+    <!-- B. CASE STUDY 1: SALES PERFORMANCE & KPI INTELLIGENCE -->
+    <section id="kpi-case" class="bg-white border border-slate-200 rounded-xl p-7 shadow-sm space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-slate-200 pb-4">
+        <div>
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-blue-700 bg-blue-50 px-2 py-0.5 rounded">Case Study 01 · Synthetic Demo Data</span>
+          <h2 class="text-xl font-bold text-slate-900 mt-1.5">Sales Performance &amp; KPI Intelligence</h2>
+          <p class="text-xs text-slate-500 mt-0.5">Phân tích doanh số theo nhân viên, địa bàn, kênh bán; kiểm tra lỗi chứng từ và chuyển hóa số liệu thành hành động quản trị.</p>
+        </div>
+        <a href="./templates/01_Sales_KPI_Performance_Workbook.xlsx" download class="text-xs font-semibold bg-blue-700 text-white px-3.5 py-2 rounded-md hover:bg-blue-800 whitespace-nowrap">
+          Tải Workbook 01 (.xlsx)
         </a>
       </div>
 
-      <div class="p-4 rounded-xl border border-zinc-200 bg-white flex flex-col justify-between">
-        <div>
-          <span class="text-[11px] font-semibold uppercase tracking-wider text-blue-700 bg-blue-50 px-2 py-0.5 rounded">ISO 9001 Structure</span>
-          <h3 class="font-semibold text-sm text-zinc-900 mt-2">Danh Mục Hồ Sơ ISO &amp; Master Data KH</h3>
-          <p class="text-xs text-zinc-600 mt-1.5 leading-relaxed">
-            Chuẩn hóa mã tài liệu (`QT-KD-01`, `BM-KD-01`, `HD-26-001`), phiên bản `Rev`, vị trí lưu bản cứng/mềm, kèm sheet Master Data KH tự động cảnh báo trùng mã.
-          </p>
+      <!-- Interactive Controls -->
+      <div class="flex flex-wrap items-center gap-3">
+        <label class="text-xs font-medium text-slate-600">Lọc kênh bán:
+          <select id="kpiChannelFilter" onchange="renderKpiCase()" class="ml-1.5 text-xs border border-slate-300 rounded px-2.5 py-1.5 bg-white text-slate-900">
+            <option value="ALL">Tất cả kênh (OTC + Chuỗi + ETC)</option>
+            <option value="OTC">Kênh OTC (Nhà thuốc)</option>
+            <option value="Chuỗi">Kênh Chuỗi</option>
+            <option value="ETC">Kênh ETC (Phòng khám)</option>
+          </select>
+        </label>
+        <label class="text-xs font-medium text-slate-600">Chỉ tiêu cảnh báo:
+          <select id="kpiStatusFilter" onchange="renderKpiCase()" class="ml-1.5 text-xs border border-slate-300 rounded px-2.5 py-1.5 bg-white text-slate-900">
+            <option value="ALL">Tất cả trạng thái KPI</option>
+            <option value="RISK">Chỉ xem dưới ngưỡng (&lt; 85% KPI)</option>
+            <option value="PASS">Đạt / Vượt KPI (&gt;= 100%)</option>
+          </select>
+        </label>
+      </div>
+
+      <!-- KPI Cards -->
+      <div id="kpiSummaryCards" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+
+      <!-- Chart + Table Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <div class="lg:col-span-5 bg-slate-50 border border-slate-200 rounded-lg p-4">
+          <div class="text-xs font-semibold text-slate-700 mb-2">Chỉ Tiêu vs Thực Đạt (Triệu VND)</div>
+          <canvas id="kpiBarChart" height="220"></canvas>
         </div>
-        <a href="./templates/02_ISO_Document_%26_Customer_Master_Register.xlsx" download class="mt-4 inline-block text-center text-xs font-semibold bg-zinc-900 text-white py-2 px-3 rounded hover:bg-zinc-700">
-          Tải file Excel (.xlsx)
+        <div class="lg:col-span-7 overflow-x-auto border border-slate-200 rounded-lg">
+          <table class="w-full text-xs text-left">
+            <thead class="bg-slate-900 text-white">
+              <tr>
+                <th class="p-2.5">NV &amp; Địa Bàn</th>
+                <th class="p-2.5">Kênh</th>
+                <th class="p-2.5 text-right">Chỉ tiêu</th>
+                <th class="p-2.5 text-right">Thực đạt</th>
+                <th class="p-2.5 text-right">Tăng/Giảm T10</th>
+                <th class="p-2.5 text-right">% KPI</th>
+                <th class="p-2.5">Kiểm tra Data</th>
+              </tr>
+            </thead>
+            <tbody id="kpiRepTable" class="divide-y divide-slate-200 bg-white"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Management Reasoning Chain -->
+      <div class="bg-slate-50 border border-slate-200 rounded-lg p-5">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-900 mb-3">Chuỗi Phân Tích Ra Quyết Định (Observation → Analysis → Finding → Implication → Action)</h3>
+        <div class="grid grid-cols-1 md:grid-cols-5 gap-3 text-xs leading-relaxed">
+          <div class="bg-white p-3 rounded border border-slate-200">
+            <div class="font-semibold text-slate-900 mb-1">1. Observation</div>
+            <p class="text-slate-600">Địa bàn Long Biên (NV04) chỉ đạt <strong>65.7% KPI</strong> và Đông Anh (NV06) đạt <strong>71.7%</strong>, trong khi Cầu Giấy &amp; Đống Đa vượt 104%.</p>
+          </div>
+          <div class="bg-white p-3 rounded border border-slate-200">
+            <div class="font-semibold text-slate-900 mb-1">2. Analysis</div>
+            <p class="text-slate-600">Tách theo kênh cho thấy Long Biên hụt ở nhóm Nhà thuốc OTC mới mở và có <strong>1 đơn 95tr bị treo do thiếu biên bản</strong>.</p>
+          </div>
+          <div class="bg-white p-3 rounded border border-slate-200">
+            <div class="font-semibold text-slate-900 mb-1">3. Finding</div>
+            <p class="text-slate-600">Chi phí KM toàn team đang ở mức 4.5% doanh thu (trong ngưỡng), nhưng 2 địa bàn ngoại thành bị tắc ở khâu chứng từ &amp; độ phủ tuyến.</p>
+          </div>
+          <div class="bg-white p-3 rounded border border-slate-200">
+            <div class="font-semibold text-slate-900 mb-1">4. Business Implication</div>
+            <p class="text-slate-600">Nếu không bổ sung chứng từ kịp trước ngày 30, doanh số ghi nhận của NV04 bị hụt tiếp và sai lệch kỳ trả thưởng.</p>
+          </div>
+          <div class="bg-white p-3 rounded border border-slate-200">
+            <div class="font-semibold text-blue-700 mb-1">5. Recommended Action</div>
+            <p class="text-slate-600">Đôn đốc thu hồi biên bản đơn ORD-2605 trong 48h; đề xuất tách tuyến Gia Lâm – Long Biên để tăng tần suất chăm sóc điểm bán.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- C. CASE STUDY 2: CUSTOMER MASTER DATA & TERRITORY MANAGEMENT -->
+    <section id="master-data-case" class="bg-white border border-slate-200 rounded-xl p-7 shadow-sm space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-slate-200 pb-4">
+        <div>
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-blue-700 bg-blue-50 px-2 py-0.5 rounded">Case Study 02 · Synthetic Demo Data</span>
+          <h2 class="text-xl font-bold text-slate-900 mt-1.5">Customer Master Data &amp; Territory Governance</h2>
+          <p class="text-xs text-slate-500 mt-0.5">Chuẩn hóa mã khách hàng duy nhất, phát hiện bản ghi trùng/thiếu trường bắt buộc, phân hạng tín dụng và kiểm soát lịch sử điều chuyển địa bàn.</p>
+        </div>
+        <a href="./templates/02_Customer_Master_Data_%26_Territory_Workbook.xlsx" download class="text-xs font-semibold bg-blue-700 text-white px-3.5 py-2 rounded-md hover:bg-blue-800 whitespace-nowrap">
+          Tải Workbook 02 (.xlsx)
         </a>
       </div>
 
-      <div class="p-4 rounded-xl border border-zinc-200 bg-white flex flex-col justify-between">
-        <div>
-          <span class="text-[11px] font-semibold uppercase tracking-wider text-amber-700 bg-amber-50 px-2 py-0.5 rounded">Purchasing · 3 Quotes</span>
-          <h3 class="font-semibold text-sm text-zinc-900 mt-2">So Sánh Báo Giá NCC &amp; Mua Sắm CCDC</h3>
-          <p class="text-xs text-zinc-600 mt-1.5 leading-relaxed">
-            Đối chiếu 3 báo giá nhà cung cấp (`MIN`, `IF`), tự động chọn NCC giá tối ưu và tính tổng ngân sách mua sắm công cụ dụng cụ / quà tặng khách hàng.
-          </p>
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2 text-xs">
+          <button onclick="setMasterFilter('ALL')" id="btnMasterAll" class="px-3 py-1.5 rounded bg-slate-900 text-white font-medium">Tất cả bản ghi (6)</button>
+          <button onclick="setMasterFilter('ERROR')" id="btnMasterErr" class="px-3 py-1.5 rounded bg-slate-100 text-slate-700 font-medium hover:bg-slate-200">Chỉ xem Lỗi Data / Trùng mã (3)</button>
         </div>
-        <a href="./templates/03_Purchasing_%26_Gift_Supply_Tracker.xlsx" download class="mt-4 inline-block text-center text-xs font-semibold bg-zinc-900 text-white py-2 px-3 rounded hover:bg-zinc-700">
-          Tải file Excel (.xlsx)
+        <div class="text-xs text-slate-500">Quy tắc kiểm soát: Mã KH duy nhất · Bắt buộc MST &amp; SĐT · Phân quyền sửa đổi</div>
+      </div>
+
+      <div class="overflow-x-auto border border-slate-200 rounded-lg">
+        <table class="w-full text-xs text-left">
+          <thead class="bg-slate-900 text-white">
+            <tr>
+              <th class="p-2.5">Mã KH</th>
+              <th class="p-2.5">Tên Khách Hàng</th>
+              <th class="p-2.5">MST</th>
+              <th class="p-2.5">Kênh / Hạng</th>
+              <th class="p-2.5">Địa Bàn · NV</th>
+              <th class="p-2.5 text-right">Hạn mức CN</th>
+              <th class="p-2.5">Validation Rule</th>
+            </tr>
+          </thead>
+          <tbody id="masterDataTable" class="divide-y divide-slate-200 bg-white"></tbody>
+        </table>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+        <div class="p-4 rounded-lg bg-slate-50 border border-slate-200">
+          <div class="font-semibold text-slate-900 mb-1.5">Quy Tắc Quản Trị &amp; Bảo Mật Data</div>
+          <ul class="list-disc pl-4 space-y-1 text-slate-600">
+            <li>Chỉ Sales Admin được phép khởi tạo mã mới sau khi kiểm tra trùng MST/SĐT bằng `COUNTIF`.</li>
+            <li>Xuất danh sách khách hàng ra ngoài hệ thống bắt buộc có phê duyệt bằng văn bản của cấp quản lý/TGĐ.</li>
+            <li>Mọi thay đổi hạn mức công nợ hoặc phân vùng địa bàn phải lưu log người đề xuất và người duyệt.</li>
+          </ul>
+        </div>
+        <div class="p-4 rounded-lg bg-slate-50 border border-slate-200">
+          <div class="font-semibold text-slate-900 mb-1.5">Nhật Ký Điều Chuyển Địa Bàn (Change Log Mẫu)</div>
+          <div class="space-y-1.5 text-slate-600">
+            <div><strong>2026-11-15 · KH-LB01:</strong> Long Biên → Gia Lâm - Long Biên (Tối ưu tuyến giao hàng · Duyệt: Trưởng phòng KD)</div>
+            <div><strong>2026-11-20 · KH-NTL2:</strong> Cầu Giấy → Nam Từ Liêm (Tách địa bàn khi doanh số vượt 200tr · Duyệt: Trưởng phòng KD)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- D. CASE STUDY 3: SALES ADMINISTRATION & DOCUMENT CONTROL -->
+    <section id="doc-control-case" class="bg-white border border-slate-200 rounded-xl p-7 shadow-sm space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-slate-200 pb-4">
+        <div>
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-blue-700 bg-blue-50 px-2 py-0.5 rounded">Case Study 03 · ISO-Style Demo (Không phải chứng nhận ISO)</span>
+          <h2 class="text-xl font-bold text-slate-900 mt-1.5">Sales Administration &amp; ISO-Style Document Control</h2>
+          <p class="text-xs text-slate-500 mt-0.5">Kiểm soát vòng đời Báo giá, Hợp đồng, Chính sách CTKM, Hồ sơ thanh toán trả thưởng và cấu trúc lưu trữ bản cứng/bản mềm.</p>
+        </div>
+        <a href="./templates/03_Sales_Document_Control_Register.xlsx" download class="text-xs font-semibold bg-blue-700 text-white px-3.5 py-2 rounded-md hover:bg-blue-800 whitespace-nowrap">
+          Tải Workbook 03 (.xlsx)
         </a>
       </div>
-    </div>
-  </section>
 
-  <!-- Selected Case Studies & Real Experience -->
-  <section class="mb-14">
-    <h2 class="text-lg font-bold tracking-tight text-zinc-900 mb-5">3. Kinh Nghiệm Thực Tế &amp; Hệ Thống Đã Triển Khai</h2>
-    <div class="space-y-6">
-
-      <div class="border-l-2 border-zinc-900 pl-4">
-        <div class="flex flex-wrap justify-between items-baseline gap-2">
-          <h3 class="font-semibold text-zinc-900">Hỗ Trợ Kinh Doanh &amp; Đối Soát Đơn Hàng B2B — Xometry</h3>
-          <span class="text-xs font-medium text-zinc-500">12/2024 – 04/2026</span>
-        </div>
-        <p class="text-sm text-zinc-600 mt-1.5 leading-relaxed">
-          Tiếp nhận và đối chiếu hồ sơ PO của khách hàng B2B với bảng báo giá (đơn giá, số lượng, điều khoản thanh toán, quy cách) trên <strong>Salesforce CRM &amp; ERP</strong>. Phối hợp với Kế toán - Tài chính kiểm tra Billing Profile, hạn mức tín dụng, hóa đơn quá hạn và xử lý các trường hợp phát sinh phụ phí / điều chỉnh chứng từ.
-        </p>
-        <div class="flex flex-wrap gap-1.5 mt-2.5">
-          <span class="bg-zinc-100 text-zinc-700 text-xs px-2 py-0.5 rounded">Salesforce CRM</span>
-          <span class="bg-zinc-100 text-zinc-700 text-xs px-2 py-0.5 rounded">Đối soát PO &amp; Billing</span>
-          <span class="bg-zinc-100 text-zinc-700 text-xs px-2 py-0.5 rounded">Phối hợp Kế toán &amp; Kỹ thuật</span>
-        </div>
+      <!-- Document Lifecycle -->
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-xs text-center">
+        <div class="p-2.5 rounded bg-slate-50 border border-slate-200"><div class="font-bold text-slate-900">1. Khởi tạo</div><div class="text-slate-500">Gán mã &amp; Rev 01</div></div>
+        <div class="p-2.5 rounded bg-slate-50 border border-slate-200"><div class="font-bold text-slate-900">2. Rà soát</div><div class="text-slate-500">Kiểm tra giá &amp; điều khoản</div></div>
+        <div class="p-2.5 rounded bg-slate-50 border border-slate-200"><div class="font-bold text-slate-900">3. Phê duyệt</div><div class="text-slate-500">Trưởng bộ phận / BGĐ</div></div>
+        <div class="p-2.5 rounded bg-slate-50 border border-slate-200"><div class="font-bold text-slate-900">4. Lưu trữ</div><div class="text-slate-500">Tủ hồ sơ + Folder chuẩn</div></div>
+        <div class="p-2.5 rounded bg-slate-50 border border-slate-200"><div class="font-bold text-slate-900">5. Truy xuất</div><div class="text-slate-500">Đối chiếu thanh toán</div></div>
       </div>
 
-      <div class="border-l-2 border-zinc-300 pl-4 hover:border-zinc-900 transition-colors">
-        <div class="flex flex-wrap justify-between items-baseline gap-2">
-          <h3 class="font-semibold text-zinc-900">Quản Trị &amp; Làm Sạch Dữ Liệu Sản Phẩm Quy Mô Lớn — Cennos</h3>
-          <span class="text-xs font-medium text-zinc-500">05/2021 – 11/2024</span>
-        </div>
-        <p class="text-sm text-zinc-600 mt-1.5 leading-relaxed">
-          Quản lý danh mục SKU lớn cho sàn thương mại điện tử quốc tế qua Wayfair Partner Home. Chuẩn hóa thuộc tính, loại bỏ bản ghi trùng lặp và đối chiếu dữ liệu đa nguồn trên Excel bằng <strong>VLOOKUP/XLOOKUP, PivotTable, SUMIFS, COUNTIFS</strong> để đảm bảo tính đồng bộ và chính xác trước khi phát hành.
-        </p>
-        <div class="flex flex-wrap gap-1.5 mt-2.5">
-          <span class="bg-zinc-100 text-zinc-700 text-xs px-2 py-0.5 rounded">Excel XLOOKUP / Pivot</span>
-          <span class="bg-zinc-100 text-zinc-700 text-xs px-2 py-0.5 rounded">Master Data Hygiene</span>
-          <span class="bg-zinc-100 text-zinc-700 text-xs px-2 py-0.5 rounded">Kiểm soát sai lệch</span>
-        </div>
+      <div class="flex flex-wrap gap-2 text-xs">
+        <button onclick="renderDocTable('ALL')" id="docBtnAll" class="px-3 py-1.5 rounded bg-slate-900 text-white font-medium">Tất cả hồ sơ</button>
+        <button onclick="renderDocTable('SOP')" id="docBtnSop" class="px-3 py-1.5 rounded bg-slate-100 text-slate-700 font-medium hover:bg-slate-200">SOP &amp; Biểu mẫu</button>
+        <button onclick="renderDocTable('DEAL')" id="docBtnDeal" class="px-3 py-1.5 rounded bg-slate-100 text-slate-700 font-medium hover:bg-slate-200">Báo giá &amp; Hợp đồng</button>
+        <button onclick="renderDocTable('PAY')" id="docBtnPay" class="px-3 py-1.5 rounded bg-slate-100 text-slate-700 font-medium hover:bg-slate-200">Chứng từ Thanh toán</button>
       </div>
 
-      <div class="border-l-2 border-zinc-300 pl-4 hover:border-zinc-900 transition-colors">
-        <div class="flex flex-wrap justify-between items-baseline gap-2">
-          <h3 class="font-semibold text-zinc-900">Order Operations Control System (GitHub Portfolio Project)</h3>
-          <span class="text-xs font-medium text-zinc-500">2026 · Salesforce + n8n + Audit Log</span>
+      <div class="overflow-x-auto border border-slate-200 rounded-lg">
+        <table class="w-full text-xs text-left">
+          <thead class="bg-slate-900 text-white">
+            <tr>
+              <th class="p-2.5">Mã Tài Liệu</th>
+              <th class="p-2.5">Nội Dung / Tên Hồ Sơ</th>
+              <th class="p-2.5">Loại · Phiên Bản</th>
+              <th class="p-2.5">Vị Trí Lưu (Cứng / Mềm)</th>
+              <th class="p-2.5">Trạng Thái</th>
+            </tr>
+          </thead>
+          <tbody id="docControlTable" class="divide-y divide-slate-200 bg-white"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- E. CASE STUDY 4: PURCHASING & VENDOR MANAGEMENT -->
+    <section id="purchasing-case" class="bg-white border border-slate-200 rounded-xl p-7 shadow-sm space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-slate-200 pb-4">
+        <div>
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-blue-700 bg-blue-50 px-2 py-0.5 rounded">Case Study 04 · Synthetic Demo Data</span>
+          <h2 class="text-xl font-bold text-slate-900 mt-1.5">Purchasing &amp; Three-Vendor Comparison</h2>
+          <p class="text-xs text-slate-500 mt-0.5">Quy trình mua sắm CCDC &amp; quà tặng khách hàng: Yêu cầu mua (PR) → So sánh 3 báo giá → Duyệt ngân sách → Nghiệm thu &amp; Thanh toán.</p>
         </div>
-        <p class="text-sm text-zinc-600 mt-1.5 leading-relaxed">
-          Thiết kế quy trình kiểm soát đơn hàng B2B (Order-to-Cash) gồm 8 Business Rules (BR-01 → BR-08): tự động kiểm tra trùng PO, lệch giá so với bảng giá hợp đồng, thiếu trường bắt buộc và định tuyến ticket ngoại lệ theo SLA — giữ nguyên nguyên tắc <strong>Human-in-the-Loop</strong> cho mọi phê duyệt tài chính.
-        </p>
-        <div class="flex flex-wrap gap-1.5 mt-2.5">
-          <span class="bg-zinc-100 text-zinc-700 text-xs px-2 py-0.5 rounded">Process Mapping (SOP)</span>
-          <span class="bg-zinc-100 text-zinc-700 text-xs px-2 py-0.5 rounded">Data Dictionary &amp; SLA</span>
-          <span class="bg-zinc-100 text-zinc-700 text-xs px-2 py-0.5 rounded">GRC Risk Register</span>
-        </div>
+        <a href="./templates/04_Vendor_Comparison_%26_Purchasing_Tracker.xlsx" download class="text-xs font-semibold bg-blue-700 text-white px-3.5 py-2 rounded-md hover:bg-blue-800 whitespace-nowrap">
+          Tải Workbook 04 (.xlsx)
+        </a>
       </div>
 
-      <div class="border-l-2 border-zinc-300 pl-4 hover:border-zinc-900 transition-colors">
-        <div class="flex flex-wrap justify-between items-baseline gap-2">
-          <h3 class="font-semibold text-zinc-900">Kinh Nghiệm Mua Sắm Vật Tư &amp; Điều Phối Nhà Cung Cấp — Sisan</h3>
-          <span class="text-xs font-medium text-zinc-500">Vận hành &amp; Mua hàng thực tế</span>
-        </div>
-        <p class="text-sm text-zinc-600 mt-1.5 leading-relaxed">
-          Trực tiếp tìm kiếm nhà cung cấp, lấy &amp; so sánh báo giá, đặt mua vật tư/nội thất/sơn số lượng lớn, làm việc với đội thợ và theo dõi tiến độ giao nhận – nghiệm thu tại Sisan. Kinh nghiệm này áp dụng trực tiếp vào quy trình tìm NCC và cung ứng CCDC, quà tặng chăm sóc khách hàng.
-        </p>
+      <div class="flex flex-wrap items-center gap-3 text-xs">
+        <span class="font-medium text-slate-600">Tiêu chí ưu tiên đề xuất:</span>
+        <button onclick="renderVendorTable('PRICE')" id="vBtnPrice" class="px-3 py-1.5 rounded bg-slate-900 text-white font-medium">Tối ưu Đơn giá thấp nhất</button>
+        <button onclick="renderVendorTable('SPEED')" id="vBtnSpeed" class="px-3 py-1.5 rounded bg-slate-100 text-slate-700 font-medium hover:bg-slate-200">Ưu tiên Giao hàng nhanh (Lead Time)</button>
       </div>
 
-    </div>
-  </section>
+      <div class="overflow-x-auto border border-slate-200 rounded-lg">
+        <table class="w-full text-xs text-left">
+          <thead class="bg-slate-900 text-white">
+            <tr>
+              <th class="p-2.5">Hạng Mục (SL)</th>
+              <th class="p-2.5 text-right">NCC A</th>
+              <th class="p-2.5 text-right">NCC B</th>
+              <th class="p-2.5 text-right">NCC C</th>
+              <th class="p-2.5">Điều khoản &amp; Lead Time</th>
+              <th class="p-2.5 text-right">Thành tiền tối ưu</th>
+              <th class="p-2.5">Đề xuất &amp; Nghiệm thu</th>
+            </tr>
+          </thead>
+          <tbody id="vendorTable" class="divide-y divide-slate-200 bg-white"></tbody>
+        </table>
+      </div>
+    </section>
 
-  <!-- Toolkit -->
-  <section class="mb-10">
-    <h2 class="text-lg font-bold tracking-tight text-zinc-900 mb-3">4. Bộ Công Cụ &amp; Năng Lực Cốt Lõi</h2>
-    <div class="text-sm text-zinc-700 space-y-1.5 leading-relaxed">
-      <p><strong>Phân tích &amp; Báo cáo:</strong> Microsoft Excel (XLOOKUP, VLOOKUP, SUMIFS, COUNTIFS, PivotTable, Dashboard), PowerPoint, Google Sheets.</p>
-      <p><strong>Hệ thống &amp; Quy chuẩn:</strong> Salesforce CRM, ERP nội bộ, quy chuẩn đánh mã &amp; lưu trữ hồ sơ ISO 9001, kiểm soát bảo mật dữ liệu khách hàng.</p>
-      <p><strong>Nghiệp vụ Kế toán &amp; Chứng từ:</strong> Tốt nghiệp Cử nhân Kế toán (Học viện Tài chính), lập báo giá, hợp đồng, hồ sơ thanh toán khuyến mại / trả thưởng.</p>
-      <p><strong>Ứng dụng AI an toàn:</strong> Dùng ChatGPT, Claude, Antigravity để viết công thức Excel, chuẩn hóa biểu mẫu &amp; xây dựng công cụ hỗ trợ (tuyệt đối không đưa dữ liệu nội bộ lên AI công cộng).</p>
-    </div>
-  </section>
+    <!-- F. VERIFIED EXPERIENCE & REUSED ASSETS -->
+    <section id="verified-experience" class="bg-white border border-slate-200 rounded-xl p-7 shadow-sm space-y-5">
+      <div class="border-b border-slate-200 pb-4">
+        <span class="text-[11px] font-semibold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">Verified Background &amp; Reused Repository Assets</span>
+        <h2 class="text-xl font-bold text-slate-900 mt-1.5">Kinh Nghiệm Thực Tế Đã Kiểm Chứng &amp; Hệ Thống Liên Quan</h2>
+        <p class="text-xs text-slate-500 mt-0.5">Phân tách rõ giữa kinh nghiệm làm việc thực tế (trích xuất từ CV đã xác thực) và dự án cá nhân trên GitHub.</p>
+      </div>
 
-  <footer class="pt-6 border-t border-zinc-200 text-xs text-zinc-400 flex justify-between">
-    <span>© 2026 Lê Thị Thanh Mai — Sales Admin &amp; Business Operations Portfolio</span>
-    <span>Hà Nội, Việt Nam</span>
-  </footer>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs leading-relaxed">
+        <div class="p-4 rounded-lg border border-slate-200 bg-slate-50">
+          <div class="flex justify-between font-bold text-slate-900 mb-1">
+            <span>Xometry — Hỗ Trợ Kinh Doanh</span>
+            <span class="text-slate-500 font-medium">12/2024 – 04/2026</span>
+          </div>
+          <p class="text-slate-600"><strong>Bối cảnh &amp; Trách nhiệm:</strong> Tiếp nhận và đối soát PO khách hàng B2B với bảng báo giá (đơn giá, số lượng, điều khoản, quy cách) trên <strong>Salesforce CRM &amp; ERP</strong>. Phối hợp Kế toán - Tài chính &amp; Kỹ thuật kiểm tra Billing Profile, hạn mức tín dụng, hóa đơn quá hạn và xử lý sai lệch chi phí.</p>
+          <p class="text-slate-700 mt-2"><strong>Năng lực chuyển giao:</strong> Kiểm soát tính khớp đúng giữa báo giá – đơn hàng – chứng từ thanh toán và điều phối liên phòng ban.</p>
+        </div>
+
+        <div class="p-4 rounded-lg border border-slate-200 bg-slate-50">
+          <div class="flex justify-between font-bold text-slate-900 mb-1">
+            <span>Cennos — Quản Trị Dữ Liệu</span>
+            <span class="text-slate-500 font-medium">05/2021 – 11/2024</span>
+          </div>
+          <p class="text-slate-600"><strong>Bối cảnh &amp; Trách nhiệm:</strong> Quản trị, chuẩn hóa thuộc tính danh mục sản phẩm (SKU) lớn cho sàn TMĐT qua Wayfair Partner Home. Sử dụng <strong>VLOOKUP/XLOOKUP, PivotTable, SUM, IF, COUNTIFS</strong> để đối chiếu đa nguồn, lọc trùng và làm sạch dữ liệu trước khi đăng tải.</p>
+          <p class="text-slate-700 mt-2"><strong>Năng lực chuyển giao:</strong> Chuẩn hóa Customer Master Data, phát hiện bản ghi trùng và đảm bảo tính đồng bộ số liệu báo cáo.</p>
+        </div>
+
+        <div class="p-4 rounded-lg border border-slate-200 bg-slate-50">
+          <div class="flex justify-between font-bold text-slate-900 mb-1">
+            <span>Sisan — Operations &amp; Financial Admin</span>
+            <span class="text-slate-500 font-medium">02/2022 – 07/2025 · Hybrid</span>
+          </div>
+          <p class="text-slate-600"><strong>Bối cảnh &amp; Trách nhiệm (theo CV đã xác thực):</strong> Điều phối nhân sự nội bộ, kỹ thuật viên, nhà thầu và nhà cung cấp; theo dõi bảo trì cơ sở vật chất, hỗ trợ khách thuê, cập nhật sổ sách thu chi và chi phí vận hành.</p>
+          <p class="text-slate-700 mt-2"><strong>Năng lực chuyển giao:</strong> Làm việc với nhà cung cấp/đối tác, theo dõi chi phí và xử lý sự cố vận hành đa nhiệm.</p>
+        </div>
+
+        <div class="p-4 rounded-lg border border-slate-200 bg-slate-50">
+          <div class="flex justify-between font-bold text-slate-900 mb-1">
+            <span>Order Operations Control System (GitHub)</span>
+            <span class="text-slate-500 font-medium">Personal Project</span>
+          </div>
+          <p class="text-slate-600"><strong>Tài nguyên tái sử dụng:</strong> Bộ quy tắc kiểm soát 8 Business Rules (<code class="bg-white px-1 border rounded">docs/business-requirements.md</code>), Data Dictionary (<code class="bg-white px-1 border rounded">docs/data-dictionary.md</code>) và GRC Risk Register (<code class="bg-white px-1 border rounded">risk/risk-register.md</code>) với nguyên tắc Human-in-the-Loop cho phê duyệt tài chính.</p>
+          <p class="text-slate-700 mt-2"><a href="https://github.com/MaiLeac/order-operations-control-system" target="_blank" class="text-blue-700 underline">Xem repo gốc trên GitHub →</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- G. REFERENCES & ATTRIBUTION -->
+    <section id="references" class="text-xs text-slate-500 border-t border-slate-200 pt-6 space-y-2">
+      <div class="font-semibold text-slate-700">Reference Architecture &amp; Attribution</div>
+      <p>Thiết kế cấu trúc theo chuẩn case-study portfolio của <a href="https://github.com/JamieChristian22/business-analyst-portfolio" target="_blank" class="underline">JamieChristian22/business-analyst-portfolio</a> (MIT License), hệ thống giao diện dashboard từ <a href="https://github.com/TailAdmin/tailadmin-free-tailwind-dashboard-template" target="_blank" class="underline">TailAdmin</a> (MIT License), và khung phân tích biến động/địa bàn từ <a href="https://learn.microsoft.com/en-us/power-bi/create-reports/sample-retail-analysis" target="_blank" class="underline">Microsoft Power BI Retail &amp; Sales Samples</a>. Toàn bộ số liệu trong 4 Case Study tương tác &amp; 4 file Excel là dữ liệu giả lập (Synthetic Demo Data).</p>
+    </section>
+
+  </main>
 
   <script>
-    const ORDERS = [
-      { rep: 'NV01 - An (Hà Đông)', channel: 'OTC', target: 450, actual: 485, promo: 18 },
-      { rep: 'NV02 - Bình (Cầu Giấy)', channel: 'Chuỗi', target: 500, actual: 530, promo: 27 },
-      { rep: 'NV03 - Cường (Hoàn Kiếm)', channel: 'ETC', target: 420, actual: 450, promo: 19 },
-      { rep: 'NV04 - Dung (Long Biên)', channel: 'OTC', target: 350, actual: 230, promo: 9 },
-      { rep: 'NV05 - Em (Đống Đa)', channel: 'Chuỗi', target: 480, actual: 500, promo: 22 },
-      { rep: 'NV06 - Hà (Đông Anh)', channel: 'OTC', target: 300, actual: 215, promo: 8 }
+    // --- CASE STUDY 1: SALES KPI DATA (SYNTHETIC) ---
+    const KPI_DATA = [
+      { code: 'NV01', rep: 'Nguyễn Văn An', area: 'Hà Đông - Thanh Xuân', channel: 'OTC', target: 450, actual: 485, prev: 440, promo: 18, dq: 'OK' },
+      { code: 'NV02', rep: 'Trần Thị Bình', area: 'Cầu Giấy - Nam Từ Liêm', channel: 'Chuỗi', target: 500, actual: 530, prev: 495, promo: 27, dq: 'OK' },
+      { code: 'NV03', rep: 'Lê Minh Cường', area: 'Hoàn Kiếm - Hai Bà Trưng', channel: 'ETC', target: 420, actual: 450, prev: 410, promo: 19, dq: 'OK' },
+      { code: 'NV04', rep: 'Phạm Thu Dung', area: 'Long Biên - Gia Lâm', channel: 'OTC', target: 350, actual: 230, prev: 290, promo: 9, dq: 'Thiếu biên bản (ORD-2605)' },
+      { code: 'NV05', rep: 'Hoàng Đức Em', area: 'Đống Đa - Ba Đình', channel: 'Chuỗi', target: 480, actual: 500, prev: 470, promo: 22, dq: 'OK' },
+      { code: 'NV06', rep: 'Vũ Ngọc Hà', area: 'Đông Anh - Sóc Sơn', channel: 'OTC', target: 300, actual: 215, prev: 245, promo: 8, dq: 'Chờ đối soát (ORD-2613)' },
     ];
+    let kpiChart = null;
 
-    let chartInstance = null;
+    function renderKpiCase() {
+      const ch = document.getElementById('kpiChannelFilter').value;
+      const st = document.getElementById('kpiStatusFilter').value;
+      let rows = KPI_DATA.filter(r => ch === 'ALL' || r.channel === ch);
+      if (st === 'RISK') rows = rows.filter(r => (r.actual / r.target) < 0.85);
+      if (st === 'PASS') rows = rows.filter(r => (r.actual / r.target) >= 1.0);
 
-    function renderDashboard() {
-      const ch = document.getElementById('channelFilter').value;
-      const rows = ch === 'ALL' ? ORDERS : ORDERS.filter(r => r.channel === ch);
-      const totTarget = rows.reduce((s, r) => s + r.target, 0);
-      const totActual = rows.reduce((s, r) => s + r.actual, 0);
+      const totTgt = rows.reduce((s, r) => s + r.target, 0);
+      const totAct = rows.reduce((s, r) => s + r.actual, 0);
       const totPromo = rows.reduce((s, r) => s + r.promo, 0);
-      const kpiPct = totTarget ? ((totActual / totTarget) * 100).toFixed(1) : '0.0';
-      const promoRatio = totActual ? ((totPromo / totActual) * 100).toFixed(1) : '0.0';
+      const pct = totTgt ? ((totAct / totTgt) * 100).toFixed(1) : '0.0';
+      const promoPct = totAct ? ((totPromo / totAct) * 100).toFixed(1) : '0.0';
 
-      document.getElementById('kpiCards').innerHTML = [
-        ['Doanh Số Thực Đạt', `${totActual.toLocaleString()} tr`],
-        ['Chỉ Tiêu KPI', `${totTarget.toLocaleString()} tr`],
-        ['Tỷ Lệ Đạt KPI', `${kpiPct}%`],
-        ['Chi Phí KM / Doanh Thu', `${promoRatio}% (${totPromo} tr)`]
-      ].map(([k, v]) => `
-        <div class="bg-white p-3 rounded-lg border border-zinc-200">
-          <div class="text-[11px] text-zinc-500">${k}</div>
-          <div class="text-base font-bold text-zinc-900 mt-0.5">${v}</div>
+      document.getElementById('kpiSummaryCards').innerHTML = [
+        ['Doanh Số Thực Đạt', `${totAct.toLocaleString()} tr VND`, 'text-slate-900'],
+        ['Chỉ Tiêu KPI', `${totTgt.toLocaleString()} tr VND`, 'text-slate-900'],
+        ['Tỷ Lệ Đạt KPI', `${pct}%`, Number(pct) >= 100 ? 'text-emerald-700' : 'text-blue-700'],
+        ['Chi Phí KM / Doanh Thu', `${promoPct}% (${totPromo} tr)`, 'text-slate-900'],
+      ].map(([k, v, cls]) => `
+        <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200">
+          <div class="text-[11px] text-slate-500">${k}</div>
+          <div class="text-lg font-bold ${cls} mt-0.5">${v}</div>
         </div>
       `).join('');
 
-      const ctx = document.getElementById('kpiChart').getContext('2d');
-      if (chartInstance) chartInstance.destroy();
-      chartInstance = new Chart(ctx, {
+      document.getElementById('kpiRepTable').innerHTML = rows.map(r => {
+        const ach = ((r.actual / r.target) * 100).toFixed(1);
+        const mom = (((r.actual - r.prev) / r.prev) * 100).toFixed(1);
+        const achCls = ach >= 100 ? 'bg-emerald-50 text-emerald-700' : (ach < 85 ? 'bg-rose-50 text-rose-700' : 'bg-amber-50 text-amber-700');
+        const dqCls = r.dq === 'OK' ? 'text-emerald-700' : 'text-rose-700 font-semibold';
+        return `<tr>
+          <td class="p-2.5"><div class="font-semibold text-slate-900">${r.rep}</div><div class="text-[11px] text-slate-500">${r.area}</div></td>
+          <td class="p-2.5">${r.channel}</td>
+          <td class="p-2.5 text-right">${r.target} tr</td>
+          <td class="p-2.5 text-right font-semibold">${r.actual} tr</td>
+          <td class="p-2.5 text-right ${mom >= 0 ? 'text-emerald-700' : 'text-rose-700'}">${mom >= 0 ? '+' : ''}${mom}%</td>
+          <td class="p-2.5 text-right"><span class="px-2 py-0.5 rounded font-semibold ${achCls}">${ach}%</span></td>
+          <td class="p-2.5 ${dqCls}">${r.dq}</td>
+        </tr>`;
+      }).join('') || '<tr><td colspan="7" class="p-4 text-center text-slate-500">Không có bản ghi phù hợp bộ lọc.</td></tr>';
+
+      const ctx = document.getElementById('kpiBarChart').getContext('2d');
+      if (kpiChart) kpiChart.destroy();
+      kpiChart = new Chart(ctx, {
         type: 'bar',
         data: {
-          labels: rows.map(r => r.rep),
+          labels: rows.map(r => r.code + ' ' + r.rep.split(' ').slice(-1)[0]),
           datasets: [
-            { label: 'Chỉ tiêu (triệu VND)', data: rows.map(r => r.target), backgroundColor: '#cbd5e1', borderRadius: 4 },
-            { label: 'Thực đạt (triệu VND)', data: rows.map(r => r.actual), backgroundColor: '#0f172a', borderRadius: 4 }
+            { label: 'Chỉ tiêu', data: rows.map(r => r.target), backgroundColor: '#cbd5e1', borderRadius: 4 },
+            { label: 'Thực đạt', data: rows.map(r => r.actual), backgroundColor: '#1d4ed8', borderRadius: 4 }
           ]
         },
-        options: {
-          responsive: true,
-          plugins: { legend: { position: 'bottom', labels: { font: { size: 11 } } } },
-          scales: { y: { beginAtZero: true } }
-        }
+        options: { responsive: true, plugins: { legend: { position: 'bottom' } }, scales: { y: { beginAtZero: true } } }
       });
     }
 
-    renderDashboard();
+    // --- CASE STUDY 2: CUSTOMER MASTER DATA ---
+    const CUSTOMERS = [
+      { id: 'KH-HD01', name: 'Nhà thuốc Minh Tâm', mst: '0108123451', ch: 'OTC', tier: 'A', area: 'Hà Đông', rep: 'NV01', limit: '150 tr', check: 'OK · Hợp lệ' },
+      { id: 'KH-CG04', name: 'Chuỗi Pharma Care', mst: '0109234562', ch: 'Chuỗi', tier: 'VIP', area: 'Cầu Giấy', rep: 'NV02', limit: '350 tr', check: 'TRÙNG MÃ (Duplicate)' },
+      { id: 'KH-HK02', name: 'Nhà thuốc An Khang HN', mst: '0107345673', ch: 'OTC', tier: 'A', area: 'Hoàn Kiếm', rep: 'NV03', limit: '180 tr', check: 'OK · Hợp lệ' },
+      { id: 'KH-TX03', name: 'Phòng khám 108B', mst: '0106456784', ch: 'ETC', tier: 'VIP', area: 'Thanh Xuân', rep: 'NV01', limit: '300 tr', check: 'OK · Hợp lệ' },
+      { id: 'KH-LB01', name: 'Nhà thuốc Hồng Hà', mst: '(Trống)', ch: 'OTC', tier: 'B', area: 'Long Biên', rep: 'NV04', limit: '100 tr', check: 'THIẾU MST (Missing Field)' },
+      { id: 'KH-CG04', name: 'Chuỗi Pharma Care (CN2)', mst: '0109234562', ch: 'Chuỗi', tier: 'VIP', area: 'Nam Từ Liêm', rep: 'NV02', limit: '350 tr', check: 'TRÙNG MÃ (Duplicate)' },
+    ];
+    let masterMode = 'ALL';
+
+    function setMasterFilter(mode) {
+      masterMode = mode;
+      document.getElementById('btnMasterAll').className = mode === 'ALL' ? 'px-3 py-1.5 rounded bg-slate-900 text-white font-medium' : 'px-3 py-1.5 rounded bg-slate-100 text-slate-700 font-medium hover:bg-slate-200';
+      document.getElementById('btnMasterErr').className = mode === 'ERROR' ? 'px-3 py-1.5 rounded bg-slate-900 text-white font-medium' : 'px-3 py-1.5 rounded bg-slate-100 text-slate-700 font-medium hover:bg-slate-200';
+      renderMasterData();
+    }
+
+    function renderMasterData() {
+      const rows = masterMode === 'ALL' ? CUSTOMERS : CUSTOMERS.filter(c => !c.check.startsWith('OK'));
+      document.getElementById('masterDataTable').innerHTML = rows.map(c => {
+        const isOk = c.check.startsWith('OK');
+        return `<tr>
+          <td class="p-2.5 font-mono font-semibold">${c.id}</td>
+          <td class="p-2.5 font-medium text-slate-900">${c.name}</td>
+          <td class="p-2.5 ${c.mst === '(Trống)' ? 'text-rose-700 font-semibold' : ''}">${c.mst}</td>
+          <td class="p-2.5">${c.ch} · <span class="font-semibold">${c.tier}</span></td>
+          <td class="p-2.5">${c.area} (${c.rep})</td>
+          <td class="p-2.5 text-right">${c.limit}</td>
+          <td class="p-2.5"><span class="px-2 py-0.5 rounded font-semibold ${isOk ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700'}">${c.check}</span></td>
+        </tr>`;
+      }).join('');
+    }
+
+    // --- CASE STUDY 3: DOCUMENT CONTROL ---
+    const DOCS = [
+      { cat: 'SOP', code: 'QT-KD-01', title: 'Quy trình Tiếp nhận & Xử lý Đơn hàng B2B', meta: 'SOP · Rev 02', loc: 'Tủ A1-01 | /ISO/SOP/QT-KD-01_v2.pdf', status: 'Hiệu lực' },
+      { cat: 'SOP', code: 'BM-KD-01', title: 'Biểu mẫu Báo giá & Chính sách Khuyến mại', meta: 'Biểu mẫu · Rev 03', loc: 'Tủ A1-02 | /ISO/Form/BM-KD-01_v3.xlsx', status: 'Hiệu lực' },
+      { cat: 'DEAL', code: 'BG-26-041', title: 'Báo giá Quý IV — Chuỗi Pharma Care', meta: 'Báo giá · Rev 01', loc: 'Tủ B1-04 | /Sales/Quotes/BG-26-041.pdf', status: 'Đã duyệt' },
+      { cat: 'DEAL', code: 'HD-26-018', title: 'Hợp đồng Nguyên tắc 2026 — MedPlus', meta: 'Hợp đồng · Bản gốc', loc: 'Tủ B2-01 | /Sales/Contracts/HD-26-018.pdf', status: 'Hiệu lực' },
+      { cat: 'PAY', code: 'TT-2611-01', title: 'Hồ sơ Trả thưởng KM-2611-A (Minh Tâm · 6.25 tr)', meta: 'Thanh toán · Đủ HĐ + BB', loc: 'Kẹp KT-11 | /Finance/Pay/TT-2611-01.pdf', status: 'Đã chi' },
+      { cat: 'PAY', code: 'TT-2611-03', title: 'Hồ sơ Trả thưởng KM-2611-A (Hồng Hà · 3.80 tr)', meta: 'Thanh toán · Thiếu biên bản', loc: 'Chờ bổ sung bản cứng', status: 'Tạm giữ chờ bổ sung' },
+    ];
+
+    function renderDocTable(cat) {
+      ['All', 'Sop', 'Deal', 'Pay'].forEach(k => {
+        const el = document.getElementById('docBtn' + k);
+        const active = (k.toUpperCase() === cat);
+        el.className = active ? 'px-3 py-1.5 rounded bg-slate-900 text-white font-medium' : 'px-3 py-1.5 rounded bg-slate-100 text-slate-700 font-medium hover:bg-slate-200';
+      });
+      const rows = cat === 'ALL' ? DOCS : DOCS.filter(d => d.cat === cat);
+      document.getElementById('docControlTable').innerHTML = rows.map(d => {
+        const warn = d.status.includes('Tạm giữ');
+        return `<tr>
+          <td class="p-2.5 font-mono font-semibold">${d.code}</td>
+          <td class="p-2.5 font-medium text-slate-900">${d.title}</td>
+          <td class="p-2.5">${d.meta}</td>
+          <td class="p-2.5 text-slate-600">${d.loc}</td>
+          <td class="p-2.5"><span class="px-2 py-0.5 rounded font-semibold ${warn ? 'bg-amber-50 text-amber-800' : 'bg-emerald-50 text-emerald-700'}">${d.status}</span></td>
+        </tr>`;
+      }).join('');
+    }
+
+    // --- CASE STUDY 4: VENDOR COMPARISON ---
+    const VENDORS = [
+      { item: 'Áo Polo đồng phục NVKD (120 chiếc)', qty: 120, a: 185, b: 172, c: 190, terms: '7 ngày · Công nợ 15 ngày', bestPrice: 'NCC B (20.64 tr)', fast: 'NCC B (5 ngày)', status: 'PR-2611-01 · Đã nghiệm thu' },
+      { item: 'Bộ Sổ da + Bút ký quà tặng OTC (300 bộ)', qty: 300, a: 95, b: 102, c: 88, terms: '10 ngày · Cọc 30%', bestPrice: 'NCC C (26.40 tr)', fast: 'NCC A (7 ngày)', status: 'PR-2611-02 · Đang sản xuất mẫu' },
+      { item: 'Kệ trưng bày POSM điểm bán (80 cái)', qty: 80, a: 320, b: 305, c: 315, terms: '12 ngày · Giao tại kho HN', bestPrice: 'NCC B (24.40 tr)', fast: 'NCC B (10 ngày)', status: 'Chờ trình duyệt ngân sách' },
+      { item: 'Bộ quà Tết khách hàng VIP (60 bộ)', qty: 60, a: 460, b: 480, c: 445, terms: '14 ngày · Xuất VAT đầy đủ', bestPrice: 'NCC C (26.70 tr)', fast: 'NCC A (10 ngày)', status: 'Dự kiến đặt T12' },
+    ];
+
+    function renderVendorTable(mode) {
+      document.getElementById('vBtnPrice').className = mode === 'PRICE' ? 'px-3 py-1.5 rounded bg-slate-900 text-white font-medium' : 'px-3 py-1.5 rounded bg-slate-100 text-slate-700 font-medium hover:bg-slate-200';
+      document.getElementById('vBtnSpeed').className = mode === 'SPEED' ? 'px-3 py-1.5 rounded bg-slate-900 text-white font-medium' : 'px-3 py-1.5 rounded bg-slate-100 text-slate-700 font-medium hover:bg-slate-200';
+      document.getElementById('vendorTable').innerHTML = VENDORS.map(v => {
+        const minP = Math.min(v.a, v.b, v.c);
+        const tot = ((minP * v.qty) / 1000).toFixed(2);
+        const pick = mode === 'PRICE' ? v.bestPrice : v.fast;
+        return `<tr>
+          <td class="p-2.5 font-medium text-slate-900">${v.item}</td>
+          <td class="p-2.5 text-right ${v.a === minP ? 'font-bold text-emerald-700' : ''}">${v.a}k</td>
+          <td class="p-2.5 text-right ${v.b === minP ? 'font-bold text-emerald-700' : ''}">${v.b}k</td>
+          <td class="p-2.5 text-right ${v.c === minP ? 'font-bold text-emerald-700' : ''}">${v.c}k</td>
+          <td class="p-2.5 text-slate-600">${v.terms}</td>
+          <td class="p-2.5 text-right font-semibold">${tot} tr</td>
+          <td class="p-2.5"><div class="font-semibold text-blue-700">${pick}</div><div class="text-[11px] text-slate-500">${v.status}</div></td>
+        </tr>`;
+      }).join('');
+    }
+
+    renderKpiCase();
+    renderMasterData();
+    renderDocTable('ALL');
+    renderVendorTable('PRICE');
   </script>
 </body>
 </html>
