@@ -1,12 +1,8 @@
 /**
- * Interactive Data Transformation Pipeline
- * ----------------------------------------
- * Real functional transformations executed step-by-step on OPS_DATA.RAW_ORDERS:
- * 1. Raw Data Ingestion
- * 2. Cleaning & Normalization
- * 3. Schema & Duplicate Validation
- * 4. PO-vs-Quote Reconciliation (XLOOKUP)
- * 5. Executive Reporting Output
+ * Quy trình Xử lý & Kiểm soát Dữ liệu Đơn hàng (5 bước — Tiếng Việt)
+ * -------------------------------------------------------------------
+ * Thực thi biến đổi thực tế trên tập dữ liệu giả lập OPS_DATA.RAW_ORDERS:
+ * 01 Dữ liệu thô -> 02 Làm sạch -> 03 Kiểm tra hợp lệ -> 04 Đối soát PO & Báo giá -> 05 Tổng hợp báo cáo
  */
 
 window.initDataPipeline = function initDataPipeline() {
@@ -22,11 +18,9 @@ window.initDataPipeline = function initDataPipeline() {
 
   const masterMap = new Map(SKU_MASTER.map(m => [m.sku, m]));
 
-  // Execute real 5-stage pipeline transforms up front so every number is 100% derived
   const stage1Rows = cloneOrders(RAW_ORDERS);
   const stage1Eval = stage1Rows.map(r => evaluateRow(r, stage1Rows, masterMap));
 
-  // Stage 2: Clean whitespace, casing, SKU standardization
   const textDiffs = [];
   const stage2Rows = cloneOrders(stage1Rows).map(r => {
     const oldAcc = r.account;
@@ -36,12 +30,11 @@ window.initDataPipeline = function initDataPipeline() {
     const newCh = normalizeChannel(oldCh);
     const newSku = normalizeSku(oldSku);
     if (oldAcc !== newAcc || oldCh !== newCh || oldSku !== newSku) {
-      textDiffs.push({ po: r.po, field: oldSku !== newSku ? 'SKU & Text' : 'Text', before: `${oldSku} / ${oldCh}`, after: `${newSku} / ${newCh}` });
+      textDiffs.push({ po: r.po, field: oldSku !== newSku ? 'Mã SKU & Kênh' : 'Định dạng chữ', before: `${oldSku} / ${oldCh}`, after: `${newSku} / ${newCh}` });
     }
     return { ...r, account: newAcc, channel: newCh, sku: newSku };
   });
 
-  // Stage 3: Deduplicate POs + Flag & Resolve Missing Required Fields
   const seenPo = new Set();
   const droppedDups = [];
   const stage3Rows = [];
@@ -57,21 +50,19 @@ window.initDataPipeline = function initDataPipeline() {
       const m = masterMap.get(next.sku);
       const lead = m ? m.stdLeadDays : 7;
       next.etaDate = `${next.period}-${String(Math.min(28, 12 + lead)).padStart(2, '0')}`;
-      missingPatched.push({ po: next.po, field: 'ETA_Date', before: '[BLANK]', after: next.etaDate });
+      missingPatched.push({ po: next.po, field: 'Ngày giao (ETA)', before: '[TRỐNG]', after: next.etaDate });
     }
     if (!next.owner) {
       next.owner = 'Ops-Queue';
-      missingPatched.push({ po: next.po, field: 'Owner', before: '[BLANK]', after: 'Ops-Queue' });
+      missingPatched.push({ po: next.po, field: 'Phụ trách đơn', before: '[TRỐNG]', after: 'Ops-Queue' });
     }
     stage3Rows.push(next);
   });
 
-  // Stage 4: Cross-Dataset PO vs Quote Price & SKU Reconciliation
   const stage4Eval = stage3Rows.map(r => evaluateRow(r, stage3Rows, masterMap));
   const discrepancies = stage4Eval.filter(r => r.isPriceDiff || r.isSkuMissing);
   const reconciledReady = stage4Eval.filter(r => !r.isPriceDiff && !r.isSkuMissing);
 
-  // Stage 5: Final Reporting Rollup by Channel
   const channelRollupMap = new Map();
   stage4Eval.forEach(r => {
     if (!channelRollupMap.has(r.channel)) {
@@ -89,41 +80,41 @@ window.initDataPipeline = function initDataPipeline() {
     {
       id: 0,
       code: '01',
-      title: 'Raw Data',
-      shortMetric: `${stage1Rows.length} raw PO rows`,
-      heading: 'Stage 01 — Uncontrolled Incoming PO Export',
-      problem: 'Exports from email attachments, customer portals, and CRM cases arrive with inconsistent casing, trailing spaces, duplicate submissions, and blank mandatory fields.',
-      action: 'Profile the raw batch before touching ERP: count structural anomalies across all 20 synthetic purchase order rows.',
-      outputNote: 'Zero silent ingestion — every defect is profiled before transformation begins.',
+      title: 'Dữ liệu thô',
+      shortMetric: `${stage1Rows.length} dòng PO đầu vào`,
+      heading: 'Bước 01 — Tiếp nhận tệp đơn hàng thô chưa kiểm soát',
+      problem: 'Đơn đặt hàng gửi qua email, cổng khách hàng hoặc xuất từ CRM thường lẫn khoảng trắng thừa, chữ hoa/thường không đồng nhất, gửi trùng PO và bỏ trống trường bắt buộc.',
+      action: 'Quét sơ bộ toàn bộ 20 dòng đơn hàng giả lập trước khi nhập vào hệ thống ERP để nhận diện đầy đủ các nhóm lỗi.',
+      outputNote: 'Không bao giờ nhập thẳng dữ liệu thô vào ERP — mọi sai lệch đều được khoanh vùng trước khi xử lý.',
       stats: [
-        { label: 'Incoming Rows', val: `${stage1Rows.length}` },
-        { label: 'Rows w/ Defects', val: `${stage1Eval.filter(r => r.status !== 'CLEAN').length}` },
-        { label: 'ERP-Ready Now', val: `${stage1Eval.filter(r => r.status === 'CLEAN').length}` },
+        { label: 'Tổng dòng đầu vào', val: `${stage1Rows.length}` },
+        { label: 'Dòng có lỗi / thiếu', val: `${stage1Eval.filter(r => r.status !== 'CLEAN').length}` },
+        { label: 'Đạt chuẩn ngay', val: `${stage1Eval.filter(r => r.status === 'CLEAN').length}` },
       ],
-      tableHeaders: ['PO', 'Raw SKU', 'Raw Channel', 'ETA / Owner', 'Detected Issues'],
+      tableHeaders: ['Mã PO', 'Mã SKU thô', 'Kênh bán thô', 'Ngày giao / Phụ trách', 'Lỗi phát hiện'],
       tableRows: stage1Eval.filter(r => r.status !== 'CLEAN').slice(0, 6).map(r => [
         `<span class="mono">${r.po}</span>`,
-        `<span class="mono" style="color:#fcd34d">"${r.sku}"</span>`,
+        `<span class="mono" style="color:#b45309">"${r.sku}"</span>`,
         r.channel,
-        `${r.etaDate || '[BLANK]'} / ${r.owner || '[BLANK]'}`,
+        `${r.etaDate || '[TRỐNG]'} / ${r.owner || '[TRỐNG]'}`,
         `<span class="status-chip ${r.status === 'ERROR' ? 'err' : 'warn'}">${r.issues.join(', ')}</span>`,
       ]),
     },
     {
       id: 1,
       code: '02',
-      title: 'Cleaning',
-      shortMetric: `${textDiffs.length} rows normalized`,
-      heading: 'Stage 02 — Deterministic Text & SKU Normalization',
-      problem: 'Leading/trailing spaces and lowercase SKU strings (e.g., "  cnc-ss304-02 ") cause exact-match XLOOKUP formulas and Pivot groupings to fail silently.',
-      action: 'Apply TRIM(), UPPER() on SKU codes, Title Case on account names, and canonical channel mapping across the entire batch.',
-      outputNote: 'All 3 corrupted SKU strings now resolve cleanly against SKU_Master.',
+      title: 'Làm sạch',
+      shortMetric: `${textDiffs.length} dòng chuẩn hóa`,
+      heading: 'Bước 02 — Chuẩn hóa định dạng văn bản & Mã SKU',
+      problem: 'Khoảng trắng thừa và mã SKU viết thường (vd: "  cnc-ss304-02 ") làm công thức XLOOKUP trả lỗi #N/A và làm Pivot Table tách sai nhóm kênh bán hàng.',
+      action: 'Áp dụng TRIM(), UPPER() cho cột Mã SKU, chuẩn hóa viết hoa tên khách hàng và đồng nhất tên Kênh bán trên toàn bộ bảng.',
+      outputNote: '3 mã SKU bị lỗi định dạng đã khớp hoàn toàn với danh mục chuẩn SKU_Master.',
       stats: [
-        { label: 'Rows Standardized', val: `${textDiffs.length}` },
-        { label: 'SKU Join Rescued', val: '3 SKUs' },
-        { label: 'Format Noise Left', val: '0' },
+        { label: 'Dòng đã chuẩn hóa', val: `${textDiffs.length}` },
+        { label: 'Mã SKU khôi phục', val: '3 mã' },
+        { label: 'Lỗi định dạng còn lại', val: '0' },
       ],
-      tableHeaders: ['PO', 'Target Field', 'Before (Raw)', 'After (Normalized)'],
+      tableHeaders: ['Mã PO', 'Trường dữ liệu', 'Trước khi sửa (Thô)', 'Sau khi chuẩn hóa'],
       tableRows: textDiffs.map(d => [
         `<span class="mono">${d.po}</span>`,
         d.field,
@@ -134,28 +125,28 @@ window.initDataPipeline = function initDataPipeline() {
     {
       id: 2,
       code: '03',
-      title: 'Validation',
-      shortMetric: `${droppedDups.length} dups removed`,
-      heading: 'Stage 03 — Deduplication & Required-Field Gate',
-      problem: 'Duplicate PO submissions inflate backlog and risk double fulfillment, while blank ETA or Owner fields cause orders to stall without SLA tracking.',
-      action: 'Deduplicate on primary key (PO_Number) via COUNTIF gate, and route blank ETA/Owner cells to SLA lead-time rules and Ops-Queue.',
-      outputNote: `Batch tightened from ${stage2Rows.length} rows to ${stage3Rows.length} unique, schema-valid POs.`,
+      title: 'Kiểm tra hợp lệ',
+      shortMetric: `Loại ${droppedDups.length} đơn trùng`,
+      heading: 'Bước 03 — Lọc trùng lặp & Bổ sung trường bắt buộc',
+      problem: 'Đơn PO gửi trùng dễ gây xuất trùng hàng và sai lệch báo cáo doanh số; còn thiếu Ngày giao hoặc Người phụ trách khiến đơn bị trôi không theo dõi được SLA.',
+      action: 'Chạy quy tắc COUNTIF theo Mã PO để loại bản ghi trùng, đồng thời bổ sung Ngày giao dự kiến theo Lead time chuẩn và gán hàng đợi Ops-Queue.',
+      outputNote: `Rút gọn từ ${stage2Rows.length} dòng xuống còn ${stage3Rows.length} đơn hàng duy nhất, đủ trường thông tin.`,
       stats: [
-        { label: 'Duplicates Dropped', val: `${droppedDups.length} (${droppedDups.join(', ')})` },
-        { label: 'Missing Fields Patched', val: `${missingPatched.length}` },
-        { label: 'Unique Valid POs', val: `${stage3Rows.length}` },
+        { label: 'Đơn trùng đã loại', val: `${droppedDups.length} (${droppedDups.join(', ')})` },
+        { label: 'Ô trống đã bổ sung', val: `${missingPatched.length}` },
+        { label: 'Đơn hợp lệ duy nhất', val: `${stage3Rows.length}` },
       ],
-      tableHeaders: ['PO', 'Validation Rule', 'Original State', 'Resolved Output'],
+      tableHeaders: ['Mã PO', 'Quy tắc kiểm tra', 'Trạng thái ban đầu', 'Kết quả xử lý'],
       tableRows: [
         ...droppedDups.map(po => [
           `<span class="mono">${po}</span>`,
-          'COUNTIF(PO) > 1',
-          '<span class="diff-old">Duplicate Row</span>',
-          '<span class="diff-new">Dropped (1 kept)</span>',
+          'COUNTIF(Mã_PO) > 1',
+          '<span class="diff-old">Bản ghi trùng</span>',
+          '<span class="diff-new">Đã loại (giữ 1 bản)</span>',
         ]),
         ...missingPatched.map(p => [
           `<span class="mono">${p.po}</span>`,
-          `Required: ${p.field}`,
+          `Bắt buộc: ${p.field}`,
           `<span class="diff-old mono">${p.before}</span>`,
           `<span class="diff-new mono">${p.after}</span>`,
         ]),
@@ -164,41 +155,41 @@ window.initDataPipeline = function initDataPipeline() {
     {
       id: 3,
       code: '04',
-      title: 'Reconciliation',
-      shortMetric: `${discrepancies.length} exceptions held`,
-      heading: 'Stage 04 — Cross-Sheet PO vs. Quote Reconciliation',
-      problem: 'Even clean rows can carry commercial mismatches: customer PO unit prices diverging from approved quotes, or unrecognized legacy SKU codes.',
-      action: 'Execute XLOOKUP(SKU_Code, SKU_Master!A:A, SKU_Master!D:D) to isolate every unit price variance and unmapped SKU before ERP release.',
-      outputNote: `${reconciledReady.length} orders cleared straight-through; ${discrepancies.length} exceptions isolated into an escalation queue for Sales/Engineering review.`,
+      title: 'Đối soát PO',
+      shortMetric: `Giữ ${discrepancies.length} đơn lệch`,
+      heading: 'Bước 04 — Đối chiếu đơn giá PO với Báo giá chuẩn (XLOOKUP)',
+      problem: 'Dù định dạng đã sạch, đơn PO vẫn có thể ghi sai đơn giá so với báo giá đã duyệt hoặc dùng mã SKU cũ chưa có trong danh mục.',
+      action: 'Dùng XLOOKUP(Mã_SKU, SKU_Master!A:A, SKU_Master!D:D) đối chiếu từng đơn giá, tách riêng mọi đơn lệch giá hoặc chưa có mã SKU.',
+      outputNote: `${reconciledReady.length} đơn khớp 100% sẵn sàng đẩy xử lý; ${discrepancies.length} đơn bất thường được khoanh lại để gửi Sales/Kỹ thuật xác nhận.`,
       stats: [
-        { label: 'Cleared for ERP', val: `${reconciledReady.length} / ${stage4Eval.length}` },
-        { label: 'Held Exceptions', val: `${discrepancies.length}` },
-        { label: 'Price Variance Abs', val: `$${discrepancies.reduce((s, r) => s + (r.variance ? Math.abs(r.variance) : 0), 0).toLocaleString('en-US', { minimumFractionDigits: 2 })}` },
+        { label: 'Sẵn sàng lên ERP', val: `${reconciledReady.length} / ${stage4Eval.length}` },
+        { label: 'Đơn cần xác minh', val: `${discrepancies.length}` },
+        { label: 'Tổng giá trị lệch', val: `$${discrepancies.reduce((s, r) => s + (r.variance ? Math.abs(r.variance) : 0), 0).toLocaleString('en-US', { minimumFractionDigits: 2 })}` },
       ],
-      tableHeaders: ['PO', 'SKU', 'PO Price vs Quote', 'Variance ($)', 'Routing'],
+      tableHeaders: ['Mã PO', 'Mã SKU', 'Giá PO vs Báo giá', 'Chênh lệch ($)', 'Hướng xử lý'],
       tableRows: discrepancies.map(r => [
         `<span class="mono">${r.po}</span>`,
         `<span class="mono">${r.sku}</span>`,
         `<span class="mono">$${r.poPrice.toFixed(2)} vs ${r.quotePrice !== null ? '$' + r.quotePrice.toFixed(2) : '#N/A'}</span>`,
-        `<span class="mono" style="color:#fb7185">${r.variance !== null ? (r.variance > 0 ? '+' : '') + '$' + r.variance.toFixed(2) : 'SKU_ERR'}</span>`,
-        `<span class="status-chip err">${r.isSkuMissing ? 'Hold: Verify SKU' : 'Hold: Quote Diff'}</span>`,
+        `<span class="mono" style="color:#be123c;font-weight:600">${r.variance !== null ? (r.variance > 0 ? '+' : '') + '$' + r.variance.toFixed(2) : 'LỖI_SKU'}</span>`,
+        `<span class="status-chip err">${r.isSkuMissing ? 'Chờ kiểm tra SKU' : 'Chờ duyệt lệch giá'}</span>`,
       ]),
     },
     {
       id: 4,
       code: '05',
-      title: 'Reporting',
-      shortMetric: '3 channels rolled up',
-      heading: 'Stage 05 — Decision-Ready Channel Rollup',
-      problem: 'Leadership and Ops leads need clean, reconciled totals separated from held exceptions so forecasts and SLA reports never count unverified revenue.',
-      action: 'Aggregate reconciled dataset by Sales Channel with explicit separation between Straight-Through Clean Orders and Exception-Hold Orders.',
-      outputNote: 'Feeds directly into the Operations Intelligence Dashboard below with 100% traceable row lineage.',
+      title: 'Báo cáo tổng hợp',
+      shortMetric: 'Tổng hợp 3 kênh bán',
+      heading: 'Bước 05 — Tổng hợp báo cáo quản trị theo Kênh bán hàng',
+      problem: 'Quản lý Kinh doanh cần số liệu tổng hợp rõ ràng, tách bạch giữa đơn đã khớp sẵn sàng giao hàng và đơn đang treo đối soát để không bị ảo doanh số.',
+      action: 'Tổng hợp bảng theo Kênh bán hàng (Direct B2B, Marketplace, Distributor) với tỷ lệ sạch và giá trị từng nhóm.',
+      outputNote: 'Nguồn dữ liệu chuẩn đầu vào cho Dashboard Phân tích Vận hành ở phần ngay bên dưới.',
       stats: [
-        { label: 'Reconciled Orders', val: `${stage4Eval.length}` },
-        { label: 'Clean Pass Rate', val: `${((reconciledReady.length / stage4Eval.length) * 100).toFixed(1)}%` },
-        { label: 'Total Synthetic PO Value', val: `$${stage4Eval.reduce((s, r) => s + r.poTotal, 0).toLocaleString('en-US', { maximumFractionDigits: 0 })}` },
+        { label: 'Tổng đơn đã kiểm', val: `${stage4Eval.length}` },
+        { label: 'Tỷ lệ khớp chuẩn', val: `${((reconciledReady.length / stage4Eval.length) * 100).toFixed(1)}%` },
+        { label: 'Tổng giá trị PO (Mẫu)', val: `$${stage4Eval.reduce((s, r) => s + r.poTotal, 0).toLocaleString('en-US', { maximumFractionDigits: 0 })}` },
       ],
-      tableHeaders: ['Channel', 'Unique POs', 'Clean Ready', 'Exception Hold', 'Synthetic PO Value'],
+      tableHeaders: ['Kênh bán hàng', 'Số đơn duy nhất', 'Đơn hợp lệ', 'Đơn treo đối soát', 'Tổng giá trị (Mẫu)'],
       tableRows: channelRollup.map(c => [
         `<strong>${c.channel}</strong>`,
         `<span class="mono">${c.orders}</span>`,
@@ -223,7 +214,7 @@ window.initDataPipeline = function initDataPipeline() {
       return `
         <button type="button" class="pipe-step ${cls}" data-stage="${idx}" aria-pressed="${idx === activeIndex}">
           <div class="pipe-num">
-            <span>STAGE ${st.code}</span>
+            <span>BƯỚC ${st.code}</span>
             <span>${idx < activeIndex ? '✓' : (idx === activeIndex ? '●' : '○')}</span>
           </div>
           <div class="pipe-title">${st.title}</div>
@@ -246,19 +237,19 @@ window.initDataPipeline = function initDataPipeline() {
     const st = STAGES[activeIndex];
 
     narrativeEl.innerHTML = `
-      <div class="kicker"><span class="kicker-num">STAGE ${st.code} / 05</span><span>TRANSFORMATION LOGIC</span></div>
+      <div class="kicker"><span class="kicker-num">BƯỚC ${st.code} / 05</span><span>NGHIỆP VỤ XỬ LÝ</span></div>
       <h3>${st.heading}</h3>
       <div class="pipe-detail-list">
         <div class="pipe-detail-item warn">
-          <small>Operational Problem</small>
+          <small>Vấn đề vận hành gặp phải</small>
           <p>${st.problem}</p>
         </div>
         <div class="pipe-detail-item">
-          <small>Transformation Applied</small>
+          <small>Cách xử lý &amp; kiểm soát</small>
           <p>${st.action}</p>
         </div>
         <div class="pipe-detail-item accent">
-          <small>Resulting Output</small>
+          <small>Kết quả đầu ra</small>
           <p>${st.outputNote}</p>
         </div>
       </div>
@@ -269,7 +260,7 @@ window.initDataPipeline = function initDataPipeline() {
         ${st.stats.map(s => `<div class="diff-stat"><small>${s.label}</small><strong>${s.val}</strong></div>`).join('')}
       </div>
       <div class="pipe-table-wrap">
-        <table class="mini-table" aria-label="Stage ${st.code} Data Transformation Output">
+        <table class="mini-table" aria-label="Kết quả biến đổi bước ${st.code}">
           <thead>
             <tr>${st.tableHeaders.map(h => `<th>${h}</th>`).join('')}</tr>
           </thead>
@@ -293,7 +284,7 @@ window.initDataPipeline = function initDataPipeline() {
     if (playTimer) {
       clearInterval(playTimer);
       playTimer = null;
-      playBtn.textContent = 'Play Walkthrough';
+      playBtn.textContent = 'Chạy tự động 5 bước';
     }
   }
 
@@ -302,7 +293,7 @@ window.initDataPipeline = function initDataPipeline() {
       stopAutoplay();
       return;
     }
-    playBtn.textContent = 'Pause Walkthrough';
+    playBtn.textContent = 'Tạm dừng';
     playTimer = setInterval(() => {
       activeIndex = (activeIndex + 1) % STAGES.length;
       renderStage(true);

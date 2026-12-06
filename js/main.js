@@ -1,17 +1,12 @@
 /**
- * Main Orchestration, Hero Data Visualization & GSAP Motion Engine
- * ----------------------------------------------------------------
- * - Initializes Hero animated ECharts telemetry panel (synthetic order-integrity trend)
- * - Connects Excel Lab <-> Operations Intelligence Dashboard live sync
- * - Initializes Data Transformation Pipeline
- * - Configures purposeful GSAP + ScrollTrigger reveals, counters, subtle hero parallax,
- *   and full prefers-reduced-motion compliance
+ * Điều phối ứng dụng, Biểu đồ Hero (Light Mode) & Hiệu ứng GSAP
+ * -------------------------------------------------------------
  */
 
 document.addEventListener('DOMContentLoaded', () => {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // 1. Mobile Navigation Toggle
+  // 1. Menu di động
   const navToggle = document.getElementById('navToggle');
   const navLinks = document.getElementById('navLinks');
   if (navToggle && navLinks) {
@@ -27,7 +22,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 2. Scroll Progress Bar & Active Nav Link Highlight
+  // 2. Thanh tiến độ cuộn & Highlight mục đang xem
   const progressBar = document.getElementById('scrollProgress');
   const sections = Array.from(document.querySelectorAll('section[id]'));
   const navAnchorList = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
@@ -51,7 +46,7 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  // 3. Hero Animated ECharts Data Telemetry Panel (derived from synthetic dataset)
+  // 3. Biểu đồ Hero (Apache ECharts Light Theme)
   const heroChartDom = document.getElementById('heroChart');
   let heroChart = null;
   if (heroChartDom && window.echarts) {
@@ -62,23 +57,24 @@ document.addEventListener('DOMContentLoaded', () => {
       animationEasing: 'cubicOut',
       tooltip: {
         trigger: 'axis',
-        backgroundColor: '#0c121e',
-        borderColor: 'rgba(148,163,184,0.28)',
-        textStyle: { color: '#f1f5f9', fontFamily: 'JetBrains Mono, monospace', fontSize: 11.5 },
+        backgroundColor: '#ffffff',
+        borderColor: '#cbd5e1',
+        borderWidth: 1,
+        textStyle: { color: '#0f172a', fontFamily: 'JetBrains Mono, monospace', fontSize: 11.5 },
       },
-      grid: { top: 20, left: 42, right: 30, bottom: 28 },
+      grid: { top: 20, left: 42, right: 32, bottom: 28 },
       xAxis: {
         type: 'category',
         boundaryGap: false,
-        data: ['Raw', 'Trimmed', 'Deduped', 'Validated', 'XLOOKUP', 'Reported'],
-        axisLine: { lineStyle: { color: 'rgba(148,163,184,0.22)' } },
-        axisLabel: { color: '#94a3b8', fontFamily: 'JetBrains Mono, monospace', fontSize: 10.5 },
+        data: ['Thô', 'Làm sạch', 'Lọc trùng', 'Hợp lệ', 'XLOOKUP', 'Báo cáo'],
+        axisLine: { lineStyle: { color: '#cbd5e1' } },
+        axisLabel: { color: '#475569', fontFamily: 'Inter, sans-serif', fontSize: 11 },
       },
       yAxis: {
         type: 'value',
         min: 0,
         max: 100,
-        splitLine: { lineStyle: { color: 'rgba(148,163,184,0.1)' } },
+        splitLine: { lineStyle: { color: '#e2e8f0' } },
         axisLabel: {
           color: '#64748b',
           fontFamily: 'JetBrains Mono, monospace',
@@ -88,30 +84,30 @@ document.addEventListener('DOMContentLoaded', () => {
       },
       series: [
         {
-          name: 'Data Integrity Score (Demo)',
+          name: 'Độ sạch dữ liệu (Mẫu)',
           type: 'line',
           smooth: 0.35,
           symbol: 'circle',
           symbolSize: 7,
           data: [45, 60, 72, 83, 94, 100],
-          lineStyle: { width: 2.5, color: '#10b981' },
-          itemStyle: { color: '#10b981', borderColor: '#070b12', borderWidth: 2 },
+          lineStyle: { width: 2.5, color: '#059669' },
+          itemStyle: { color: '#059669', borderColor: '#ffffff', borderWidth: 2 },
           areaStyle: {
             color: new window.echarts.graphic.LinearGradient(0, 0, 0, 1, [
-              { offset: 0, color: 'rgba(16, 185, 129, 0.28)' },
-              { offset: 1, color: 'rgba(16, 185, 129, 0.0)' },
+              { offset: 0, color: 'rgba(5, 150, 105, 0.22)' },
+              { offset: 1, color: 'rgba(5, 150, 105, 0.02)' },
             ]),
           },
         },
         {
-          name: 'Unresolved Defects (%)',
+          name: 'Tỷ lệ lỗi chưa xử lý (%)',
           type: 'line',
           smooth: 0.35,
           symbol: 'diamond',
           symbolSize: 6,
           data: [55, 40, 28, 17, 6, 0],
-          lineStyle: { width: 2, type: 'dashed', color: '#38bdf8' },
-          itemStyle: { color: '#38bdf8' },
+          lineStyle: { width: 2, type: 'dashed', color: '#2563eb' },
+          itemStyle: { color: '#2563eb' },
         },
       ],
     };
@@ -119,7 +115,7 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('resize', () => heroChart.resize());
   }
 
-  // 4. Initialize Interactive Modules (Excel Lab -> Live Sync -> Dashboard, plus Pipeline)
+  // 4. Khởi chạy Excel Lab <-> Đồng bộ live Dashboard & Quy trình 5 bước
   let dashboardApi = null;
   const excelApi = window.initExcelLab(evaluatedRows => {
     if (dashboardApi) dashboardApi.updateRows(evaluatedRows);
@@ -127,7 +123,7 @@ document.addEventListener('DOMContentLoaded', () => {
   dashboardApi = window.initDashboard(excelApi.getEvaluatedRows());
   window.initDataPipeline();
 
-  // 5. Copy Email Button
+  // 5. Nút Copy Email
   const copyBtn = document.getElementById('copyEmailBtn');
   if (copyBtn) {
     copyBtn.addEventListener('click', async () => {
@@ -145,15 +141,15 @@ document.addEventListener('DOMContentLoaded', () => {
           document.execCommand('copy');
           ta.remove();
         }
-        copyBtn.textContent = 'Copied Email';
-        setTimeout(() => { copyBtn.textContent = 'Copy Email'; }, 2200);
+        copyBtn.textContent = 'Đã sao chép Email';
+        setTimeout(() => { copyBtn.textContent = 'Sao chép Email'; }, 2200);
       } catch {
         copyBtn.textContent = email;
       }
     });
   }
 
-  // 6. Purposeful GSAP + ScrollTrigger Animations (respecting prefers-reduced-motion)
+  // 6. Hiệu ứng GSAP + ScrollTrigger (tôn trọng prefers-reduced-motion)
   const counters = document.querySelectorAll('[data-counter]');
   if (!window.gsap || reducedMotion) {
     counters.forEach(el => {
@@ -168,7 +164,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const mm = gsap.matchMedia();
   mm.add('(prefers-reduced-motion: no-preference)', () => {
-    // Hero entrance stagger (subtle translateY, never blocking visibility if JS fails)
     gsap.from('.hero-anim', {
       opacity: 0,
       y: 18,
@@ -178,7 +173,6 @@ document.addEventListener('DOMContentLoaded', () => {
       clearProps: 'transform,opacity',
     });
 
-    // Subtle parallax on Hero grid backdrop
     const heroBg = document.querySelector('.hero-grid-bg');
     if (heroBg && window.ScrollTrigger) {
       gsap.to(heroBg, {
@@ -193,7 +187,6 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
 
-    // Animated numeric counters
     counters.forEach(el => {
       const target = parseFloat(el.dataset.counter);
       const decimals = Number(el.dataset.decimals || 0);
@@ -209,7 +202,6 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
 
-    // Scroll-triggered reveals for sections
     if (window.ScrollTrigger) {
       document.querySelectorAll('.reveal-block').forEach(block => {
         gsap.from(block, {

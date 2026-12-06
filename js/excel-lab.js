@@ -1,12 +1,10 @@
 /**
- * Interactive Excel Lab Engine
- * ----------------------------
- * Real working spreadsheet experience with:
- * - Selectable cells + live Excel formula bar (fx) + precedent highlighting
- * - 3 linked sheets: PO_Order_Reconciliation, SKU_Master, Pivot_Summary
- * - Real cleaning actions: Trim/Normalize, Remove Duplicates, Resolve Missing, Raw vs Clean toggle
- * - Live XLOOKUP matching against editable SKU_Master prices + discrepancy detection
- * - Live sorting, search, status filtering, validation summary, and CSV export
+ * Excel Lab Tương tác (Tiếng Việt — Sales Admin / Sales Operations)
+ * -----------------------------------------------------------------
+ * 3 sheet liên kết trực tiếp trên dữ liệu giả lập:
+ * - PO_Order_Reconciliation (XLOOKUP, chênh lệch giá, kiểm tra trùng & thiếu trường)
+ * - SKU_Master (Cho phép sửa đơn giá báo giá trực tiếp để thấy công thức tự tính lại)
+ * - Pivot_Summary (Bảng Pivot động theo Khu vực / Kênh / Nhóm SKU / Phụ trách / Trạng thái)
  */
 
 window.initExcelLab = function initExcelLab(onDatasetChange) {
@@ -21,39 +19,47 @@ window.initExcelLab = function initExcelLab(onDatasetChange) {
     evaluateRow,
   } = window.OPS_DATA;
 
+  const ISSUE_LABELS = {
+    CLEAN: 'Hợp lệ',
+    DUPLICATE_PO: 'Trùng mã PO',
+    PRICE_MISMATCH: 'Lệch đơn giá',
+    SKU_NOT_FOUND: 'Thiếu mã SKU',
+    MISSING_FIELD: 'Thiếu dữ liệu',
+    FORMAT_NOISE: 'Lỗi định dạng',
+  };
+
   const state = {
-    activeSheet: 'orders', // 'orders' | 'master' | 'pivot'
+    activeSheet: 'orders',
     orders: cloneOrders(RAW_ORDERS),
     master: cloneMaster(SKU_MASTER),
     flags: {
       trimmed: false,
       deduped: false,
       filledMissing: false,
-      reconciledLookup: true,
     },
-    fixedCells: new Set(), // "rowId:colKey"
-    selected: { rowIdx: 2, colIdx: 7 }, // Default selected: Variance formula cell on first discrepancy row
+    fixedCells: new Set(),
+    selected: { rowIdx: 2, colIdx: 7 },
     search: '',
     statusFilter: 'ALL',
     sortKey: 'po',
     sortDir: 'asc',
     pivotRowDim: 'region',
     pivotMetric: 'value',
-    lastLog: 'Loaded 20 synthetic raw PO rows with seeded operational defects. Click any cell to inspect its Excel formula.',
+    lastLog: 'Đang hiển thị 20 dòng đơn hàng giả lập có sẵn lỗi thường gặp. Bấm vào bất kỳ ô nào để xem công thức Excel.',
   };
 
   const ORDER_COLS = [
-    { letter: 'A', key: 'po',         label: 'PO_Number',   num: false },
-    { letter: 'B', key: 'account',    label: 'Account',     num: false },
-    { letter: 'C', key: 'channel',    label: 'Channel',     num: false },
-    { letter: 'D', key: 'sku',        label: 'SKU_Code',    num: false },
-    { letter: 'E', key: 'qty',        label: 'Qty',         num: true  },
-    { letter: 'F', key: 'poPrice',    label: 'PO_Price',    num: true  },
-    { letter: 'G', key: 'quotePrice', label: 'Quote_XLOOKUP', num: true, formula: true },
-    { letter: 'H', key: 'variance',   label: 'Variance_$',  num: true, formula: true },
-    { letter: 'I', key: 'etaDate',    label: 'ETA_Date',    num: false },
-    { letter: 'J', key: 'owner',      label: 'Owner',       num: false },
-    { letter: 'K', key: 'status',     label: 'Validation',  num: false, formula: true },
+    { letter: 'A', key: 'po',         label: 'Mã_PO',         num: false },
+    { letter: 'B', key: 'account',    label: 'Khách_hàng',    num: false },
+    { letter: 'C', key: 'channel',    label: 'Kênh_bán',      num: false },
+    { letter: 'D', key: 'sku',        label: 'Mã_SKU',        num: false },
+    { letter: 'E', key: 'qty',        label: 'SL',            num: true  },
+    { letter: 'F', key: 'poPrice',    label: 'Giá_PO',        num: true  },
+    { letter: 'G', key: 'quotePrice', label: 'Giá_XLOOKUP',   num: true, formula: true },
+    { letter: 'H', key: 'variance',   label: 'Chênh_lệch',    num: true, formula: true },
+    { letter: 'I', key: 'etaDate',    label: 'Ngày_giao',     num: false },
+    { letter: 'J', key: 'owner',      label: 'Phụ_trách',     num: false },
+    { letter: 'K', key: 'status',     label: 'Kiểm_tra',      num: false, formula: true },
   ];
 
   const els = {
@@ -118,32 +124,32 @@ window.initExcelLab = function initExcelLab(onDatasetChange) {
     if (col.key === 'quotePrice') {
       return {
         ref,
-        formula: `=XLOOKUP(D${rowNum}, SKU_Master!$A$2:$A$11, SKU_Master!$D$2:$D$11, "#SKU_NOT_FOUND")`,
-        hint: 'Matches SKU against SKU_Master sheet',
+        formula: `=XLOOKUP(D${rowNum}, SKU_Master!$A$2:$A$11, SKU_Master!$D$2:$D$11, "#KHÔNG_THẤY_SKU")`,
+        hint: 'Tra đơn giá báo giá chuẩn từ sheet SKU_Master',
         precedents: ['sku'],
       };
     }
     if (col.key === 'variance') {
       return {
         ref,
-        formula: `=IF(ISNUMBER(G${rowNum}), ROUND((F${rowNum}-G${rowNum})*E${rowNum}, 2), "SKU_ERR")`,
-        hint: 'Computes PO vs Quote total discrepancy',
+        formula: `=IF(ISNUMBER(G${rowNum}), ROUND((F${rowNum}-G${rowNum})*E${rowNum}, 2), "LỖI_SKU")`,
+        hint: 'Tính tổng chênh lệch giá trị giữa PO và Báo giá',
         precedents: ['qty', 'poPrice', 'quotePrice'],
       };
     }
     if (col.key === 'status') {
       return {
         ref,
-        formula: `=IF(COUNTIF($A$2:$A$${state.orders.length + 1},A${rowNum})>1,"DUPLICATE_PO",IF(ISNA(G${rowNum}),"SKU_ERR",IF(H${rowNum}<>0,"PRICE_DIFF",IF(OR(I${rowNum}="",J${rowNum}=""),"MISSING_FIELD","CLEAN"))))`,
-        hint: 'Nested validation gate for ERP release',
+        formula: `=IF(COUNTIF($A$2:$A$${state.orders.length + 1},A${rowNum})>1,"TRÙNG_PO",IF(ISNA(G${rowNum}),"THIẾU_SKU",IF(H${rowNum}<>0,"LỆCH_GIÁ",IF(OR(I${rowNum}="",J${rowNum}=""),"THIẾU_TRƯỜNG","HỢP_LỆ"))))`,
+        hint: 'Hàm kiểm duyệt điều kiện trước khi đẩy đơn vào ERP',
         precedents: ['po', 'quotePrice', 'variance', 'etaDate', 'owner'],
       };
     }
     const rawVal = row[col.key];
     return {
       ref,
-      formula: rawVal === '' || rawVal === null || rawVal === undefined ? '(blank)' : String(rawVal),
-      hint: col.key === 'sku' ? 'Key column referenced by XLOOKUP' : 'Raw / cleaned input cell',
+      formula: rawVal === '' || rawVal === null || rawVal === undefined ? '(ô trống)' : String(rawVal),
+      hint: col.key === 'sku' ? 'Cột khóa được hàm XLOOKUP tham chiếu' : 'Dữ liệu đầu vào (thô / sau chuẩn hóa)',
       precedents: [],
     };
   }
@@ -158,17 +164,16 @@ window.initExcelLab = function initExcelLab(onDatasetChange) {
     const formatNoise = evaluated.filter(r => r.hasWhitespace).length;
 
     els.valPills.innerHTML = [
-      `<span class="val-pill ok">Clean: ${clean}/${total}</span>`,
-      `<span class="val-pill ${dups ? 'err' : 'ok'}">Duplicates: ${dups}</span>`,
-      `<span class="val-pill ${priceDiff ? 'err' : 'ok'}">Price Diff: ${priceDiff}</span>`,
-      `<span class="val-pill ${skuMissing ? 'err' : 'ok'}">Unmapped SKU: ${skuMissing}</span>`,
-      `<span class="val-pill ${missing ? 'warn' : 'ok'}">Missing Fields: ${missing}</span>`,
-      `<span class="val-pill ${formatNoise ? 'warn' : 'ok'}">Format Noise: ${formatNoise}</span>`,
+      `<span class="val-pill ok">Hợp lệ: ${clean}/${total}</span>`,
+      `<span class="val-pill ${dups ? 'err' : 'ok'}">Trùng PO: ${dups}</span>`,
+      `<span class="val-pill ${priceDiff ? 'err' : 'ok'}">Lệch giá: ${priceDiff}</span>`,
+      `<span class="val-pill ${skuMissing ? 'err' : 'ok'}">Thiếu SKU: ${skuMissing}</span>`,
+      `<span class="val-pill ${missing ? 'warn' : 'ok'}">Thiếu ô: ${missing}</span>`,
+      `<span class="val-pill ${formatNoise ? 'warn' : 'ok'}">Lỗi định dạng: ${formatNoise}</span>`,
     ].join('');
 
     els.changelog.textContent = state.lastLog;
 
-    // Update toolbar active states
     els.btnTrim.classList.toggle('applied', state.flags.trimmed);
     els.btnDedup.classList.toggle('applied', state.flags.deduped);
     els.btnFill.classList.toggle('applied', state.flags.filledMissing);
@@ -196,8 +201,8 @@ window.initExcelLab = function initExcelLab(onDatasetChange) {
       precedentCols = fd.precedents;
     } else {
       els.cellRef.textContent = 'A1';
-      els.formulaText.textContent = 'No rows match current filter';
-      els.formulaHint.textContent = 'Clear search or status filter';
+      els.formulaText.textContent = 'Không có dòng nào khớp bộ lọc hiện tại';
+      els.formulaHint.textContent = 'Xóa từ khóa tìm kiếm hoặc chọn Tất cả trạng thái';
     }
 
     const headCells = ORDER_COLS.map(c => {
@@ -224,7 +229,6 @@ window.initExcelLab = function initExcelLab(onDatasetChange) {
         const cellFixKey = `${row.id}:${col.key}`;
         if (state.fixedCells.has(cellFixKey)) classes.push('cell-fixed');
 
-        // Semantic defect highlighting
         if (col.key === 'po' && row.isDuplicate) classes.push('cell-error');
         if ((col.key === 'sku' || col.key === 'account' || col.key === 'channel') && row.hasWhitespace) classes.push('cell-warn');
         if (col.key === 'sku' && row.isSkuMissing) classes.push('cell-error');
@@ -236,17 +240,17 @@ window.initExcelLab = function initExcelLab(onDatasetChange) {
         if (col.key === 'poPrice' || col.key === 'quotePrice') {
           display = formatCurrency(row[col.key]);
         } else if (col.key === 'variance') {
-          if (row.variance === null) display = 'SKU_ERR';
+          if (row.variance === null) display = 'LỖI_SKU';
           else if (Math.abs(row.variance) < 0.01) display = '$0.00';
           else display = `${row.variance > 0 ? '+' : ''}${formatCurrency(row.variance)}`;
         } else if (col.key === 'status') {
           const badgeCls = row.status === 'CLEAN' ? 'clean' : (row.status === 'WARNING' ? 'warn' : 'err');
-          const label = row.issues.length ? row.issues[0] : 'CLEAN';
-          display = `<span class="status-chip ${badgeCls}">${label}</span>`;
+          const key = row.issues.length ? row.issues[0] : 'CLEAN';
+          display = `<span class="status-chip ${badgeCls}">${ISSUE_LABELS[key] || key}</span>`;
         } else if (col.key === 'etaDate' || col.key === 'owner') {
-          display = row[col.key] ? row[col.key] : '<span style="color:#fbbf24;font-family:var(--font-mono)">[MISSING]</span>';
+          display = row[col.key] ? row[col.key] : '<span style="color:#b45309;font-family:var(--font-mono)">[TRỐNG]</span>';
         } else {
-          display = String(row[col.key]).replace(/ /g, ch => ch);
+          display = String(row[col.key]);
         }
 
         return `<td class="${classes.join(' ')}" data-r="${rIdx}" data-c="${cIdx}">${display}</td>`;
@@ -256,10 +260,10 @@ window.initExcelLab = function initExcelLab(onDatasetChange) {
         <td class="row-num">${rowNum}</td>
         ${tds}
       </tr>`;
-    }).join('') || `<tr><td colspan="${ORDER_COLS.length + 1}" style="text-align:center;padding:24px;color:var(--ink-3)">No rows match your filter criteria.</td></tr>`;
+    }).join('') || `<tr><td colspan="${ORDER_COLS.length + 1}" style="text-align:center;padding:24px;color:var(--ink-3)">Không tìm thấy bản ghi phù hợp.</td></tr>`;
 
     els.gridWrap.innerHTML = `
-      <table class="sheet-table" aria-label="PO Order Reconciliation Spreadsheet">
+      <table class="sheet-table" aria-label="Bảng tính đối soát đơn hàng PO">
         <thead>
           <tr>
             <th style="width:40px"><span class="col-letter">#</span><div style="padding:8px 0;text-align:center">1</div></th>
@@ -270,9 +274,8 @@ window.initExcelLab = function initExcelLab(onDatasetChange) {
       </table>
     `;
 
-    els.sheetMeta.textContent = `Showing ${rows.length} of ${evaluated.length} rows · Synthetic Demo Dataset`;
+    els.sheetMeta.textContent = `Hiển thị ${rows.length}/${evaluated.length} dòng · Dữ liệu giả lập minh họa`;
 
-    // Bind cell click + column sort
     els.gridWrap.querySelectorAll('td[data-r]').forEach(td => {
       td.addEventListener('click', () => {
         state.selected = { rowIdx: Number(td.dataset.r), colIdx: Number(td.dataset.c) };
@@ -292,13 +295,13 @@ window.initExcelLab = function initExcelLab(onDatasetChange) {
 
   function renderMasterSheet() {
     els.cellRef.textContent = 'SKU_Master';
-    els.formulaText.textContent = 'Reference Dataset B — Edit any Quote_Price below to watch PO_Order_Reconciliation & Pivot recalculate live';
-    els.formulaHint.textContent = '10 active SKUs';
+    els.formulaText.textContent = 'Bảng giá chuẩn (Dataset B) — Thử sửa đơn giá bất kỳ bên dưới để thấy sheet Đối soát PO & Pivot tự tính lại';
+    els.formulaHint.textContent = '10 mã SKU chuẩn';
 
     const rowsHtml = state.master.map((item, idx) => `
       <tr>
         <td class="row-num">${idx + 2}</td>
-        <td class="mono" style="color:var(--cyan)">${item.sku}</td>
+        <td class="mono" style="color:var(--cobalt);font-weight:600">${item.sku}</td>
         <td>${item.name}</td>
         <td>${item.category}</td>
         <td class="num">
@@ -307,34 +310,34 @@ window.initExcelLab = function initExcelLab(onDatasetChange) {
             step="0.5"
             min="1"
             class="inline-price-input"
-            aria-label="Quote price for ${item.sku}"
+            aria-label="Đơn giá báo giá cho ${item.sku}"
             data-sku="${item.sku}"
             value="${item.quotePrice.toFixed(2)}"
           />
         </td>
-        <td class="num">${item.stdLeadDays} days</td>
-        <td><span class="status-chip clean">${item.status}</span></td>
+        <td class="num">${item.stdLeadDays} ngày</td>
+        <td><span class="status-chip clean">Đang áp dụng</span></td>
       </tr>
     `).join('');
 
     els.gridWrap.innerHTML = `
-      <table class="sheet-table" style="min-width:720px" aria-label="SKU Master Reference Catalog">
+      <table class="sheet-table" style="min-width:720px" aria-label="Danh mục SKU và Báo giá chuẩn">
         <thead>
           <tr>
             <th style="width:40px"><span class="col-letter">#</span><div style="padding:8px 0;text-align:center">1</div></th>
-            <th><span class="col-letter">A</span><div class="th-btn">SKU_Code</div></th>
-            <th><span class="col-letter">B</span><div class="th-btn">Part_Description</div></th>
-            <th><span class="col-letter">C</span><div class="th-btn">Manufacturing_Category</div></th>
-            <th><span class="col-letter">D</span><div class="th-btn">Quote_Price ($) [Editable]</div></th>
-            <th><span class="col-letter">E</span><div class="th-btn">Std_Lead_Time</div></th>
-            <th><span class="col-letter">F</span><div class="th-btn">Catalog_Status</div></th>
+            <th><span class="col-letter">A</span><div class="th-btn">Mã_SKU</div></th>
+            <th><span class="col-letter">B</span><div class="th-btn">Tên_sản_phẩm</div></th>
+            <th><span class="col-letter">C</span><div class="th-btn">Nhóm_hàng</div></th>
+            <th><span class="col-letter">D</span><div class="th-btn">Đơn_giá_báo_giá ($) [Sửa trực tiếp]</div></th>
+            <th><span class="col-letter">E</span><div class="th-btn">Lead_time_chuẩn</div></th>
+            <th><span class="col-letter">F</span><div class="th-btn">Trạng_thái</div></th>
           </tr>
         </thead>
         <tbody>${rowsHtml}</tbody>
       </table>
     `;
 
-    els.sheetMeta.textContent = `Reference Table B · ${state.master.length} SKUs (Live XLOOKUP target)`;
+    els.sheetMeta.textContent = `Bảng tham chiếu B · ${state.master.length} mã SKU (Nguồn tra cứu của hàm XLOOKUP)`;
 
     els.gridWrap.querySelectorAll('.inline-price-input').forEach(input => {
       input.addEventListener('change', () => {
@@ -344,7 +347,7 @@ window.initExcelLab = function initExcelLab(onDatasetChange) {
         if (target) {
           const old = target.quotePrice;
           target.quotePrice = val;
-          state.lastLog = `Updated ${target.sku} quote price: $${old.toFixed(2)} -> $${val.toFixed(2)}. XLOOKUP variances recalculated.`;
+          state.lastLog = `Đã cập nhật đơn giá ${target.sku}: $${old.toFixed(2)} -> $${val.toFixed(2)}. Hàm XLOOKUP và Dashboard đã tự tính lại.`;
           render();
         }
       });
@@ -354,14 +357,22 @@ window.initExcelLab = function initExcelLab(onDatasetChange) {
   function renderPivotSheet(evaluated) {
     const dim = state.pivotRowDim;
     const metric = state.pivotMetric;
+    const dimLabels = {
+      region: 'Khu vực',
+      channel: 'Kênh bán hàng',
+      category: 'Nhóm hàng (XLOOKUP)',
+      owner: 'Nhân sự phụ trách',
+      status: 'Trạng thái kiểm duyệt',
+    };
 
     els.cellRef.textContent = 'PIVOT';
     els.formulaText.textContent = `=PIVOTBY(PO_Orders[${dim.toUpperCase()}], "${metric.toUpperCase()}", SUM/COUNT)`;
-    els.formulaHint.textContent = 'Live Pivot aggregation from active dataset';
+    els.formulaHint.textContent = 'Tổng hợp Pivot trực tiếp từ tập dữ liệu đang mở';
 
     const groups = new Map();
     evaluated.forEach(r => {
-      const key = r[dim] || '(Blank)';
+      const rawKey = r[dim] || '(Trống)';
+      const key = dim === 'status' ? (ISSUE_LABELS[rawKey] || rawKey) : rawKey;
       if (!groups.has(key)) {
         groups.set(key, { key, orders: 0, value: 0, absVar: 0, issues: 0, clean: 0 });
       }
@@ -391,7 +402,7 @@ window.initExcelLab = function initExcelLab(onDatasetChange) {
           <td style="font-weight:600;color:var(--ink-0)">${g.key}</td>
           <td class="num">${g.orders}</td>
           <td class="num">${formatCurrency(g.value)}</td>
-          <td class="num" style="color:${g.absVar > 0 ? '#fb7185' : '#34d399'}">${formatCurrency(g.absVar)}</td>
+          <td class="num" style="color:${g.absVar > 0 ? '#be123c' : '#047857'}">${formatCurrency(g.absVar)}</td>
           <td class="num">${g.issues}</td>
           <td class="num">${cleanPct}%</td>
           <td>
@@ -405,42 +416,42 @@ window.initExcelLab = function initExcelLab(onDatasetChange) {
       <div class="pivot-panel">
         <div class="pivot-controls">
           <label class="pivot-group">
-            <span>Rows (Group By):</span>
+            <span>Nhóm dòng theo (Rows):</span>
             <select id="pivotDimSelect" class="lab-select">
-              <option value="region" ${dim === 'region' ? 'selected' : ''}>Region</option>
-              <option value="channel" ${dim === 'channel' ? 'selected' : ''}>Channel</option>
-              <option value="category" ${dim === 'category' ? 'selected' : ''}>SKU Category (XLOOKUP)</option>
-              <option value="owner" ${dim === 'owner' ? 'selected' : ''}>Ops Owner</option>
-              <option value="status" ${dim === 'status' ? 'selected' : ''}>Validation Status</option>
+              <option value="region" ${dim === 'region' ? 'selected' : ''}>Khu vực</option>
+              <option value="channel" ${dim === 'channel' ? 'selected' : ''}>Kênh bán hàng</option>
+              <option value="category" ${dim === 'category' ? 'selected' : ''}>Nhóm hàng (từ XLOOKUP)</option>
+              <option value="owner" ${dim === 'owner' ? 'selected' : ''}>Phụ trách đơn</option>
+              <option value="status" ${dim === 'status' ? 'selected' : ''}>Trạng thái kiểm tra</option>
             </select>
           </label>
           <label class="pivot-group">
-            <span>Sort &amp; Bar Metric:</span>
+            <span>Sắp xếp theo chỉ số:</span>
             <select id="pivotMetricSelect" class="lab-select">
-              <option value="value" ${metric === 'value' ? 'selected' : ''}>Total PO Value ($)</option>
-              <option value="orders" ${metric === 'orders' ? 'selected' : ''}>Order Count</option>
-              <option value="absVar" ${metric === 'absVar' ? 'selected' : ''}>Abs Price Variance ($)</option>
-              <option value="issues" ${metric === 'issues' ? 'selected' : ''}>Flagged Issues</option>
+              <option value="value" ${metric === 'value' ? 'selected' : ''}>Tổng giá trị PO ($)</option>
+              <option value="orders" ${metric === 'orders' ? 'selected' : ''}>Số lượng đơn</option>
+              <option value="absVar" ${metric === 'absVar' ? 'selected' : ''}>Tổng lệch giá ($)</option>
+              <option value="issues" ${metric === 'issues' ? 'selected' : ''}>Số đơn có cảnh báo</option>
             </select>
           </label>
         </div>
         <div class="pipe-table-wrap">
-          <table class="mini-table" aria-label="Dynamic Pivot Summary">
+          <table class="mini-table" aria-label="Bảng tổng hợp Pivot Table">
             <thead>
               <tr>
-                <th>Row Label (${dim})</th>
-                <th style="text-align:right">Orders</th>
-                <th style="text-align:right">Sum PO Value</th>
-                <th style="text-align:right">Abs Price Variance</th>
-                <th style="text-align:right">Issues</th>
-                <th style="text-align:right">Clean %</th>
-                <th>Distribution</th>
+                <th>Nhóm (${dimLabels[dim] || dim})</th>
+                <th style="text-align:right">Số đơn</th>
+                <th style="text-align:right">Tổng giá trị PO</th>
+                <th style="text-align:right">Tổng chênh lệch giá</th>
+                <th style="text-align:right">Đơn cần xử lý</th>
+                <th style="text-align:right">Tỷ lệ sạch</th>
+                <th>Tỷ trọng</th>
               </tr>
             </thead>
             <tbody>
               ${rowsHtml}
-              <tr style="background:rgba(16,185,129,0.08);font-weight:700">
-                <td style="color:var(--ink-0)">Grand Total</td>
+              <tr style="background:var(--emerald-soft);font-weight:700">
+                <td style="color:var(--ink-0)">Tổng cộng (Grand Total)</td>
                 <td class="num">${grand.orders}</td>
                 <td class="num">${formatCurrency(grand.value)}</td>
                 <td class="num">${formatCurrency(grand.absVar)}</td>
@@ -454,7 +465,7 @@ window.initExcelLab = function initExcelLab(onDatasetChange) {
       </div>
     `;
 
-    els.sheetMeta.textContent = `Pivot Table · ${list.length} groups aggregated from ${evaluated.length} rows`;
+    els.sheetMeta.textContent = `Pivot Table · ${list.length} nhóm tổng hợp từ ${evaluated.length} dòng dữ liệu`;
 
     document.getElementById('pivotDimSelect').addEventListener('change', e => {
       state.pivotRowDim = e.target.value;
@@ -485,7 +496,7 @@ window.initExcelLab = function initExcelLab(onDatasetChange) {
     }
   }
 
-  // --- Cleaning & Action Handlers ---
+  // --- Các thao tác làm sạch dữ liệu thực tế ---
   function applyTrimNormalize() {
     let changes = 0;
     state.orders.forEach(r => {
@@ -498,8 +509,8 @@ window.initExcelLab = function initExcelLab(onDatasetChange) {
     });
     state.flags.trimmed = true;
     state.lastLog = changes > 0
-      ? `Trim & Normalize applied: standardized ${changes} cells (Account casing, Channel labels, SKU codes).`
-      : 'All text fields are already normalized.';
+      ? `Đã chuẩn hóa ${changes} ô dữ liệu (xóa khoảng trắng thừa, chuẩn hóa chữ hoa/thường tên KH, Kênh, Mã SKU).`
+      : 'Toàn bộ định dạng văn bản và mã SKU đã chuẩn.';
     render();
   }
 
@@ -514,8 +525,8 @@ window.initExcelLab = function initExcelLab(onDatasetChange) {
     const removed = before - state.orders.length;
     state.flags.deduped = true;
     state.lastLog = removed > 0
-      ? `Removed ${removed} duplicate PO rows (PO-2603, PO-2611). Dataset: ${before} -> ${state.orders.length} unique POs.`
-      : 'Zero duplicate PO records detected.';
+      ? `Đã lọc bỏ ${removed} dòng trùng mã PO (PO-2603, PO-2611). Tập dữ liệu còn ${state.orders.length}/${before} đơn duy nhất.`
+      : 'Không còn mã PO nào bị trùng lặp.';
     render();
   }
 
@@ -538,8 +549,8 @@ window.initExcelLab = function initExcelLab(onDatasetChange) {
     });
     state.flags.filledMissing = true;
     state.lastLog = patches > 0
-      ? `Patched ${patches} missing required fields using catalog lead-time rules and fallback Ops-Queue owner.`
-      : 'No blank required fields remaining.';
+      ? `Đã bổ sung ${patches} ô bị bỏ trống dựa theo Lead time chuẩn và hàng đợi phân bổ Ops-Queue.`
+      : 'Không còn ô dữ liệu bắt buộc nào bị trống.';
     render();
   }
 
@@ -547,26 +558,26 @@ window.initExcelLab = function initExcelLab(onDatasetChange) {
     applyTrimNormalize();
     applyRemoveDuplicates();
     applyFillMissing();
-    state.lastLog = 'Applied full cleaning pass (Trim + Deduplicate + Fill Missing). Remaining red flags are real PO-vs-Quote & SKU discrepancies requiring ops follow-up.';
+    state.lastLog = 'Đã làm sạch toàn bộ lỗi định dạng, trùng lặp và ô trống. Các dòng đỏ còn lại là sai lệch giá PO/mã SKU cần giữ lại để đối soát với Sales.';
     render();
   }
 
   function resetAll() {
     state.orders = cloneOrders(RAW_ORDERS);
     state.master = cloneMaster(SKU_MASTER);
-    state.flags = { trimmed: false, deduped: false, filledMissing: false, reconciledLookup: true };
+    state.flags = { trimmed: false, deduped: false, filledMissing: false };
     state.fixedCells.clear();
     state.search = '';
     state.statusFilter = 'ALL';
     els.searchInput.value = '';
     els.statusSelect.value = 'ALL';
-    state.lastLog = 'Reset to untouched Raw Synthetic Dataset (20 rows, all defects restored).';
+    state.lastLog = 'Đã khôi phục nguyên bản 20 dòng dữ liệu thô giả lập (giữ nguyên toàn bộ lỗi ban đầu).';
     render();
   }
 
   function exportCsv() {
     const evaluated = getEvaluatedRows();
-    const headers = ['PO_Number', 'Period', 'Account', 'Channel', 'Region', 'SKU_Code', 'Qty', 'PO_Price', 'Quote_Price', 'Variance', 'ETA_Date', 'Owner', 'Validation_Status'];
+    const headers = ['Ma_PO', 'Ky', 'Khach_hang', 'Kenh_ban', 'Khu_vuc', 'Ma_SKU', 'So_luong', 'Gia_PO', 'Gia_Bao_gia', 'Chenh_lech', 'Ngay_giao', 'Phu_trach', 'Trang_thai'];
     const lines = [headers.join(',')];
     evaluated.forEach(r => {
       const vals = [
@@ -580,20 +591,19 @@ window.initExcelLab = function initExcelLab(onDatasetChange) {
       ];
       lines.push(vals.join(','));
     });
-    const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+    const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'mai_ops_lab_reconciled_demo.csv';
+    a.download = 'mai_sales_admin_excel_lab_demo.csv';
     document.body.appendChild(a);
     a.click();
     a.remove();
     URL.revokeObjectURL(url);
-    state.lastLog = `Exported ${evaluated.length} rows to mai_ops_lab_reconciled_demo.csv.`;
+    state.lastLog = `Đã xuất ${evaluated.length} dòng ra file mai_sales_admin_excel_lab_demo.csv.`;
     els.changelog.textContent = state.lastLog;
   }
 
-  // Wire listeners
   els.btnTrim.addEventListener('click', applyTrimNormalize);
   els.btnDedup.addEventListener('click', applyRemoveDuplicates);
   els.btnFill.addEventListener('click', applyFillMissing);
