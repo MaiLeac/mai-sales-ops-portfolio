@@ -427,6 +427,111 @@ button, input, select { font: inherit; color: inherit; }
   color: var(--ink-0);
 }
 
+/* ---------- 1b. CASE STUDIES (REAL EXPERIENCE) ---------- */
+.case-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.case-card {
+  background: var(--bg-1);
+  border: 1px solid var(--line-strong);
+  border-top: 2px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 22px 22px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.case-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.case-company {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+}
+
+.case-role {
+  display: block;
+  margin-top: 3px;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--ink-0);
+}
+
+.case-dates {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-3);
+  white-space: nowrap;
+  padding-top: 2px;
+}
+
+.case-block {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.case-block-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.case-block p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--ink-2);
+}
+
+.case-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.case-tool-chip {
+  padding: 3px 9px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line-strong);
+  background: var(--bg-2);
+  color: var(--ink-2);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.case-supporting {
+  margin: 20px 0 0;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--ink-2);
+  max-width: 76ch;
+}
+
+.case-supporting strong {
+  color: var(--ink-0);
+}
+
 /* ---------- 2. ANIMATED 5-STEP DATA FLOW (ARCHITECTURAL) ---------- */
 .flow-shell {
   background: var(--bg-1);
@@ -876,6 +981,7 @@ button, input, select { font: inherit; color: inherit; }
 .sheet-table tbody td.cell-error { background: var(--err-soft); color: var(--err); font-weight: 500; }
 .sheet-table tbody td.cell-warn  { background: var(--warn-soft); color: var(--warn); font-weight: 500; }
 .sheet-table tbody td.cell-fixed { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.sheet-table tbody td.cell-pending { background: var(--warn-soft); color: var(--warn); font-weight: 500; box-shadow: inset 0 0 0 1px var(--warn-border); }
 .sheet-table tbody tr.row-dup td:not(.row-num) { background: #fff7f7; }
 
 .status-chip {
@@ -1261,7 +1367,7 @@ footer {
   .topbar-inner { gap: 8px; }
   .sheet-tabs { max-width: 100%; overflow-x: auto; }
   .meta-pill { white-space: normal; }
-  .hero-context-strip, .pipeline-stepper, .dash-kpis, .pipe-diff-bar { grid-template-columns: 1fr; }
+  .hero-context-strip, .pipeline-stepper, .dash-kpis, .pipe-diff-bar, .case-grid { grid-template-columns: 1fr; }
   .kpi-tile, .diff-stat, .stage-stat { border-right: 0; border-bottom: 1px solid var(--line); }
   .kpi-tile:last-child, .diff-stat:last-child, .stage-stat:last-child { border-bottom: 0; }
   .formula-bar { grid-template-columns: 58px 30px 1fr; }

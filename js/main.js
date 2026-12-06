@@ -62,15 +62,23 @@ document.addEventListener('DOMContentLoaded', () => {
     const pct3 = Number(((st3.map(r => evaluateRow(r, st3, mMap)).filter(r => r.status === 'CLEAN').length / st3.length) * 100).toFixed(1));
     const st4 = st3.map(r => {
       const m = mMap.get(r.sku);
-      return {
-        ...r,
-        etaDate: r.etaDate || `${r.period}-${String(Math.min(28, 12 + (m ? m.stdLeadDays : 7))).padStart(2, '0')}`,
-        owner: r.owner || 'Ops-Queue',
-      };
+      // Gợi ý ETA/phụ trách cho ô trống KHÔNG phải là xác nhận thật — đánh dấu rõ để
+      // evaluateRow giữ các dòng này ở trạng thái "chờ xác nhận", không tính là sạch.
+      const out = { ...r };
+      if (!out.etaDate) {
+        out.etaDate = `${out.period}-${String(Math.min(28, 12 + (m ? m.stdLeadDays : 7))).padStart(2, '0')}`;
+        out.etaAutoFilled = true;
+      }
+      if (!out.owner) {
+        out.owner = 'Ops-Queue';
+        out.ownerAutoFilled = true;
+      }
+      return out;
     });
     const pct4 = Number(((st4.map(r => evaluateRow(r, st4, mMap)).filter(r => r.status === 'CLEAN').length / st4.length) * 100).toFixed(1));
-    // Sau bước phân loại/tách đối soát XLOOKUP: 100% bản ghi đã kiểm soát (13 hợp lệ + 5 tách xác minh)
-    const cleanCurve = [pct1, pct2, pct3, pct4, 100];
+    // Bước 5 (Báo cáo) chỉ tổng hợp lại theo kênh bán, không làm sạch thêm dữ liệu —
+    // nên tỷ lệ sạch thực sự không đổi so với bước 4. Không bịa một điểm 100% ở cuối.
+    const cleanCurve = [pct1, pct2, pct3, pct4, pct4];
     const unresolvedCurve = cleanCurve.map(v => Number((100 - v).toFixed(1)));
 
     heroChart = window.echarts.init(heroChartDom);
@@ -91,7 +99,7 @@ document.addEventListener('DOMContentLoaded', () => {
       xAxis: {
         type: 'category',
         boundaryGap: false,
-        data: ['Dữ liệu thô', 'Làm sạch', 'Lọc trùng', 'Điền thiếu', 'Đã kiểm soát'],
+        data: ['Dữ liệu thô', 'Làm sạch', 'Lọc trùng', 'Gợi ý ô thiếu', 'Báo cáo'],
         axisLine: { lineStyle: { color: '#d4d4d8' } },
         axisTick: { show: false },
         axisLabel: { color: '#52525b', fontFamily: FONT_VI, fontSize: 11 },

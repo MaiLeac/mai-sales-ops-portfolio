@@ -27,6 +27,7 @@ window.initExcelLab = function initExcelLab(onDatasetChange) {
     SKU_NOT_FOUND: 'Thiếu mã SKU',
     MISSING_FIELD: 'Thiếu dữ liệu',
     FORMAT_NOISE: 'Lỗi định dạng',
+    PENDING_CONFIRM: 'Cần xác nhận thủ công',
   };
 
   const state = {
@@ -180,6 +181,7 @@ window.initExcelLab = function initExcelLab(onDatasetChange) {
     const priceDiff = evaluated.filter(r => r.isPriceDiff).length;
     const skuMissing = evaluated.filter(r => r.isSkuMissing).length;
     const formatNoise = evaluated.filter(r => r.hasWhitespace).length;
+    const pendingConfirm = evaluated.filter(r => r.isPendingConfirm).length;
 
     els.valPills.innerHTML = [
       `<span class="val-pill ok">Hợp lệ: ${clean}/${total}</span>`,
@@ -188,6 +190,7 @@ window.initExcelLab = function initExcelLab(onDatasetChange) {
       `<span class="val-pill ${skuMissing ? 'err' : 'ok'}">Thiếu SKU: ${skuMissing}</span>`,
       `<span class="val-pill ${missing ? 'warn' : 'ok'}">Thiếu ô: ${missing}</span>`,
       `<span class="val-pill ${formatNoise ? 'warn' : 'ok'}">Lỗi định dạng: ${formatNoise}</span>`,
+      `<span class="val-pill ${pendingConfirm ? 'warn' : 'ok'}">Chờ xác nhận thủ công: ${pendingConfirm}</span>`,
     ].join('');
 
     els.changelog.textContent = state.lastLog;
@@ -253,6 +256,8 @@ window.initExcelLab = function initExcelLab(onDatasetChange) {
         if (col.key === 'quotePrice' && row.isSkuMissing) classes.push('cell-error');
         if (col.key === 'variance' && row.isPriceDiff) classes.push('cell-error');
         if ((col.key === 'etaDate' || col.key === 'owner') && !row[col.key]) classes.push('cell-warn');
+        if (col.key === 'etaDate' && row.etaAutoFilled) classes.push('cell-pending');
+        if (col.key === 'owner' && row.ownerAutoFilled) classes.push('cell-pending');
 
         let display = '';
         if (col.key === 'poPrice' || col.key === 'quotePrice') {
@@ -266,7 +271,10 @@ window.initExcelLab = function initExcelLab(onDatasetChange) {
           const key = row.issues.length ? row.issues[0] : 'CLEAN';
           display = `<span class="status-chip ${badgeCls}">${ISSUE_LABELS[key] || key}</span>`;
         } else if (col.key === 'etaDate' || col.key === 'owner') {
-          display = row[col.key] ? row[col.key] : '<span style="color:#b45309;font-family:var(--font-mono)">[TRỐNG]</span>';
+          const autoFilled = (col.key === 'etaDate' && row.etaAutoFilled) || (col.key === 'owner' && row.ownerAutoFilled);
+          if (!row[col.key]) display = '<span style="color:#b45309;font-family:var(--font-mono)">[TRỐNG]</span>';
+          else if (autoFilled) display = `${row[col.key]} <span style="color:#b45309;font-size:10.5px">(gợi ý, chờ duyệt)</span>`;
+          else display = String(row[col.key]);
         } else {
           display = String(row[col.key]);
         }
@@ -568,18 +576,20 @@ window.initExcelLab = function initExcelLab(onDatasetChange) {
         const m = masterMap.get(normalizeSku(r.sku));
         const lead = m ? m.stdLeadDays : 7;
         r.etaDate = `${r.period}-${String(Math.min(28, 12 + lead)).padStart(2, '0')}`;
+        r.etaAutoFilled = true;
         state.fixedCells.add(`${r.id}:etaDate`);
         patches++;
       }
       if (!r.owner) {
         r.owner = 'Ops-Queue';
+        r.ownerAutoFilled = true;
         state.fixedCells.add(`${r.id}:owner`);
         patches++;
       }
     });
     state.flags.filledMissing = true;
     state.lastLog = patches > 0
-      ? `Đã bổ sung ${patches} ô bị bỏ trống dựa theo Lead time chuẩn và hàng đợi phân bổ Ops-Queue.`
+      ? `Đã gợi ý ${patches} ô trống theo Lead time chuẩn và hàng đợi Ops-Queue — đây là giá trị đề xuất, các dòng này vẫn ở trạng thái "Cần xác nhận thủ công" cho tới khi người phụ trách duyệt lại, không tự tính là đã xử lý xong.`
       : 'Không còn ô dữ liệu bắt buộc nào bị trống.';
     render();
   }
@@ -588,7 +598,7 @@ window.initExcelLab = function initExcelLab(onDatasetChange) {
     applyTrimNormalize();
     applyRemoveDuplicates();
     applyFillMissing();
-    state.lastLog = 'Đã làm sạch toàn bộ lỗi định dạng, trùng lặp và ô trống. Các dòng đỏ còn lại là sai lệch giá PO/mã SKU cần giữ lại để đối soát với Sales.';
+    state.lastLog = 'Đã chuẩn hóa định dạng, lọc trùng và gợi ý các ô trống. Dòng đỏ = sai lệch giá PO/mã SKU cần đối soát với Sales; dòng vàng = giá trị do hệ thống gợi ý, còn chờ người phụ trách xác nhận thủ công.';
     render();
   }
 

@@ -49,18 +49,24 @@ window.initDataPipeline = function initDataPipeline() {
       const m = masterMap.get(next.sku);
       const lead = m ? m.stdLeadDays : 7;
       next.etaDate = `${next.period}-${String(Math.min(28, 12 + lead)).padStart(2, '0')}`;
-      missingPatched.push({ po: next.po, field: 'Ngày giao', before: '[Trống]', after: next.etaDate });
+      next.etaAutoFilled = true;
+      missingPatched.push({ po: next.po, field: 'Ngày giao', before: '[Trống]', after: `${next.etaDate} (gợi ý)` });
     }
     if (!next.owner) {
       next.owner = 'Ops-Queue';
-      missingPatched.push({ po: next.po, field: 'Phụ trách', before: '[Trống]', after: 'Ops-Queue' });
+      next.ownerAutoFilled = true;
+      missingPatched.push({ po: next.po, field: 'Phụ trách', before: '[Trống]', after: 'Ops-Queue (gợi ý)' });
     }
     stage3Rows.push(next);
   });
 
+  // Một ô được hệ thống TỰ GỢI Ý (ETA theo lead time, Ops-Queue) không tương đương một ô đã
+  // được người phụ trách XÁC NHẬN. Giữ nguyên trạng thái "chờ xác nhận" (WARNING) cho các dòng
+  // này — không gộp chung vào nhóm "sẵn sàng lên ERP" — để không tạo ảo giác đã xử lý xong.
   const stage4Eval = stage3Rows.map(r => evaluateRow(r, stage3Rows, masterMap));
-  const discrepancies = stage4Eval.filter(r => r.isPriceDiff || r.isSkuMissing);
-  const reconciledReady = stage4Eval.filter(r => !r.isPriceDiff && !r.isSkuMissing);
+  const reconciledReady = stage4Eval.filter(r => r.status === 'CLEAN');
+  const pendingConfirm = stage4Eval.filter(r => r.status === 'WARNING');
+  const discrepancies = stage4Eval.filter(r => r.status === 'ERROR');
 
   const channelRollupMap = new Map();
   stage4Eval.forEach(r => {
@@ -90,14 +96,20 @@ window.initDataPipeline = function initDataPipeline() {
     SKU_NOT_FOUND: 'Thiếu mã SKU',
     MISSING_FIELD: 'Thiếu dữ liệu',
     FORMAT_NOISE: 'Lỗi định dạng',
+    PENDING_CONFIRM: 'Cần xác nhận thủ công',
   };
 
   const s1Clean = stage1Eval.filter(r => r.status === 'CLEAN').length;
   const s2Clean = stage2Eval.filter(r => r.status === 'CLEAN').length;
   const s1CleanPct = Math.round((s1Clean / stage1Rows.length) * 100);
   const s2CleanPct = Math.round((s2Clean / stage2Rows.length) * 100);
+  // Ba nhóm thật sau bước 4: sẵn sàng lên ERP (clean) / cần người xác nhận ETA-phụ trách
+  // (pending) / còn lệch giá hoặc thiếu SKU, phải đối soát với Sales (error). Không gộp
+  // "pending" vào "clean" — đó chính là lỗi tư duy đã bị chỉ ra.
   const s4CleanPct = Math.round((reconciledReady.length / stage4Eval.length) * 100);
+  const s4PendingPct = Math.round((pendingConfirm.length / stage4Eval.length) * 100);
   const s4HoldPct = 100 - s4CleanPct;
+  const s4ErrPct = Math.max(0, 100 - s4CleanPct - s4PendingPct);
 
   const STAGES = [
     {
@@ -150,15 +162,15 @@ window.initDataPipeline = function initDataPipeline() {
       title: 'Lọc trùng & Điền thiếu',
       shortMetric: `Loại ${droppedDups.length} dòng trùng`,
       heading: 'Bước 03 — Loại đơn trùng & Bổ sung trường bắt buộc',
-      summary: 'Loại bỏ các dòng PO gửi lặp để tránh xuất trùng hàng, đồng thời điền ngày giao dự kiến theo Lead time chuẩn.',
+      summary: 'Loại bỏ các dòng PO gửi lặp, đồng thời GỢI Ý ngày giao dự kiến theo Lead time chuẩn và người phụ trách tạm — đây là giá trị đề xuất, vẫn cần người phụ trách xác nhận lại, không tự tính là đã xử lý xong.',
       formula: '=IF(COUNTIF($A$2:A2, A2)>1, "LOẠI", "GIỮ")',
-      meter: { clean: s4CleanPct, hold: s4HoldPct, err: 0, label: `Còn ${stage3Rows.length} đơn duy nhất (${reconciledReady.length} hợp lệ, ${discrepancies.length} chờ đối soát giá/SKU)` },
+      meter: { clean: s4CleanPct, hold: s4PendingPct + s4ErrPct, err: 0, label: `Còn ${stage3Rows.length} đơn duy nhất (${pendingConfirm.length} đơn có ô vừa được gợi ý, cần xác nhận thủ công)` },
       stats: [
         { label: 'Dòng trùng đã loại', val: `${droppedDups.length} dòng` },
-        { label: 'Ô trống đã điền', val: `${missingPatched.length} ô` },
+        { label: 'Ô trống đã gợi ý', val: `${missingPatched.length} ô` },
         { label: 'Đơn duy nhất', val: `${stage3Rows.length}` },
       ],
-      tableHeaders: ['Mã PO', 'Quy tắc kiểm tra', 'Ban đầu', 'Sau xử lý'],
+      tableHeaders: ['Mã PO', 'Quy tắc kiểm tra', 'Ban đầu', 'Giá trị gợi ý (chờ xác nhận)'],
       tableRows: [
         ...droppedDups.map(po => [
           `<span class="mono">${po}</span>`,
@@ -180,12 +192,12 @@ window.initDataPipeline = function initDataPipeline() {
       title: 'Đối soát PO',
       shortMetric: `Tách ${discrepancies.length} đơn lệch`,
       heading: 'Bước 04 — Đối chiếu đơn giá PO với Báo giá chuẩn',
-      summary: 'Tự động so đơn giá PO với bảng SKU_Master: đơn khớp đẩy thẳng lên ERP, đơn lệch giá hoặc sai SKU giữ lại xác minh.',
+      summary: 'Tự động so đơn giá PO với bảng SKU_Master: đơn khớp chuẩn và đủ dữ liệu xác nhận mới đẩy lên ERP; đơn lệch giá/sai SKU hoặc chỉ có dữ liệu gợi ý đều giữ lại, không gộp vào "đã xử lý".',
       formula: '=XLOOKUP(D2, SKU_Master!A:A, SKU_Master!D:D, "#N/A")',
-      meter: { clean: s4CleanPct, hold: s4HoldPct, err: 0, label: `${reconciledReady.length} đơn (${s4CleanPct}%) khớp chuẩn · ${discrepancies.length} đơn (${s4HoldPct}%) giữ đối soát` },
+      meter: { clean: s4CleanPct, hold: s4PendingPct, err: s4ErrPct, label: `${reconciledReady.length} đơn (${s4CleanPct}%) sẵn sàng lên ERP · ${pendingConfirm.length} đơn (${s4PendingPct}%) cần xác nhận ETA/phụ trách · ${discrepancies.length} đơn (${s4ErrPct}%) chờ đối soát giá/SKU` },
       stats: [
         { label: 'Sẵn sàng lên ERP', val: `${reconciledReady.length}/${stage4Eval.length}` },
-        { label: 'Đơn cần xác minh', val: `${discrepancies.length} đơn` },
+        { label: 'Cần xác nhận thủ công', val: `${pendingConfirm.length} đơn` },
         { label: 'Tổng lệch giá', val: `$${discrepancies.reduce((s, r) => s + (r.variance ? Math.abs(r.variance) : 0), 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}` },
       ],
       tableHeaders: ['Mã PO', 'Mã SKU', 'PO vs Báo giá', 'Chênh lệch', 'Xử lý'],
@@ -203,12 +215,12 @@ window.initDataPipeline = function initDataPipeline() {
       title: 'Báo cáo',
       shortMetric: 'Tổng hợp 3 kênh',
       heading: 'Bước 05 — Tổng hợp báo cáo sạch theo Kênh bán',
-      summary: 'Tách bạch rõ doanh số đơn hợp lệ và đơn treo đối soát theo từng kênh bán để quản lý nắm chính xác tiến độ.',
+      summary: `100% đơn hàng (${stage4Eval.length}/${stage4Eval.length}) đã được PHÂN LOẠI rõ ràng theo kênh bán — nghĩa là mỗi đơn đều có một trạng thái dứt khoát để quản lý tra cứu, KHÔNG có nghĩa là 100% đã xử lý xong: vẫn còn ${pendingConfirm.length} đơn chờ xác nhận thủ công và ${discrepancies.length} đơn chờ đối soát giá/SKU.`,
       formula: '=SUMIFS(PO_Total, Channel, "Direct B2B", Status, "CLEAN")',
-      meter: { clean: 100, hold: 0, err: 0, label: `100% (${stage4Eval.length}/${stage4Eval.length}) đơn hàng đã được phân loại rõ ràng trước khi lập báo cáo` },
+      meter: { clean: s4CleanPct, hold: s4PendingPct, err: s4ErrPct, label: `${reconciledReady.length} đơn (${s4CleanPct}%) hợp lệ · ${pendingConfirm.length} đơn (${s4PendingPct}%) chờ xác nhận · ${discrepancies.length} đơn (${s4ErrPct}%) chờ đối soát — cả 3 nhóm đều đã được phân loại, không phải "100% xong"` },
       stats: [
-        { label: 'Tổng đơn đã kiểm', val: `${stage4Eval.length}` },
-        { label: 'Tỷ lệ khớp chuẩn', val: `${((reconciledReady.length / stage4Eval.length) * 100).toFixed(1)}%` },
+        { label: 'Tổng đơn đã phân loại', val: `${stage4Eval.length}/${stage4Eval.length}` },
+        { label: 'Tỷ lệ thực sự sẵn sàng', val: `${((reconciledReady.length / stage4Eval.length) * 100).toFixed(1)}%` },
         { label: 'Tổng giá trị', val: `$${stage4Eval.reduce((s, r) => s + r.poTotal, 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}` },
       ],
       tableHeaders: ['Kênh bán hàng', 'Số đơn', 'Hợp lệ', 'Treo đối soát', 'Tổng giá trị'],

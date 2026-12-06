@@ -115,6 +115,11 @@ window.OPS_DATA = (() => {
     const isMissing = !row.etaDate || !row.owner;
     const isSkuMissing = !master;
     const isPriceDiff = quotePrice !== null && Math.abs(row.poPrice - quotePrice) > 0.001;
+    // A blank ETA/owner that gets auto-suggested (Lead time default, Ops-Queue) is NOT the
+    // same thing as a human-verified value. It must stay flagged for manual confirmation —
+    // never silently reclassified as CLEAN — so the demo doesn't claim 100% resolved when
+    // part of it is a placeholder nobody has actually checked yet.
+    const isPendingConfirm = Boolean(row.etaAutoFilled || row.ownerAutoFilled);
 
     const issues = [];
     if (isDuplicate) issues.push('DUPLICATE_PO');
@@ -122,10 +127,11 @@ window.OPS_DATA = (() => {
     if (isMissing) issues.push('MISSING_FIELD');
     if (isSkuMissing) issues.push('SKU_NOT_FOUND');
     if (isPriceDiff) issues.push('PRICE_MISMATCH');
+    if (isPendingConfirm) issues.push('PENDING_CONFIRM');
 
     let status = 'CLEAN';
     if (isSkuMissing || isPriceDiff || isDuplicate) status = 'ERROR';
-    else if (isMissing || hasWhitespace) status = 'WARNING';
+    else if (isMissing || hasWhitespace || isPendingConfirm) status = 'WARNING';
 
     return {
       ...row,
@@ -140,6 +146,7 @@ window.OPS_DATA = (() => {
       isMissing,
       isSkuMissing,
       isPriceDiff,
+      isPendingConfirm,
     };
   }
 
