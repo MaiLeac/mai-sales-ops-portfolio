@@ -695,7 +695,7 @@ button, input, select { font: inherit; color: inherit; }
   color: var(--ink-0);
 }
 
-.lab-input { width: 195px; }
+.lab-input { width: 245px; }
 .lab-input::placeholder { color: var(--ink-3); }
 
 /* Formula Bar */

@@ -93,19 +93,36 @@ window.initExcelLab = function initExcelLab(onDatasetChange) {
     return state.orders.map(row => evaluateRow(row, state.orders, masterMap));
   }
 
+  function foldVi(str) {
+    return String(str || '')
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/đ/g, 'd')
+      .replace(/Đ/g, 'D')
+      .toLowerCase();
+  }
+
   function getFilteredSortedRows(evaluated) {
-    const q = state.search.trim().toLowerCase();
+    const q = foldVi(state.search.trim());
     let list = evaluated.filter(r => {
       if (state.statusFilter !== 'ALL' && r.status !== state.statusFilter) return false;
       if (!q) return true;
-      return (
-        r.po.toLowerCase().includes(q) ||
-        r.account.toLowerCase().includes(q) ||
-        r.sku.toLowerCase().includes(q) ||
-        r.channel.toLowerCase().includes(q) ||
-        r.region.toLowerCase().includes(q) ||
-        r.issues.join(' ').toLowerCase().includes(q)
-      );
+      const issueViList = r.issues.length
+        ? r.issues.map(k => ISSUE_LABELS[k] || k).join(' ')
+        : ISSUE_LABELS.CLEAN;
+      const haystack = foldVi([
+        r.po,
+        r.account,
+        r.sku,
+        r.channel,
+        channelLabel(r.channel),
+        r.region,
+        r.owner,
+        r.etaDate,
+        r.issues.join(' '),
+        issueViList,
+      ].join(' '));
+      return haystack.includes(q);
     });
 
     const dir = state.sortDir === 'asc' ? 1 : -1;
@@ -625,6 +642,14 @@ window.initExcelLab = function initExcelLab(onDatasetChange) {
   els.btnExport.addEventListener('click', exportCsv);
 
   els.searchInput.addEventListener('input', e => {
+    state.search = e.target.value;
+    if (state.search.trim() && state.activeSheet !== 'orders') {
+      state.activeSheet = 'orders';
+    }
+    render();
+  });
+
+  els.searchInput.addEventListener('search', e => {
     state.search = e.target.value;
     render();
   });
