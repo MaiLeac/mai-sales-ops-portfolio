@@ -138,6 +138,21 @@
       border-top: 3px solid var(--accent);
       padding: 20px 22px;
       font-size: 13.5px;
+      scroll-margin-top: 76px;
+    }
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid #f3f4f6;
+    }
+    .contact-actions .btn-primary,
+    .contact-actions .btn-outline {
+      font-size: 12.5px;
+      padding: 6px 12px;
+      cursor: pointer;
     }
     .contact-panel h2 {
       font-size: 12px;
@@ -394,7 +409,7 @@
         <a href="#skills">Công cụ &amp; Kỹ năng</a>
         <a href="#contact">Liên hệ</a>
       </nav>
-      <a href="mailto:lethanhmaicombo@gmail.com" class="btn-primary">Liên hệ</a>
+      <a href="https://zalo.me/0847759130" target="_blank" rel="noopener" class="btn-primary">Liên hệ Zalo</a>
     </div>
   </header>
 
@@ -419,11 +434,16 @@
           <ul class="contact-list">
             <li><span>Họ tên</span><strong>Lê Thị Thanh Mai</strong></li>
             <li><span>Khu vực</span><strong>Đống Đa, Hà Nội</strong></li>
+            <li><span>Zalo</span><a href="https://zalo.me/0847759130" target="_blank" rel="noopener">zalo.me/0847759130</a></li>
             <li><span>Điện thoại</span><a href="tel:+84847759130">(+84) 847 759 130</a></li>
             <li><span>Email</span><a href="mailto:lethanhmaicombo@gmail.com">lethanhmaicombo@gmail.com</a></li>
             <li><span>LinkedIn</span><a href="https://linkedin.com/in/mai-le-420419222/" target="_blank" rel="noopener">mai-le-420419222</a></li>
             <li><span>GitHub</span><a href="https://github.com/MaiLeac" target="_blank" rel="noopener">github.com/MaiLeac</a></li>
           </ul>
+          <div class="contact-actions">
+            <a href="https://zalo.me/0847759130" target="_blank" rel="noopener" class="btn-primary">Nhắn Zalo</a>
+            <button type="button" class="btn-outline" id="copyEmailBtn">Copy Email</button>
+          </div>
         </aside>
       </div>
     </section>
@@ -819,6 +839,31 @@
     }
 
     renderKpiCase();
+
+    const copyEmailBtn = document.getElementById('copyEmailBtn');
+    if (copyEmailBtn) {
+      copyEmailBtn.addEventListener('click', async () => {
+        const email = 'lethanhmaicombo@gmail.com';
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(email);
+          } else {
+            const ta = document.createElement('textarea');
+            ta.value = email;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            ta.remove();
+          }
+          copyEmailBtn.textContent = 'Đã copy Email';
+          setTimeout(() => { copyEmailBtn.textContent = 'Copy Email'; }, 2000);
+        } catch {
+          copyEmailBtn.textContent = email;
+        }
+      });
+    }
   </script>
 </body>
 </html>
