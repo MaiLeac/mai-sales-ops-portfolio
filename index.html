@@ -8,17 +8,17 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
   <style>
     @import url("tokens.css");
     @import url("base.css");
 
-    /* Hallmark v2.0.0 · built: Claude · theme: almanac (dealt 3/3, seed sales-operations-portfolio-job-191a·1a9dd551·2026-12-06·r0) · genre: editorial · redesign: full · scope: app */
-    /* Critique: replaced the gradient hero and four colour-coded cards with one restrained system, ink, paper and a single accent, so the tables and figures carry the page instead of per-section colour. */
+    /* Hallmark v2.0.0 · built: Claude · theme: custom direction (not dealt — grounded in the user's own TailAdmin/Power BI references) · genre: modern-minimal · redesign: full · scope: app */
+    /* Critique: moved off the Almanac editorial system (muted slate paper, serif body) that read as washed-out and low-contrast for a dashboard; rebuilt on a white surface with one confident indigo accent used generously, filled status badges, and a card per case study, closer to the TailAdmin reference the page already cites. */
     /* Hallmark · dropped https://cdn.tailwindcss.com · every colour and font now resolves through the token system instead of the default Tailwind palette (Floor 48) */
     /* Hallmark · dropped https://cdn.jsdelivr.net/npm/chart.js · replaced with the same library pinned to a dated version, https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js, no behaviour change */
 
-    body { color: var(--color-ink-2); }
+    body { color: var(--color-ink-2); background: var(--color-paper-3); }
     h1, h2, h3 { font-weight: var(--display-weight); color: var(--color-ink); }
     a { color: var(--color-ink); text-decoration-color: var(--color-accent); text-underline-offset: 0.15em; }
     a:hover { text-decoration-thickness: 2px; }
@@ -36,16 +36,16 @@
     .topnav a:hover { color: var(--color-ink); text-decoration: underline; text-decoration-color: var(--color-accent); }
 
     /* ---- buttons / controls ---- */
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2xs); min-height: 40px; border: var(--rule-hair) solid var(--color-ink); border-radius: var(--radius-pill); padding: var(--space-xs) var(--space-md); font: 500 var(--text-sm)/1 var(--font-display); color: var(--color-ink); background: transparent; text-decoration: none; cursor: pointer; white-space: nowrap; }
-    .btn:hover { background: var(--color-paper-2); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2xs); min-height: 40px; border: var(--rule-hair) solid var(--color-rule-2); border-radius: var(--radius-control); padding: var(--space-xs) var(--space-md); font: 600 var(--text-sm)/1 var(--font-display); color: var(--color-ink-2); background: var(--color-paper); text-decoration: none; cursor: pointer; white-space: nowrap; }
+    .btn:hover { background: var(--color-paper-2); border-color: var(--color-muted); }
     .btn--primary { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); }
-    .btn--primary:hover { background: var(--color-accent-2); }
+    .btn--primary:hover { background: var(--color-accent-2); border-color: var(--color-accent-2); }
     .btn:active { transform: translateY(1px); }
     .btn:disabled, .btn[aria-disabled="true"] { opacity: 0.45; cursor: not-allowed; }
     .btn--sm { min-height: 36px; padding: var(--space-2xs) var(--space-sm); font-size: var(--text-xs); }
 
     select.field, label.field-label { font: 500 var(--text-xs)/1 var(--font-body); color: var(--color-muted); }
-    select.field { font-family: var(--font-body); font-size: var(--text-sm); color: var(--color-ink); border: var(--rule-hair) solid var(--color-muted); border-radius: var(--radius-pill); padding: var(--space-2xs) var(--space-sm); background: var(--color-paper); min-height: 36px; }
+    select.field { font-family: var(--font-body); font-size: var(--text-sm); color: var(--color-ink); border: var(--rule-hair) solid var(--color-rule-2); border-radius: var(--radius-control); padding: var(--space-2xs) var(--space-sm); background: var(--color-paper); min-height: 36px; }
 
     /* ---- sheet / surfaces ---- */
     .sheet { background: var(--color-sheet); border-top: var(--rule-bar) solid var(--color-ink); }
@@ -53,12 +53,13 @@
     .rule-firm { border-bottom: var(--rule-bar) solid var(--color-rule-2); }
     .rule-hair { border-top: var(--rule-hair) solid var(--color-rule); }
 
-    .section { padding-block: var(--space-2xl); border-top: var(--rule-hair) solid var(--color-rule); }
-    .section:first-of-type { border-top: none; }
-    .section__head { display: flex; flex-direction: column; gap: var(--space-md); padding-bottom: var(--space-lg); margin-bottom: var(--space-lg); border-bottom: var(--rule-bar) solid var(--color-rule-2); }
+    .section { background: var(--color-paper); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-card); box-shadow: var(--shadow-card); padding: var(--space-xl); margin-block: var(--space-xl); }
+    .section:first-of-type { margin-top: var(--space-2xl); }
+    .section:last-of-type { margin-bottom: var(--space-2xl); }
+    .section__head { display: flex; flex-direction: column; gap: var(--space-md); padding-bottom: var(--space-lg); margin-bottom: var(--space-lg); border-bottom: var(--rule-bar) solid var(--color-rule); }
     @media (min-width: 48rem) { .section__head { flex-direction: row; align-items: flex-end; justify-content: space-between; } }
     .section__head-main { display: flex; gap: var(--space-md); align-items: baseline; }
-    .folio { font-family: var(--font-outlier); font-size: var(--text-2xl); color: var(--color-rule-2); line-height: 1; flex-shrink: 0; }
+    .folio { font-family: var(--font-outlier); font-weight: 600; font-size: var(--text-2xl); color: var(--color-accent); line-height: 1; flex-shrink: 0; }
     .eyebrow { font: 500 var(--text-sm)/1.3 var(--font-body); color: var(--color-muted); }
     .section__lede { font-size: var(--text-sm); color: var(--color-muted); max-width: 62ch; margin-top: var(--space-2xs); }
 
@@ -92,9 +93,10 @@
     table.data tbody tr:hover { background: var(--color-paper-2); }
     .data-wrap { overflow-x: auto; }
     .sub { color: var(--color-muted); font-size: var(--text-xs); }
-    .tag { font: 500 var(--text-xs)/1 var(--font-body); padding: var(--space-3xs) var(--space-xs); border: var(--rule-hair) solid currentColor; border-radius: var(--radius-pill); display: inline-block; }
-    .tag--ok { color: var(--color-success); }
-    .tag--warn { color: var(--color-error); }
+    .tag { font: 600 var(--text-xs)/1 var(--font-body); padding: var(--space-2xs) var(--space-sm); border-radius: var(--radius-pill); display: inline-block; }
+    .tag--ok { color: var(--color-success-ink); background: var(--color-success-bg); }
+    .tag--mid { color: var(--color-warning-ink); background: var(--color-warning-bg); }
+    .tag--warn { color: var(--color-danger-ink); background: var(--color-danger-bg); }
 
     /* ---- index / capability list ---- */
     .index-list { border-top: var(--rule-bar) solid var(--color-rule-2); }
@@ -157,7 +159,7 @@
         <a href="#verified-experience">Kinh nghiệm</a>
         <a href="#references">Tham chiếu</a>
       </div>
-      <a href="mailto:lethanhmaicombo@gmail.com" class="btn btn--primary btn--sm">Liên hệ</a>
+      <a href="#contact" class="btn btn--primary btn--sm">Liên hệ</a>
     </div>
   </nav>
 
@@ -173,10 +175,11 @@
             Portfolio này trình bày <strong>4 mẫu công việc tương tác &amp; file Excel vận hành thực tế</strong> (dữ liệu giả lập, có gắn nhãn rõ) minh họa cách tổ chức dữ liệu khách hàng, đo lường KPI bán hàng, kiểm soát chứng từ theo quy chuẩn ISO-style và điều phối mua sắm, dựa trên nền tảng gần 5 năm làm việc thực tế với dữ liệu quy mô lớn, đơn hàng B2B trên Salesforce/ERP và đào tạo Cử nhân Kế toán.
           </p>
         </div>
-        <dl class="contact-well col-aside">
+        <dl class="contact-well col-aside" id="contact">
           <dt>Ứng viên</dt><dd>Lê Thị Thanh Mai</dd>
           <dt>Khu vực</dt><dd>Hà Nội</dd>
           <dt>Điện thoại</dt><dd>(+84) 847 759 130</dd>
+          <dt>Zalo</dt><dd><a href="https://zalo.me/84847759130" target="_blank">Nhắn Zalo</a></dd>
           <dt>Email</dt><dd><a href="mailto:lethanhmaicombo@gmail.com">lethanhmaicombo@gmail.com</a></dd>
           <dt>GitHub</dt><dd><a href="https://github.com/MaiLeac" target="_blank">github.com/MaiLeac</a></dd>
         </dl>
@@ -538,7 +541,7 @@
           <td class="num">${r.target} tr</td>
           <td class="num">${r.actual} tr</td>
           <td class="num">${mom >= 0 ? '+' : ''}${mom}%</td>
-          <td class="num"><span class="tag ${ach >= 100 ? 'tag--ok' : (ach < 85 ? 'tag--warn' : '')}">${ach}%</span></td>
+          <td class="num"><span class="tag ${ach >= 100 ? 'tag--ok' : (ach < 85 ? 'tag--warn' : 'tag--mid')}">${ach}%</span></td>
           <td class="${dqOk ? '' : 'tag--warn'}">${r.dq}</td>
         </tr>`;
       }).join('') || '<tr><td colspan="7" style="text-align:center; color:var(--color-muted); padding: var(--space-lg) 0;">Không có bản ghi phù hợp bộ lọc.</td></tr>';
