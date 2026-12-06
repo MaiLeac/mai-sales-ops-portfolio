@@ -1145,6 +1145,7 @@ button, input, select { font: inherit; color: inherit; }
 
 .mini-table td { padding: 8px 10px; border-bottom: 1px solid var(--line); color: var(--ink-1); }
 .mini-table td.mono { white-space: nowrap; }
+.mini-table td.num { text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .mini-table tr:last-child td { border-bottom: 0; }
 .diff-old { text-decoration: line-through; color: var(--err); margin-right: 6px; }
 .diff-new { color: var(--accent); font-weight: 600; }

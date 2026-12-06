@@ -165,7 +165,7 @@ window.initExcelLab = function initExcelLab(onDatasetChange) {
 
     els.valPills.innerHTML = [
       `<span class="val-pill ok">Hợp lệ: ${clean}/${total}</span>`,
-      `<span class="val-pill ${dups ? 'err' : 'ok'}">Trùng PO: ${dups}</span>`,
+      `<span class="val-pill ${dups ? 'err' : 'ok'}">Dòng trùng PO: ${dups}</span>`,
       `<span class="val-pill ${priceDiff ? 'err' : 'ok'}">Lệch giá: ${priceDiff}</span>`,
       `<span class="val-pill ${skuMissing ? 'err' : 'ok'}">Thiếu SKU: ${skuMissing}</span>`,
       `<span class="val-pill ${missing ? 'warn' : 'ok'}">Thiếu ô: ${missing}</span>`,
@@ -301,7 +301,7 @@ window.initExcelLab = function initExcelLab(onDatasetChange) {
     const rowsHtml = state.master.map((item, idx) => `
       <tr>
         <td class="row-num">${idx + 2}</td>
-        <td class="mono" style="color:var(--cobalt);font-weight:600">${item.sku}</td>
+        <td class="mono" style="color:var(--ink-0);font-weight:600">${item.sku}</td>
         <td>${item.name}</td>
         <td>${item.category}</td>
         <td class="num">
@@ -385,7 +385,6 @@ window.initExcelLab = function initExcelLab(onDatasetChange) {
     });
 
     const list = Array.from(groups.values()).sort((a, b) => b[metric] - a[metric]);
-    const maxMetric = Math.max(...list.map(x => x[metric]), 1);
     const grand = list.reduce((acc, x) => ({
       orders: acc.orders + x.orders,
       value: acc.value + x.value,
@@ -394,8 +393,16 @@ window.initExcelLab = function initExcelLab(onDatasetChange) {
       clean: acc.clean + x.clean,
     }), { orders: 0, value: 0, absVar: 0, issues: 0, clean: 0 });
 
+    const metricShareLabels = {
+      value: 'Tỷ trọng (% Giá trị)',
+      orders: 'Tỷ trọng (% Số đơn)',
+      absVar: 'Tỷ trọng (% Lệch giá)',
+      issues: 'Tỷ trọng (% Đơn lỗi)',
+    };
+    const totalMetric = grand[metric] || 0;
+
     const rowsHtml = list.map(g => {
-      const pct = Math.round((g[metric] / maxMetric) * 100);
+      const sharePct = totalMetric > 0 ? (g[metric] / totalMetric) * 100 : 0;
       const cleanPct = ((g.clean / g.orders) * 100).toFixed(0);
       return `
         <tr>
@@ -406,7 +413,10 @@ window.initExcelLab = function initExcelLab(onDatasetChange) {
           <td class="num">${g.issues}</td>
           <td class="num">${cleanPct}%</td>
           <td>
-            <div class="pivot-bar-track"><div class="pivot-bar-fill" style="width:${pct}%"></div></div>
+            <div style="display:flex;align-items:center;gap:8px">
+              <div class="pivot-bar-track"><div class="pivot-bar-fill" style="width:${sharePct.toFixed(1)}%"></div></div>
+              <span class="mono" style="font-size:11.5px;min-width:42px;text-align:right">${sharePct.toFixed(1)}%</span>
+            </div>
           </td>
         </tr>
       `;
@@ -445,19 +455,19 @@ window.initExcelLab = function initExcelLab(onDatasetChange) {
                 <th style="text-align:right">Tổng chênh lệch giá</th>
                 <th style="text-align:right">Đơn cần xử lý</th>
                 <th style="text-align:right">Tỷ lệ sạch</th>
-                <th>Tỷ trọng</th>
+                <th>${metricShareLabels[metric] || 'Tỷ trọng'}</th>
               </tr>
             </thead>
             <tbody>
               ${rowsHtml}
-              <tr style="background:var(--emerald-soft);font-weight:700">
+              <tr style="background:var(--accent-soft);font-weight:700">
                 <td style="color:var(--ink-0)">Tổng cộng (Grand Total)</td>
                 <td class="num">${grand.orders}</td>
                 <td class="num">${formatCurrency(grand.value)}</td>
                 <td class="num">${formatCurrency(grand.absVar)}</td>
                 <td class="num">${grand.issues}</td>
                 <td class="num">${((grand.clean / Math.max(grand.orders, 1)) * 100).toFixed(0)}%</td>
-                <td class="mono" style="color:var(--emerald)">100%</td>
+                <td class="mono" style="color:var(--accent)">${totalMetric > 0 ? '100.0%' : '0.0%'}</td>
               </tr>
             </tbody>
           </table>

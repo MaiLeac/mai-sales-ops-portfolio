@@ -82,8 +82,21 @@ window.initDataPipeline = function initDataPipeline() {
     '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10M12 20V4M6 20v-6" stroke-linecap="round"/></svg>',
   ];
 
+  const ISSUE_VI = {
+    CLEAN: 'Hợp lệ',
+    DUPLICATE_PO: 'Trùng mã PO',
+    PRICE_MISMATCH: 'Lệch đơn giá',
+    SKU_NOT_FOUND: 'Thiếu mã SKU',
+    MISSING_FIELD: 'Thiếu dữ liệu',
+    FORMAT_NOISE: 'Lỗi định dạng',
+  };
+
   const s1Clean = stage1Eval.filter(r => r.status === 'CLEAN').length;
   const s2Clean = stage2Eval.filter(r => r.status === 'CLEAN').length;
+  const s1CleanPct = Math.round((s1Clean / stage1Rows.length) * 100);
+  const s2CleanPct = Math.round((s2Clean / stage2Rows.length) * 100);
+  const s4CleanPct = Math.round((reconciledReady.length / stage4Eval.length) * 100);
+  const s4HoldPct = 100 - s4CleanPct;
 
   const STAGES = [
     {
@@ -94,7 +107,7 @@ window.initDataPipeline = function initDataPipeline() {
       heading: 'Bước 01 — Rà soát tệp đơn hàng thô',
       summary: 'Quét nhanh toàn bộ 20 đơn mẫu trước khi nhập ERP để khoanh vùng lỗi khoảng trắng, đơn trùng và ô bỏ trống.',
       formula: '=COUNTIF($A$2:$A$21, A2) & ISBLANK(I2)',
-      meter: { clean: Math.round((s1Clean / stage1Rows.length) * 100), hold: 20, err: 100 - Math.round((s1Clean / stage1Rows.length) * 100) - 20, label: `${s1Clean}/${stage1Rows.length} đơn đạt chuẩn ngay khi nhận` },
+      meter: { clean: s1CleanPct, hold: 0, err: 100 - s1CleanPct, label: `${s1Clean}/${stage1Rows.length} đơn (${s1CleanPct}%) đạt chuẩn ngay khi nhận` },
       stats: [
         { label: 'Đơn đầu vào', val: `${stage1Rows.length}` },
         { label: 'Đơn có cảnh báo', val: `${stage1Rows.length - s1Clean}` },
@@ -103,9 +116,9 @@ window.initDataPipeline = function initDataPipeline() {
       tableHeaders: ['Mã PO', 'Mã SKU thô', 'Kênh bán', 'Lỗi phát hiện'],
       tableRows: stage1Eval.filter(r => r.status !== 'CLEAN').slice(0, 5).map(r => [
         `<span class="mono">${r.po}</span>`,
-        `<span class="mono" style="color:#b45309">"${r.sku}"</span>`,
+        `<span class="mono" style="color:var(--warn)">"${r.sku}"</span>`,
         r.channel,
-        `<span class="status-chip ${r.status === 'ERROR' ? 'err' : 'warn'}">${r.issues[0]}</span>`,
+        `<span class="status-chip ${r.status === 'ERROR' ? 'err' : 'warn'}">${ISSUE_VI[r.issues[0]] || r.issues[0]}</span>`,
       ]),
     },
     {
@@ -116,10 +129,10 @@ window.initDataPipeline = function initDataPipeline() {
       heading: 'Bước 02 — Chuẩn hóa định dạng & Mã SKU',
       summary: 'Loại bỏ khoảng trắng thừa và đồng nhất chữ hoa/thường để hàm XLOOKUP và Pivot Table không bị lệch nhóm.',
       formula: '=UPPER(TRIM(D2)) · =PROPER(TRIM(B2))',
-      meter: { clean: Math.round((s2Clean / stage2Rows.length) * 100), hold: 15, err: 100 - Math.round((s2Clean / stage2Rows.length) * 100) - 15, label: `Đã khôi phục 3 mã SKU bị lỗi định dạng` },
+      meter: { clean: s2CleanPct, hold: 0, err: 100 - s2CleanPct, label: `${s2Clean}/${stage2Rows.length} đơn (${s2CleanPct}%) sạch — đã chuẩn hóa ${textDiffs.length} dòng lỗi định dạng` },
       stats: [
         { label: 'Dòng đã sửa', val: `${textDiffs.length}` },
-        { label: 'SKU khớp lại', val: '3 mã' },
+        { label: 'Mã SKU khôi phục', val: '3 mã' },
         { label: 'Lỗi định dạng', val: '0' },
       ],
       tableHeaders: ['Mã PO', 'Trường dữ liệu', 'Trước khi sửa', 'Sau chuẩn hóa'],
@@ -134,13 +147,13 @@ window.initDataPipeline = function initDataPipeline() {
       id: 2,
       code: '03',
       title: 'Lọc trùng & Điền thiếu',
-      shortMetric: `Loại ${droppedDups.length} đơn trùng`,
+      shortMetric: `Loại ${droppedDups.length} dòng trùng`,
       heading: 'Bước 03 — Loại đơn trùng & Bổ sung trường bắt buộc',
-      summary: 'Loại bỏ các đơn PO gửi lặp để tránh xuất trùng hàng, đồng thời điền ngày giao dự kiến theo Lead time chuẩn.',
+      summary: 'Loại bỏ các dòng PO gửi lặp để tránh xuất trùng hàng, đồng thời điền ngày giao dự kiến theo Lead time chuẩn.',
       formula: '=IF(COUNTIF($A$2:A2, A2)>1, "LOẠI", "GIỮ")',
-      meter: { clean: 72, hold: 28, err: 0, label: `Còn ${stage3Rows.length} đơn duy nhất đủ thông tin bắt buộc` },
+      meter: { clean: s4CleanPct, hold: s4HoldPct, err: 0, label: `Còn ${stage3Rows.length} đơn duy nhất (${reconciledReady.length} hợp lệ, ${discrepancies.length} chờ đối soát giá/SKU)` },
       stats: [
-        { label: 'Đơn trùng đã loại', val: `${droppedDups.length} đơn` },
+        { label: 'Dòng trùng đã loại', val: `${droppedDups.length} dòng` },
         { label: 'Ô trống đã điền', val: `${missingPatched.length} ô` },
         { label: 'Đơn duy nhất', val: `${stage3Rows.length}` },
       ],
@@ -168,18 +181,18 @@ window.initDataPipeline = function initDataPipeline() {
       heading: 'Bước 04 — Đối chiếu đơn giá PO với Báo giá chuẩn',
       summary: 'Tự động so đơn giá PO với bảng SKU_Master: đơn khớp đẩy thẳng lên ERP, đơn lệch giá hoặc sai SKU giữ lại xác minh.',
       formula: '=XLOOKUP(D2, SKU_Master!A:A, SKU_Master!D:D, "#N/A")',
-      meter: { clean: Math.round((reconciledReady.length / stage4Eval.length) * 100), hold: Math.round((discrepancies.length / stage4Eval.length) * 100), err: 0, label: `${reconciledReady.length} đơn khớp 100% · ${discrepancies.length} đơn giữ đối soát` },
+      meter: { clean: s4CleanPct, hold: s4HoldPct, err: 0, label: `${reconciledReady.length} đơn (${s4CleanPct}%) khớp chuẩn · ${discrepancies.length} đơn (${s4HoldPct}%) giữ đối soát` },
       stats: [
         { label: 'Sẵn sàng lên ERP', val: `${reconciledReady.length}/${stage4Eval.length}` },
         { label: 'Đơn cần xác minh', val: `${discrepancies.length} đơn` },
-        { label: 'Tổng giá trị lệch', val: `$${discrepancies.reduce((s, r) => s + (r.variance ? Math.abs(r.variance) : 0), 0).toLocaleString('en-US', { maximumFractionDigits: 0 })}` },
+        { label: 'Tổng lệch giá', val: `$${discrepancies.reduce((s, r) => s + (r.variance ? Math.abs(r.variance) : 0), 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}` },
       ],
       tableHeaders: ['Mã PO', 'Mã SKU', 'PO vs Báo giá', 'Chênh lệch', 'Xử lý'],
       tableRows: discrepancies.map(r => [
         `<span class="mono">${r.po}</span>`,
         `<span class="mono">${r.sku}</span>`,
-        `<span class="mono">$${r.poPrice.toFixed(0)} / ${r.quotePrice !== null ? '$' + r.quotePrice.toFixed(0) : '#N/A'}</span>`,
-        `<span class="mono" style="color:#be123c;font-weight:600">${r.variance !== null ? (r.variance > 0 ? '+' : '') + '$' + r.variance.toFixed(0) : 'LỖI_SKU'}</span>`,
+        `<span class="mono">$${r.poPrice.toFixed(2)} / ${r.quotePrice !== null ? '$' + r.quotePrice.toFixed(2) : '#N/A'}</span>`,
+        `<span class="mono" style="color:var(--err);font-weight:600">${r.variance !== null ? (r.variance > 0 ? '+' : '-') + '$' + Math.abs(r.variance).toFixed(2) : 'LỖI_SKU'}</span>`,
         `<span class="status-chip err">${r.isSkuMissing ? 'Kiểm tra SKU' : 'Xác minh giá'}</span>`,
       ]),
     },
@@ -191,11 +204,11 @@ window.initDataPipeline = function initDataPipeline() {
       heading: 'Bước 05 — Tổng hợp báo cáo sạch theo Kênh bán',
       summary: 'Tách bạch rõ doanh số đơn hợp lệ và đơn treo đối soát theo từng kênh bán để quản lý nắm chính xác tiến độ.',
       formula: '=SUMIFS(PO_Total, Channel, "Direct B2B", Status, "CLEAN")',
-      meter: { clean: 100, hold: 0, err: 0, label: '100% đơn hàng đã phân loại rõ ràng trước khi lập báo cáo' },
+      meter: { clean: 100, hold: 0, err: 0, label: `100% (${stage4Eval.length}/${stage4Eval.length}) đơn hàng đã được phân loại rõ ràng trước khi lập báo cáo` },
       stats: [
         { label: 'Tổng đơn đã kiểm', val: `${stage4Eval.length}` },
         { label: 'Tỷ lệ khớp chuẩn', val: `${((reconciledReady.length / stage4Eval.length) * 100).toFixed(1)}%` },
-        { label: 'Giá trị mẫu', val: `$${stage4Eval.reduce((s, r) => s + r.poTotal, 0).toLocaleString('en-US', { maximumFractionDigits: 0 })}` },
+        { label: 'Tổng giá trị', val: `$${stage4Eval.reduce((s, r) => s + r.poTotal, 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}` },
       ],
       tableHeaders: ['Kênh bán hàng', 'Số đơn', 'Hợp lệ', 'Treo đối soát', 'Tổng giá trị'],
       tableRows: channelRollup.map(c => [
@@ -203,7 +216,7 @@ window.initDataPipeline = function initDataPipeline() {
         `<span class="mono">${c.orders}</span>`,
         `<span class="status-chip clean">${c.clean}</span>`,
         `<span class="status-chip ${c.hold ? 'err' : 'clean'}">${c.hold}</span>`,
-        `<span class="mono">$${c.value.toLocaleString('en-US', { maximumFractionDigits: 0 })}</span>`,
+        `<span class="mono">$${c.value.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>`,
       ]),
     },
   ];

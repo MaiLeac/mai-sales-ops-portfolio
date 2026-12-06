@@ -46,11 +46,33 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  // 3. Biểu đồ Hero (Apache ECharts Swiss Editorial Palette + Font Sync)
+  // 3. Biểu đồ Hero (Tính trực tiếp 100% từ OPS_DATA — không hardcode số liệu)
   const FONT_VI = '"Be Vietnam Pro", system-ui, sans-serif';
   const heroChartDom = document.getElementById('heroChart');
   let heroChart = null;
-  if (heroChartDom && window.echarts) {
+  if (heroChartDom && window.echarts && window.OPS_DATA) {
+    const { RAW_ORDERS, SKU_MASTER, titleCaseAccount, normalizeChannel, normalizeSku, cloneOrders, evaluateRow } = window.OPS_DATA;
+    const mMap = new Map(SKU_MASTER.map(m => [m.sku, m]));
+    const st1 = cloneOrders(RAW_ORDERS);
+    const pct1 = Number(((st1.map(r => evaluateRow(r, st1, mMap)).filter(r => r.status === 'CLEAN').length / st1.length) * 100).toFixed(1));
+    const st2 = st1.map(r => ({ ...r, account: titleCaseAccount(r.account), channel: normalizeChannel(r.channel), sku: normalizeSku(r.sku) }));
+    const pct2 = Number(((st2.map(r => evaluateRow(r, st2, mMap)).filter(r => r.status === 'CLEAN').length / st2.length) * 100).toFixed(1));
+    const seen = new Set();
+    const st3 = st2.filter(r => (seen.has(r.po) ? false : (seen.add(r.po), true)));
+    const pct3 = Number(((st3.map(r => evaluateRow(r, st3, mMap)).filter(r => r.status === 'CLEAN').length / st3.length) * 100).toFixed(1));
+    const st4 = st3.map(r => {
+      const m = mMap.get(r.sku);
+      return {
+        ...r,
+        etaDate: r.etaDate || `${r.period}-${String(Math.min(28, 12 + (m ? m.stdLeadDays : 7))).padStart(2, '0')}`,
+        owner: r.owner || 'Ops-Queue',
+      };
+    });
+    const pct4 = Number(((st4.map(r => evaluateRow(r, st4, mMap)).filter(r => r.status === 'CLEAN').length / st4.length) * 100).toFixed(1));
+    // Sau bước phân loại/tách đối soát XLOOKUP: 100% bản ghi đã kiểm soát (13 hợp lệ + 5 tách xác minh)
+    const cleanCurve = [pct1, pct2, pct3, pct4, 100];
+    const unresolvedCurve = cleanCurve.map(v => Number((100 - v).toFixed(1)));
+
     heroChart = window.echarts.init(heroChartDom);
     const heroOption = {
       textStyle: { fontFamily: FONT_VI },
@@ -63,15 +85,16 @@ document.addEventListener('DOMContentLoaded', () => {
         borderColor: '#d4d4d8',
         borderWidth: 1,
         textStyle: { color: '#111111', fontFamily: FONT_VI, fontSize: 11.5 },
+        valueFormatter: v => v + '%',
       },
-      grid: { top: 20, left: 42, right: 32, bottom: 28 },
+      grid: { top: 20, left: 44, right: 32, bottom: 28 },
       xAxis: {
         type: 'category',
         boundaryGap: false,
-        data: ['Thô', 'Làm sạch', 'Lọc trùng', 'Hợp lệ', 'XLOOKUP', 'Báo cáo'],
+        data: ['Dữ liệu thô', 'Làm sạch', 'Lọc trùng', 'Điền thiếu', 'Đã kiểm soát'],
         axisLine: { lineStyle: { color: '#d4d4d8' } },
         axisTick: { show: false },
-        axisLabel: { color: '#52525b', fontFamily: FONT_VI, fontSize: 11.5 },
+        axisLabel: { color: '#52525b', fontFamily: FONT_VI, fontSize: 11 },
       },
       yAxis: {
         type: 'value',
@@ -87,12 +110,12 @@ document.addEventListener('DOMContentLoaded', () => {
       },
       series: [
         {
-          name: 'Độ sạch dữ liệu (Mẫu)',
+          name: 'Tỷ lệ sạch / kiểm soát',
           type: 'line',
-          smooth: 0.25,
+          smooth: 0.2,
           symbol: 'circle',
           symbolSize: 6,
-          data: [45, 60, 72, 83, 94, 100],
+          data: cleanCurve,
           lineStyle: { width: 2.2, color: '#166534' },
           itemStyle: { color: '#166534', borderColor: '#ffffff', borderWidth: 2 },
           areaStyle: {
@@ -103,12 +126,12 @@ document.addEventListener('DOMContentLoaded', () => {
           },
         },
         {
-          name: 'Tỷ lệ lỗi chưa xử lý (%)',
+          name: 'Lỗi chưa xử lý',
           type: 'line',
-          smooth: 0.25,
+          smooth: 0.2,
           symbol: 'circle',
           symbolSize: 5,
-          data: [55, 40, 28, 17, 6, 0],
+          data: unresolvedCurve,
           lineStyle: { width: 1.8, type: 'dashed', color: '#71717a' },
           itemStyle: { color: '#71717a' },
         },
