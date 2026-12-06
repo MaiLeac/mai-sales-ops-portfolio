@@ -7,6 +7,7 @@
   <meta name="description" content="Bốn mẫu công việc tương tác về KPI bán hàng, dữ liệu khách hàng, kiểm soát chứng từ và mua sắm, cùng kinh nghiệm thực tế đã kiểm chứng của Lê Thị Thanh Mai." />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
   <style>
     @import url("tokens.css");
@@ -54,10 +55,24 @@
 
     .section { padding-block: var(--space-2xl); border-top: var(--rule-hair) solid var(--color-rule); }
     .section:first-of-type { border-top: none; }
-    .section__head { display: flex; flex-direction: column; gap: var(--space-xs); padding-bottom: var(--space-lg); margin-bottom: var(--space-lg); border-bottom: var(--rule-bar) solid var(--color-rule-2); }
+    .section__head { display: flex; flex-direction: column; gap: var(--space-md); padding-bottom: var(--space-lg); margin-bottom: var(--space-lg); border-bottom: var(--rule-bar) solid var(--color-rule-2); }
     @media (min-width: 48rem) { .section__head { flex-direction: row; align-items: flex-end; justify-content: space-between; } }
+    .section__head-main { display: flex; gap: var(--space-md); align-items: baseline; }
+    .folio { font-family: var(--font-outlier); font-size: var(--text-2xl); color: var(--color-rule-2); line-height: 1; flex-shrink: 0; }
     .eyebrow { font: 500 var(--text-sm)/1.3 var(--font-body); color: var(--color-muted); }
     .section__lede { font-size: var(--text-sm); color: var(--color-muted); max-width: 62ch; margin-top: var(--space-2xs); }
+
+    /* ---- two-column layouts: single column until desktop, never a track with dead space ---- */
+    .cols-2 { display: flex; flex-direction: column; gap: var(--space-xl); }
+    @media (min-width: 56rem) { .cols-2 { flex-direction: row; align-items: flex-start; } }
+    .cols-2 > .col-main { flex: 1 1 auto; min-width: 0; }
+    .cols-2 > .col-aside { flex: 0 0 auto; width: 100%; }
+    @media (min-width: 56rem) { .cols-2 > .col-aside { width: 22rem; } }
+    .chart-table { display: flex; flex-direction: column; gap: var(--space-lg); }
+    @media (min-width: 56rem) { .chart-table { flex-direction: row; align-items: stretch; } }
+    .chart-table > .chart-col { flex: 0 0 auto; width: 100%; }
+    @media (min-width: 56rem) { .chart-table > .chart-col { width: 22rem; } }
+    .chart-table > .table-col { flex: 1 1 auto; min-width: 0; }
 
     /* ---- stat row ---- */
     .stat-row { display: grid; grid-template-columns: repeat(2, 1fr); }
@@ -104,8 +119,10 @@
     .reasoning-cell__label { font: 500 var(--text-xs)/1.3 var(--font-body); color: var(--color-accent-2); margin-bottom: var(--space-2xs); }
     .reasoning-cell p { font-size: var(--text-sm); }
 
-    .chart-well { padding: var(--space-md); background: var(--color-paper-2); }
+    .chart-well { padding: var(--space-md); background: var(--color-paper-2); height: 100%; display: flex; flex-direction: column; }
     .chart-caption { font-size: var(--text-xs); color: var(--color-muted); margin-bottom: var(--space-sm); }
+    .chart-canvas-wrap { position: relative; flex: 1 1 auto; min-height: 240px; max-height: 320px; }
+    .chart-canvas-wrap canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; }
 
     .contact-well { background: var(--color-paper-2); border-top: var(--rule-bar) solid var(--color-rule-2); padding: var(--space-lg); font-size: var(--text-sm); }
     .contact-well dt { color: var(--color-muted); }
@@ -148,15 +165,15 @@
 
     <!-- A. OVERVIEW -->
     <section id="overview" class="section">
-      <div style="display:grid; grid-template-columns: 1fr; gap: var(--space-xl);">
-        <div style="max-width: 62ch;">
+      <div class="cols-2">
+        <div class="col-main" style="max-width: 62ch;">
           <p class="eyebrow">Sales Operations, Sales Admin và Data &amp; Document Control tại Hà Nội</p>
           <h1 style="margin-top: var(--space-xs);">Kiểm soát dữ liệu kinh doanh, quy trình đơn hàng &amp; vận hành bán hàng</h1>
           <p class="lead" style="margin-top: var(--space-md); color: var(--color-ink-2);">
             Portfolio này trình bày <strong>4 mẫu công việc tương tác &amp; file Excel vận hành thực tế</strong> (dữ liệu giả lập, có gắn nhãn rõ) minh họa cách tổ chức dữ liệu khách hàng, đo lường KPI bán hàng, kiểm soát chứng từ theo quy chuẩn ISO-style và điều phối mua sắm, dựa trên nền tảng gần 5 năm làm việc thực tế với dữ liệu quy mô lớn, đơn hàng B2B trên Salesforce/ERP và đào tạo Cử nhân Kế toán.
           </p>
         </div>
-        <dl class="contact-well" style="max-width: 28rem;">
+        <dl class="contact-well col-aside">
           <dt>Ứng viên</dt><dd>Lê Thị Thanh Mai</dd>
           <dt>Khu vực</dt><dd>Hà Nội</dd>
           <dt>Điện thoại</dt><dd>(+84) 847 759 130</dd>
@@ -197,10 +214,13 @@
     <!-- B. CASE STUDY 1 -->
     <section id="kpi-case" class="section">
       <div class="section__head">
-        <div>
-          <p class="eyebrow">Case 01, dữ liệu minh họa: không phải số liệu thật</p>
-          <h2>Sales performance &amp; KPI intelligence</h2>
-          <p class="section__lede">Phân tích doanh số theo nhân viên, địa bàn, kênh bán; kiểm tra lỗi chứng từ và chuyển hóa số liệu thành hành động quản trị.</p>
+        <div class="section__head-main">
+          <span class="folio">01</span>
+          <div>
+            <p class="eyebrow">Dữ liệu minh họa, không phải số liệu thật</p>
+            <h2>Sales performance &amp; KPI intelligence</h2>
+            <p class="section__lede">Phân tích doanh số theo nhân viên, địa bàn, kênh bán; kiểm tra lỗi chứng từ và chuyển hóa số liệu thành hành động quản trị.</p>
+          </div>
         </div>
         <a href="./templates/01_Sales_KPI_Performance_Workbook.xlsx" download class="btn">Tải workbook 01 (.xlsx)</a>
       </div>
@@ -225,12 +245,14 @@
 
       <div id="kpiSummaryCards" class="stat-row" style="margin-bottom: var(--space-lg);"></div>
 
-      <div style="display:grid; grid-template-columns: 1fr; gap: var(--space-lg);">
-        <div class="chart-well">
+      <div class="chart-table">
+        <div class="chart-col chart-well">
           <div class="chart-caption">Chỉ tiêu vs thực đạt, triệu VND</div>
-          <canvas id="kpiBarChart" height="220" role="img" aria-label="Biểu đồ cột so sánh chỉ tiêu và thực đạt của từng nhân viên theo bộ lọc hiện tại"></canvas>
+          <div class="chart-canvas-wrap">
+            <canvas id="kpiBarChart" role="img" aria-label="Biểu đồ cột so sánh chỉ tiêu và thực đạt của từng nhân viên theo bộ lọc hiện tại"></canvas>
+          </div>
         </div>
-        <div class="data-wrap">
+        <div class="table-col data-wrap">
           <table class="data">
             <thead>
               <tr>
@@ -278,10 +300,13 @@
     <!-- C. CASE STUDY 2 -->
     <section id="master-data-case" class="section">
       <div class="section__head">
-        <div>
-          <p class="eyebrow">Case 02, dữ liệu minh họa: không phải số liệu thật</p>
-          <h2>Customer master data &amp; territory governance</h2>
-          <p class="section__lede">Chuẩn hóa mã khách hàng duy nhất, phát hiện bản ghi trùng/thiếu trường bắt buộc, phân hạng tín dụng và kiểm soát lịch sử điều chuyển địa bàn.</p>
+        <div class="section__head-main">
+          <span class="folio">02</span>
+          <div>
+            <p class="eyebrow">Dữ liệu minh họa, không phải số liệu thật</p>
+            <h2>Customer master data &amp; territory governance</h2>
+            <p class="section__lede">Chuẩn hóa mã khách hàng duy nhất, phát hiện bản ghi trùng/thiếu trường bắt buộc, phân hạng tín dụng và kiểm soát lịch sử điều chuyển địa bàn.</p>
+          </div>
         </div>
         <a href="./templates/02_Customer_Master_Data_%26_Territory_Workbook.xlsx" download class="btn">Tải workbook 02 (.xlsx)</a>
       </div>
@@ -339,10 +364,13 @@
     <!-- D. CASE STUDY 3 -->
     <section id="doc-control-case" class="section">
       <div class="section__head">
-        <div>
-          <p class="eyebrow">Case 03, minh họa theo phong cách ISO: không phải chứng nhận ISO</p>
-          <h2>Sales administration &amp; ISO-style document control</h2>
-          <p class="section__lede">Kiểm soát vòng đời báo giá, hợp đồng, chính sách khuyến mại, hồ sơ thanh toán trả thưởng và cấu trúc lưu trữ bản cứng/bản mềm.</p>
+        <div class="section__head-main">
+          <span class="folio">03</span>
+          <div>
+            <p class="eyebrow">Minh họa theo phong cách ISO, không phải chứng nhận ISO</p>
+            <h2>Sales administration &amp; ISO-style document control</h2>
+            <p class="section__lede">Kiểm soát vòng đời báo giá, hợp đồng, chính sách khuyến mại, hồ sơ thanh toán trả thưởng và cấu trúc lưu trữ bản cứng/bản mềm.</p>
+          </div>
         </div>
         <a href="./templates/03_Sales_Document_Control_Register.xlsx" download class="btn">Tải workbook 03 (.xlsx)</a>
       </div>
@@ -381,10 +409,13 @@
     <!-- E. CASE STUDY 4 -->
     <section id="purchasing-case" class="section">
       <div class="section__head">
-        <div>
-          <p class="eyebrow">Case 04, dữ liệu minh họa: không phải số liệu thật</p>
-          <h2>Purchasing &amp; three-vendor comparison</h2>
-          <p class="section__lede">Quy trình mua sắm CCDC &amp; quà tặng khách hàng: yêu cầu mua (PR) → so sánh 3 báo giá → duyệt ngân sách → nghiệm thu &amp; thanh toán.</p>
+        <div class="section__head-main">
+          <span class="folio">04</span>
+          <div>
+            <p class="eyebrow">Dữ liệu minh họa, không phải số liệu thật</p>
+            <h2>Purchasing &amp; three-vendor comparison</h2>
+            <p class="section__lede">Quy trình mua sắm CCDC &amp; quà tặng khách hàng: yêu cầu mua (PR) → so sánh 3 báo giá → duyệt ngân sách → nghiệm thu &amp; thanh toán.</p>
+          </div>
         </div>
         <a href="./templates/04_Vendor_Comparison_%26_Purchasing_Tracker.xlsx" download class="btn">Tải workbook 04 (.xlsx)</a>
       </div>
@@ -416,10 +447,13 @@
     <!-- F. VERIFIED EXPERIENCE -->
     <section id="verified-experience" class="section">
       <div class="section__head" style="border-bottom-width: var(--rule-bar);">
-        <div>
-          <p class="eyebrow">Kinh nghiệm thực tế đã kiểm chứng &amp; tài nguyên tái sử dụng</p>
-          <h2>Kinh nghiệm thực tế đã kiểm chứng &amp; hệ thống liên quan</h2>
-          <p class="section__lede">Phân tách rõ giữa kinh nghiệm làm việc thực tế (trích xuất từ CV đã xác thực) và dự án cá nhân trên GitHub.</p>
+        <div class="section__head-main">
+          <span class="folio">05</span>
+          <div>
+            <p class="eyebrow">Kinh nghiệm thực tế đã kiểm chứng &amp; tài nguyên tái sử dụng</p>
+            <h2>Kinh nghiệm thực tế đã kiểm chứng &amp; hệ thống liên quan</h2>
+            <p class="section__lede">Phân tách rõ giữa kinh nghiệm làm việc thực tế (trích xuất từ CV đã xác thực) và dự án cá nhân trên GitHub.</p>
+          </div>
         </div>
       </div>
 
