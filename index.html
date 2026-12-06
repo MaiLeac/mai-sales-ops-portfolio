@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lê Thị Thanh Mai — Portfolio Sales Admin &amp; Vận hành Dữ liệu Kinh doanh</title>
-  <meta name="description" content="Portfolio tương tác của Lê Thị Thanh Mai cho vị trí Sales Admin / Sales Operations: Excel Lab chạy thật (XLOOKUP, Pivot Table, làm sạch & đối soát PO), quy trình xử lý dữ liệu 5 bước và Dashboard phân tích." />
+  <title>Lê Thị Thanh Mai — Sales Admin &amp; Vận hành Dữ liệu Kinh doanh</title>
+  <meta name="description" content="Portfolio tương tác của Lê Thị Thanh Mai cho vị trí Sales Admin & Vận hành Dữ liệu: quy trình xử lý đơn hàng 5 bước, Excel Lab chạy thật (XLOOKUP, Pivot Table, làm sạch dữ liệu) và Dashboard đối soát trực tiếp." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -27,8 +27,8 @@
       </button>
 
       <nav class="nav-links" id="navLinks" aria-label="Điều hướng chính">
+        <a href="#pipeline">Quy trình</a>
         <a href="#excel-lab">Excel Lab</a>
-        <a href="#pipeline">Quy trình 5 bước</a>
         <a href="#dashboard">Dashboard</a>
         <a href="#experience">Kinh nghiệm</a>
       </nav>
@@ -39,78 +39,124 @@
 
   <main id="top">
 
-    <!-- 1. HERO -->
+    <!-- HERO -->
     <section class="hero">
       <div class="hero-grid-bg" aria-hidden="true"></div>
       <div class="container hero-layout">
         <div>
           <div class="hero-eyebrow hero-anim">
             <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3v18h18M7 14l4-4 3 3 6-7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            Sales Admin · Hỗ trợ Kinh doanh · Kiểm soát Đơn hàng &amp; Dữ liệu
+            Sales Admin · Xử lý Đơn hàng · Kiểm soát Dữ liệu
           </div>
-          <h1 class="hero-anim">Chuẩn hóa dữ liệu đơn hàng, đối soát chính xác và <em>hỗ trợ kinh doanh</em> vận hành trơn tru.</h1>
+          <h1 class="hero-anim">Kiểm soát đơn hàng chặt chẽ, dữ liệu sạch và <em>hỗ trợ kinh doanh</em> hiệu quả.</h1>
           <p class="hero-lead hero-anim">
-            Hơn <strong>4 năm kinh nghiệm</strong> xử lý đơn hàng B2B trên <strong>Salesforce CRM, ERP &amp; SAP</strong> (Xometry) và quản trị, làm sạch danh mục dữ liệu lớn bằng <strong>Excel &amp; Wayfair Partner Home</strong> (Cennos). Mời anh/chị trải nghiệm trực tiếp công thức Excel, quy trình làm sạch và biểu đồ đối soát chạy thật ngay bên dưới.
+            Hơn <strong>4 năm kinh nghiệm</strong> xử lý đơn hàng B2B trên <strong>Salesforce CRM, ERP &amp; SAP</strong> (Xometry) và quản trị, chuẩn hóa danh mục sản phẩm số lượng lớn bằng <strong>Excel &amp; Wayfair Partner Home</strong> (Cennos). Dưới đây là bản thực hành tương tác công thức Excel và đối soát dữ liệu.
           </p>
           <div class="hero-actions hero-anim">
             <a href="#excel-lab" class="btn btn-primary">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg>
-              Mở Excel Lab tương tác
+              Mở Excel Lab
             </a>
-            <a href="#pipeline" class="btn btn-secondary">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              Xem quy trình 5 bước
-            </a>
-            <a href="#experience" class="btn btn-ghost">Kinh nghiệm thực tế</a>
+            <a href="#experience" class="btn btn-secondary">Xem kinh nghiệm</a>
           </div>
 
           <div class="hero-metrics-strip hero-anim">
             <div class="hero-metric">
-              <small>Kinh nghiệm thực tế</small>
-              <strong class="mono" data-counter="4" data-suffix="+ năm">4+ năm</strong>
+              <small>Kinh nghiệm</small>
+              <strong data-counter="4" data-suffix="+ năm">4+ năm</strong>
               <span>Xử lý đơn B2B &amp; Dữ liệu SKU</span>
             </div>
             <div class="hero-metric">
-              <small>Thực hành Excel Lab</small>
-              <strong class="mono" data-counter="3" data-suffix=" sheet">3 sheet</strong>
-              <span>XLOOKUP, Validation &amp; Pivot</span>
+              <small>Hệ thống</small>
+              <strong>CRM · ERP</strong>
+              <span>Salesforce, SAP, Wayfair</span>
             </div>
             <div class="hero-metric">
-              <small>Hệ thống làm việc</small>
-              <strong class="mono" data-counter="5" data-suffix=" bước">5 bước</strong>
-              <span>Salesforce · ERP · SAP · Excel</span>
+              <small>Thực hành Excel</small>
+              <strong data-counter="3" data-suffix=" sheet">3 sheet</strong>
+              <span>XLOOKUP, Validation, Pivot</span>
             </div>
           </div>
         </div>
 
-        <aside class="hero-stage hero-anim" aria-label="Biểu đồ minh họa mức độ sạch dữ liệu qua các bước xử lý">
+        <aside class="hero-stage hero-anim" aria-label="Biểu đồ minh họa độ sạch dữ liệu qua các bước xử lý">
           <div class="stage-bar">
             <span class="stage-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span>doi_soat_don_hang.demo</span>
-            <span style="color:#b45309;font-weight:600">DỮ LIỆU MẪU</span>
+            <span>doi_soat_don_hang.xlsx</span>
+            <span style="color:#b45309;font-weight:600">Dữ liệu mẫu</span>
           </div>
           <div class="stage-body">
             <div class="stage-head">
-              <h2>Biểu đồ Độ sạch Dữ liệu Đơn hàng</h2>
+              <h2>Hiệu quả Chuẩn hóa Dữ liệu Đơn hàng</h2>
               <span>Tương tác trực tiếp</span>
             </div>
-            <div id="heroChart" role="img" aria-label="Biểu đồ đường thể hiện tỷ lệ dữ liệu sạch tăng từ 45 phần trăm ban đầu lên 100 phần trăm sau 5 bước chuẩn hóa"></div>
+            <div id="heroChart" role="img" aria-label="Biểu đồ tỷ lệ dữ liệu sạch tăng từ 45 phần trăm lên 100 phần trăm qua 5 bước kiểm soát"></div>
           </div>
           <div class="stage-footer">
             <div class="stage-stat">
-              <small>Tệp PO đầu vào</small>
+              <small>Đơn đầu vào</small>
               <strong>20 đơn mẫu</strong>
             </div>
             <div class="stage-stat">
-              <small>Lỗi cài sẵn</small>
+              <small>Lỗi phát hiện</small>
               <strong style="color:#b45309">12 cảnh báo</strong>
             </div>
             <div class="stage-stat">
-              <small>Bảng giá chuẩn</small>
+              <small>Danh mục giá</small>
               <strong style="color:#047857">10 mã SKU</strong>
             </div>
           </div>
         </aside>
+      </div>
+    </section>
+
+    <!-- 1. QUY TRÌNH XỬ LÝ DỮ LIỆU 5 BƯỚC (TRỰC QUAN) -->
+    <section id="pipeline" class="section">
+      <div class="container">
+        <div class="section-header reveal-block">
+          <div>
+            <div class="kicker"><span class="kicker-num">01 //</span><span>TƯ DUY KIỂM SOÁT DỮ LIỆU</span></div>
+            <h2 class="section-title">Luồng Xử lý Đơn hàng 5 Bước</h2>
+            <p class="section-desc">
+              Cách mình làm sạch và kiểm tra một tệp đơn hàng trước khi nhập hệ thống — bấm từng bước hoặc chạy mô phỏng để xem dữ liệu thay đổi trực tiếp.
+            </p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="btnPipePlay">Chạy mô phỏng</button>
+        </div>
+
+        <div class="flow-shell reveal-block">
+          <div class="flow-track-wrap">
+            <svg class="flow-svg-line" viewBox="0 0 1000 12" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="flowGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#059669" />
+                  <stop offset="100%" stop-color="#2563eb" />
+                </linearGradient>
+              </defs>
+              <line x1="0" y1="6" x2="1000" y2="6" class="flow-base-path" />
+              <line x1="0" y1="6" x2="1000" y2="6" pathLength="100" id="flowActivePath" class="flow-active-path" />
+              <line x1="0" y1="6" x2="1000" y2="6" class="flow-pulse" />
+            </svg>
+            <div class="pipeline-stepper" id="pipelineStepper" role="group" aria-label="5 bước xử lý dữ liệu"></div>
+          </div>
+
+          <div class="flow-meter">
+            <div class="flow-meter-head">
+              <span id="flowMeterLabel"></span>
+              <span style="font-size:12px;color:var(--ink-3)">Xanh: Hợp lệ · Vàng: Chờ đối soát · Đỏ: Lỗi thô</span>
+            </div>
+            <div class="flow-bar" aria-hidden="true">
+              <div class="flow-seg-clean" id="flowSegClean" style="width:40%"></div>
+              <div class="flow-seg-hold" id="flowSegHold" style="width:20%"></div>
+              <div class="flow-seg-err" id="flowSegErr" style="width:40%"></div>
+            </div>
+          </div>
+
+          <div class="pipeline-workspace">
+            <article class="pipe-narrative" id="pipeNarrative" aria-live="polite"></article>
+            <div class="pipe-output" id="pipeOutput"></div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -119,19 +165,18 @@
       <div class="container">
         <div class="section-header reveal-block">
           <div>
-            <div class="kicker"><span class="kicker-num">01 //</span><span>THỰC HÀNH EXCEL TRỰC TIẾP</span></div>
-            <h2 class="section-title">Excel Lab: Đối soát Đơn hàng &amp; Làm sạch Dữ liệu</h2>
+            <div class="kicker"><span class="kicker-num">02 //</span><span>THỰC HÀNH EXCEL</span></div>
+            <h2 class="section-title">Excel Lab: Đối soát PO &amp; Làm sạch Dữ liệu</h2>
             <p class="section-desc">
-              Bấm vào bất kỳ ô nào để xem công thức Excel trên thanh <code>fx</code> và tô sáng các ô tham chiếu. Anh/chị có thể bấm chạy các thao tác làm sạch, chuyển sang sheet <strong>SKU_Master</strong> để sửa đơn giá trực tiếp, hoặc mở <strong>Pivot_Summary</strong> để tổng hợp theo Kênh/Khu vực. Mọi thay đổi sẽ đồng bộ ngay với Dashboard bên dưới.
+              Bấm vào từng ô để xem công thức trên thanh <code>fx</code>, chạy các nút làm sạch, sửa thử đơn giá trong <strong>SKU_Master</strong> hoặc xem bảng <strong>Pivot_Tổng_hợp</strong>.
             </p>
           </div>
-          <span class="synthetic-badge">Dữ liệu giả lập minh họa · Không phải dữ liệu công ty cũ</span>
+          <span class="synthetic-badge">Dữ liệu giả lập minh họa</span>
         </div>
 
         <div class="excel-shell reveal-block">
-          <!-- Thanh công cụ -->
           <div class="excel-ribbon">
-            <div class="ribbon-actions" role="toolbar" aria-label="Các thao tác làm sạch dữ liệu">
+            <div class="ribbon-actions" role="toolbar" aria-label="Thao tác làm sạch dữ liệu">
               <button type="button" class="lab-btn" id="btnLabTrim">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4" stroke-linecap="round"/></svg>
                 Chuẩn hóa chữ &amp; SKU
@@ -154,33 +199,29 @@
 
             <div class="ribbon-filters">
               <input type="search" id="labSearch" class="lab-input" placeholder="Tìm mã PO, SKU, Khách hàng..." aria-label="Tìm kiếm trong bảng tính" />
-              <select id="labStatusFilter" class="lab-select" aria-label="Lọc theo trạng thái kiểm tra">
+              <select id="labStatusFilter" class="lab-select" aria-label="Lọc theo trạng thái">
                 <option value="ALL">Tất cả trạng thái</option>
-                <option value="ERROR">Chỉ xem đơn lỗi / lệch giá</option>
-                <option value="WARNING">Chỉ xem cảnh báo thiếu/định dạng</option>
-                <option value="CLEAN">Chỉ xem đơn hợp lệ</option>
+                <option value="ERROR">Đơn lỗi / lệch giá</option>
+                <option value="WARNING">Thiếu ô / lỗi định dạng</option>
+                <option value="CLEAN">Đơn hợp lệ</option>
               </select>
             </div>
           </div>
 
-          <!-- Thanh công thức fx -->
           <div class="formula-bar" aria-live="polite">
             <div class="cell-ref-box" id="formulaCellRef">H4</div>
             <div class="fx-badge">fx</div>
             <div class="formula-display" id="formulaText">=IF(ISNUMBER(G4), ROUND((F4-G4)*E4, 2), "LỖI_SKU")</div>
-            <div class="formula-hint" id="formulaHint">Bấm vào ô bất kỳ để xem công thức</div>
+            <div class="formula-hint" id="formulaHint">Bấm ô bất kỳ để xem công thức</div>
           </div>
 
-          <!-- Tóm tắt kết quả kiểm duyệt -->
           <div class="validation-strip">
             <div class="val-pills" id="excelValPills"></div>
             <div class="lab-changelog" id="excelChangelog"></div>
           </div>
 
-          <!-- Lưới bảng tính -->
           <div class="grid-scroll" id="excelGridWrap"></div>
 
-          <!-- Thanh chọn Sheet -->
           <div class="sheet-footer">
             <div class="sheet-tabs" role="tablist" aria-label="Các trang tính">
               <button type="button" class="sheet-tab active" data-sheet="orders" role="tab" aria-selected="true">Đối_soát_PO</button>
@@ -190,48 +231,26 @@
             <div class="sheet-meta" id="excelSheetMeta"></div>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- 3. QUY TRÌNH CHUYỂN HÓA DỮ LIỆU 5 BƯỚC -->
-    <section id="pipeline" class="section">
-      <div class="container">
-        <div class="section-header reveal-block">
-          <div>
-            <div class="kicker"><span class="kicker-num">02 //</span><span>QUY TRÌNH KIỂM SOÁT ĐẦU CUỐI</span></div>
-            <h2 class="section-title">Quy trình Xử lý Dữ liệu 5 Bước</h2>
-            <p class="section-desc">
-              Bấm chọn từng bước để xem cách xử lý một tệp đơn hàng thô từ lúc tiếp nhận đến khi lên báo cáo quản trị sạch lỗi. Mọi con số so sánh Trước → Sau đều được tính trực tiếp từ tệp mẫu.
-            </p>
-          </div>
-          <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
-            <button type="button" class="btn btn-secondary btn-sm" id="btnPipePlay">Chạy tự động 5 bước</button>
-            <span class="synthetic-badge">Tính trực tiếp trên dữ liệu mẫu</span>
-          </div>
-        </div>
-
-        <div class="reveal-block">
-          <div class="pipeline-stepper" id="pipelineStepper" role="group" aria-label="Các bước chuyển hóa dữ liệu"></div>
-          <div class="pipeline-workspace">
-            <article class="pipe-narrative" id="pipeNarrative" aria-live="polite"></article>
-            <div class="pipe-output" id="pipeOutput"></div>
-          </div>
+        <!-- Cầu nối liền mạch sang Dashboard ngay bên dưới -->
+        <div class="sync-bridge reveal-block">
+          <span><span class="sync-dot" aria-hidden="true"></span><strong>Đồng bộ trực tiếp:</strong> Mọi thao tác làm sạch hoặc sửa đơn giá ở bảng tính trên sẽ cập nhật ngay sang Dashboard bên dưới.</span>
+          <a href="#dashboard" class="btn btn-secondary btn-sm">Xem Dashboard cập nhật ↓</a>
         </div>
       </div>
     </section>
 
-    <!-- 4. DASHBOARD PHÂN TÍCH VẬN HÀNH -->
+    <!-- 3. DASHBOARD ĐỐI SOÁT TRỰC TIẾP (LIỀN KỀ EXCEL LAB) -->
     <section id="dashboard" class="section">
       <div class="container">
         <div class="section-header reveal-block">
           <div>
-            <div class="kicker"><span class="kicker-num">03 //</span><span>BÁO CÁO &amp; PHÂN TÍCH TƯƠNG TÁC</span></div>
-            <h2 class="section-title">Dashboard Theo dõi Đơn hàng &amp; Sai lệch</h2>
+            <div class="kicker"><span class="kicker-num">03 //</span><span>BÁO CÁO &amp; THEO DÕI SAI LỆCH</span></div>
+            <h2 class="section-title">Dashboard Quản trị Đơn hàng</h2>
             <p class="section-desc">
-              Đồng bộ trực tiếp với dữ liệu trong Excel Lab phía trên. Anh/chị có thể lọc theo Kênh bán, Trạng thái, bật so sánh kỳ trước Q4/2025 và bấm thẳng vào cột biểu đồ để xem danh sách đơn chi tiết.
+              Lọc theo Kênh bán, Trạng thái, so sánh với kỳ trước và bấm trực tiếp vào từng cột biểu đồ để xem danh sách đơn chi tiết.
             </p>
           </div>
-          <span class="synthetic-badge">Đồng bộ trực tiếp với Excel Lab (Mẫu)</span>
         </div>
 
         <div class="reveal-block">
@@ -271,26 +290,26 @@
                 <h3>Giá trị Đơn hàng theo Tháng &amp; So sánh Kỳ trước</h3>
                 <span>Bấm vào cột tháng để lọc chi tiết</span>
               </div>
-              <div id="dashMainChart" class="chart-canvas" role="img" aria-label="Biểu đồ cột chồng giá trị đơn hàng hợp lệ và cần đối soát theo tháng kèm đường so sánh kỳ trước"></div>
+              <div id="dashMainChart" class="chart-canvas" role="img" aria-label="Biểu đồ giá trị đơn hàng hợp lệ và cần đối soát theo tháng"></div>
             </div>
 
             <div class="chart-panel">
               <div class="chart-head">
                 <h3>Phân bổ Trạng thái &amp; Nguyên nhân Sai lệch</h3>
-                <span>Bấm vào thanh để xem đơn tương ứng</span>
+                <span>Bấm vào thanh để lọc đơn tương ứng</span>
               </div>
-              <div id="dashIssueChart" class="chart-canvas" role="img" aria-label="Biểu đồ thanh ngang phân loại số lượng đơn theo nhóm lỗi và đơn hợp lệ"></div>
+              <div id="dashIssueChart" class="chart-canvas" role="img" aria-label="Biểu đồ thanh ngang phân loại nguyên nhân sai lệch đơn hàng"></div>
             </div>
           </div>
 
           <div class="dash-bottom">
             <div class="chart-panel">
               <div class="chart-head">
-                <h3>Danh sách Đơn hàng Chi tiết (Drill-Down)</h3>
-                <span>Hiển thị tối đa 10 đơn khớp bộ lọc</span>
+                <h3>Danh sách Đơn hàng Chi tiết</h3>
+                <span>Tối đa 10 đơn khớp bộ lọc</span>
               </div>
               <div class="pipe-table-wrap">
-                <table class="mini-table" aria-label="Bảng chi tiết đơn hàng theo bộ lọc">
+                <table class="mini-table" aria-label="Bảng đơn hàng chi tiết theo bộ lọc">
                   <thead>
                     <tr>
                       <th>Mã PO</th>
@@ -308,7 +327,7 @@
             </div>
 
             <aside class="insight-panel">
-              <h3>Nhận định Tự động từ Dữ liệu</h3>
+              <h3>Điểm nổi bật từ Dữ liệu</h3>
               <ul class="insight-list" id="dashInsights"></ul>
             </aside>
           </div>
@@ -316,18 +335,14 @@
       </div>
     </section>
 
-    <!-- 5. KINH NGHIỆM LÀM VIỆC THỰC TẾ -->
+    <!-- 4. KINH NGHIỆM LÀM VIỆC & HỌC VẤN -->
     <section id="experience" class="section">
       <div class="container">
         <div class="section-header reveal-block">
           <div>
-            <div class="kicker"><span class="kicker-num">04 //</span><span>HỒ SƠ CÔNG VIỆC THỰC TẾ</span></div>
+            <div class="kicker"><span class="kicker-num">04 //</span><span>QUÁ TRÌNH CÔNG TÁC</span></div>
             <h2 class="section-title">Kinh nghiệm Làm việc &amp; Học vấn</h2>
-            <p class="section-desc">
-              Trình bày trung thực đúng theo quá trình làm việc thực tế — tách bạch hoàn toàn với phần dữ liệu mẫu tương tác phía trên.
-            </p>
           </div>
-          <span class="verified-badge">Kinh nghiệm thực tế đã xác thực</span>
         </div>
 
         <div class="exp-grid reveal-block">
@@ -340,17 +355,17 @@
             <div class="exp-body-col">
               <h3>Xử lý Đơn hàng &amp; Hỗ trợ Hệ thống (Order Processing &amp; System Support)</h3>
               <ul class="exp-bullets">
-                <li>Vận hành quy trình xử lý đơn hàng B2B trên hệ thống <strong>Salesforce CRM và ERP</strong>, có tiếp xúc trực tiếp với <strong>SAP</strong>.</li>
-                <li>Quản lý luồng ticket hỗ trợ theo mức độ ưu tiên, thời hạn hoàn thành (deadline) và cam kết <strong>SLA</strong>.</li>
-                <li>Kiểm tra, đối chiếu đơn đặt hàng (PO) và hỗ trợ xử lý các sai lệch đơn hàng về giá, thông số hoặc yêu cầu giao nhận.</li>
-                <li>Đảm bảo tính toàn vẹn dữ liệu đơn hàng và trao đổi trực tiếp bằng tiếng Anh với khách hàng cùng các đội ngũ quốc tế.</li>
+                <li>Xử lý đơn hàng B2B trên hệ thống <strong>Salesforce CRM và ERP</strong>, có làm việc trực tiếp với <strong>SAP</strong>.</li>
+                <li>Quản lý luồng ticket hỗ trợ theo mức độ ưu tiên, thời hạn xử lý và cam kết <strong>SLA</strong>.</li>
+                <li>Kiểm tra, đối chiếu đơn đặt hàng (PO) và phối hợp xử lý các sai lệch đơn hàng về giá, thông số kỹ thuật và tiến độ.</li>
+                <li>Đảm bảo độ chính xác dữ liệu đơn hàng và trao đổi email tiếng Anh trực tiếp với khách hàng cùng các bộ phận liên quan.</li>
               </ul>
               <div class="tag-row">
                 <span class="tag">Salesforce CRM</span>
                 <span class="tag">ERP &amp; SAP</span>
                 <span class="tag">Đối soát PO &amp; Sai lệch</span>
                 <span class="tag">Quản lý Ticket SLA</span>
-                <span class="tag">Giao tiếp B2B Tiếng Anh</span>
+                <span class="tag">Email B2B Tiếng Anh</span>
               </div>
             </div>
           </article>
@@ -364,16 +379,16 @@
             <div class="exp-body-col">
               <h3>Vận hành Dữ liệu Sản phẩm (Product Data Operations)</h3>
               <ul class="exp-bullets">
-                <li>Biên tập, chuẩn hóa dữ liệu mã hàng (SKU) và thực hiện kiểm soát chất lượng (QA) dữ liệu sản phẩm trên sàn thương mại điện tử, tải dữ liệu lên <strong>Wayfair Partner Home</strong>.</li>
-                <li>Xử lý các tệp dữ liệu <strong>Excel khối lượng lớn</strong>: làm sạch, tách/gộp dữ liệu, kiểm tra tính hợp lệ và đảm bảo tính toàn vẹn danh mục.</li>
-                <li>Sử dụng thành thạo <strong>XLOOKUP</strong> và <strong>Pivot Table</strong> để đối chiếu, chuẩn hóa thuộc tính sản phẩm hàng ngày.</li>
+                <li>Biên tập, chuẩn hóa dữ liệu mã hàng (SKU), kiểm duyệt chất lượng (QA) danh mục sản phẩm và tải dữ liệu lên <strong>Wayfair Partner Home</strong>.</li>
+                <li>Xử lý tệp <strong>Excel khối lượng lớn</strong>: làm sạch, tách/gộp dữ liệu, kiểm tra tính hợp lệ và đảm bảo tính đồng nhất danh mục.</li>
+                <li>Sử dụng thường xuyên <strong>XLOOKUP</strong> và <strong>Pivot Table</strong> để đối chiếu và chuẩn hóa thuộc tính sản phẩm.</li>
               </ul>
               <div class="tag-row">
                 <span class="tag">Wayfair Partner Home</span>
                 <span class="tag">QA Dữ liệu SKU</span>
                 <span class="tag">XLOOKUP &amp; Pivot Table</span>
                 <span class="tag">Xử lý Excel dữ liệu lớn</span>
-                <span class="tag">Làm sạch &amp; Kiểm duyệt</span>
+                <span class="tag">Chuẩn hóa dữ liệu</span>
               </div>
             </div>
           </article>
@@ -387,9 +402,9 @@
             <div class="exp-body-col">
               <h3>Điều phối viên Vận hành (Operations Coordinator)</h3>
               <ul class="exp-bullets">
-                <li>Hỗ trợ điều phối công việc vận hành hàng ngày theo lịch trình linh hoạt.</li>
-                <li>Điều phối lịch trình làm việc của nhà thầu và lịch bảo trì nhằm đảm bảo đúng tiến độ.</li>
-                <li>Theo dõi các khoản chi phí vận hành và quản lý chứng từ dịch vụ phục vụ đối soát.</li>
+                <li>Điều phối các đầu việc vận hành hàng ngày theo lịch trình linh hoạt.</li>
+                <li>Sắp xếp và theo dõi lịch làm việc của nhà thầu, lịch bảo trì đảm bảo đúng tiến độ.</li>
+                <li>Theo dõi chi phí vận hành và quản lý chứng từ dịch vụ phục vụ đối soát.</li>
               </ul>
               <div class="tag-row">
                 <span class="tag">Điều phối vận hành</span>
@@ -406,9 +421,9 @@
               <div class="exp-mode">Hà Nội</div>
             </div>
             <div class="exp-body-col">
-              <h3>Cử nhân Kế toán (Academy of Finance)</h3>
+              <h3>Cử nhân Kế toán</h3>
               <ul class="exp-bullets">
-                <li>Nền tảng bài bản về kế toán, chứng từ, đối soát doanh thu – chi phí và tư duy kiểm soát số liệu.</li>
+                <li>Nền tảng về kế toán, chứng từ, đối soát doanh thu – chi phí và kiểm soát số liệu.</li>
               </ul>
               <div class="tag-row">
                 <span class="tag">Cử nhân Kế toán</span>
@@ -421,31 +436,31 @@
 
         <div class="artifact-strip reveal-block">
           <div>
-            <h3>Tải File Excel Mẫu (Dữ liệu Giả lập)</h3>
-            <p>Anh/chị có thể tải về mở trực tiếp trên Microsoft Excel để xem công thức <code>SUMIFS</code>, cấu trúc bảng KPI và theo dõi chênh lệch.</p>
+            <h3>File Excel Mẫu (Mở trực tiếp trên Microsoft Excel)</h3>
+            <p>Tải file bảng tính mẫu sử dụng công thức <code>SUMIFS</code> để theo dõi KPI và chênh lệch doanh số.</p>
           </div>
           <a href="./templates/01_Sales_KPI_Performance_Workbook.xlsx" download class="btn btn-secondary btn-sm">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            Tải file 01_Sales_KPI_Performance_Workbook.xlsx
+            Tải file Excel mẫu (.xlsx)
           </a>
         </div>
       </div>
     </section>
 
-    <!-- 6. LIÊN HỆ -->
+    <!-- 5. LIÊN HỆ -->
     <section id="contact" class="section">
       <div class="container">
         <div class="section-header reveal-block">
           <div>
-            <div class="kicker"><span class="kicker-num">05 //</span><span>TRAO ĐỔI PHỎNG VẤN</span></div>
-            <h2 class="section-title">Liên hệ Lê Thị Thanh Mai</h2>
+            <div class="kicker"><span class="kicker-num">05 //</span><span>LIÊN HỆ</span></div>
+            <h2 class="section-title">Trao đổi với Lê Thị Thanh Mai</h2>
           </div>
         </div>
 
         <div class="contact-layout reveal-block">
           <div>
             <p class="hero-lead" style="margin-bottom:24px;">
-              Sẵn sàng trao đổi cho các vị trí <strong>Sales Admin, Hỗ trợ Kinh doanh &amp; Vận hành Dữ liệu Đơn hàng</strong> (Toàn thời gian tại Hà Nội hoặc Hybrid/Remote). Phản hồi nhanh nhất qua Zalo hoặc Email.
+              Quan tâm đến các vị trí <strong>Sales Admin, Hỗ trợ Kinh doanh &amp; Vận hành Dữ liệu Đơn hàng</strong> (Toàn thời gian tại Hà Nội hoặc Hybrid/Remote). Phản hồi nhanh nhất qua Zalo hoặc Email.
             </p>
             <div class="hero-actions" style="margin-bottom:0">
               <a href="https://zalo.me/0847759130" target="_blank" rel="noopener" class="btn btn-primary">
@@ -459,11 +474,11 @@
 
           <aside class="contact-card">
             <ul class="contact-list">
-              <li><span>KHU VỰC</span><strong style="color:var(--ink-0)">Đống Đa, Hà Nội</strong></li>
-              <li><span>ZALO / SĐT</span><a href="tel:+84847759130">(+84) 847 759 130</a></li>
-              <li><span>EMAIL</span><a href="mailto:lethanhmaicombo@gmail.com">lethanhmaicombo@gmail.com</a></li>
-              <li><span>LINKEDIN</span><a href="https://linkedin.com/in/mai-le-420419222/" target="_blank" rel="noopener">linkedin.com/in/mai-le-420419222</a></li>
-              <li><span>GITHUB</span><a href="https://github.com/MaiLeac" target="_blank" rel="noopener">github.com/MaiLeac</a></li>
+              <li><span>Khu vực</span><strong style="color:var(--ink-0)">Đống Đa, Hà Nội</strong></li>
+              <li><span>Zalo / SĐT</span><a href="tel:+84847759130">(+84) 847 759 130</a></li>
+              <li><span>Email</span><a href="mailto:lethanhmaicombo@gmail.com">lethanhmaicombo@gmail.com</a></li>
+              <li><span>LinkedIn</span><a href="https://linkedin.com/in/mai-le-420419222/" target="_blank" rel="noopener">linkedin.com/in/mai-le-420419222</a></li>
+              <li><span>GitHub</span><a href="https://github.com/MaiLeac" target="_blank" rel="noopener">github.com/MaiLeac</a></li>
             </ul>
           </aside>
         </div>
@@ -474,17 +489,15 @@
 
   <footer>
     <div class="container footer-inner">
-      <span>© 2026 Lê Thị Thanh Mai · Portfolio Sales Admin &amp; Vận hành Dữ liệu Kinh doanh</span>
+      <span>© 2026 Lê Thị Thanh Mai · Sales Admin &amp; Vận hành Dữ liệu Kinh doanh</span>
       <span>Đống Đa, Hà Nội</span>
     </div>
   </footer>
 
-  <!-- Thư viện biểu đồ & chuyển động -->
   <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 
-  <!-- Module ứng dụng -->
   <script src="./js/data.js"></script>
   <script src="./js/excel-lab.js"></script>
   <script src="./js/pipeline.js"></script>

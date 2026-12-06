@@ -68,7 +68,7 @@ document.addEventListener('DOMContentLoaded', () => {
         boundaryGap: false,
         data: ['Thô', 'Làm sạch', 'Lọc trùng', 'Hợp lệ', 'XLOOKUP', 'Báo cáo'],
         axisLine: { lineStyle: { color: '#cbd5e1' } },
-        axisLabel: { color: '#475569', fontFamily: 'Inter, sans-serif', fontSize: 11 },
+        axisLabel: { color: '#475569', fontFamily: 'Be Vietnam Pro, sans-serif', fontSize: 11.5 },
       },
       yAxis: {
         type: 'value',

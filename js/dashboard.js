@@ -165,7 +165,7 @@ window.initDashboard = function initDashboard(initialRows) {
         type: 'category',
         data: labels,
         axisLine: { lineStyle: { color: '#cbd5e1' } },
-        axisLabel: { color: '#334155', fontFamily: 'Inter, sans-serif', fontSize: 12 },
+        axisLabel: { color: '#334155', fontFamily: 'Be Vietnam Pro, sans-serif', fontSize: 12 },
       },
       yAxis: {
         type: 'value',
