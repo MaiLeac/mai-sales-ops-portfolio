@@ -6,31 +6,36 @@
   <title>Lê Thị Thanh Mai — Sales Operations &amp; Business Control Portfolio</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet" />
   <style>
     body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    h1, h2, nav a.brand, .display { font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif; letter-spacing: -0.01em; }
     html { scroll-behavior: smooth; }
     .card-lift { transition: transform .18s ease, box-shadow .18s ease; }
     .card-lift:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -8px rgba(30,41,59,.15); }
     .hero-grad { background: linear-gradient(120deg, #4338ca 0%, #4f46e5 45%, #7c3aed 100%); }
+    .nav-link { position: relative; padding-bottom: 2px; }
+    .nav-link::after { content:''; position:absolute; left:0; right:100%; bottom:-2px; height:2px; background:currentColor; transition: right .18s ease; }
+    .nav-link:hover::after { right:0; }
+    .ghost-num { font-family:'Space Grotesk',sans-serif; position:absolute; right:.25rem; top:-.5rem; font-size:3rem; font-weight:700; opacity:.07; line-height:1; pointer-events:none; }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 antialiased">
 
-  <!-- Sticky Top Navigation (Reference: JamieChristian22 BA Portfolio + TailAdmin Header) -->
+  <!-- Sticky Top Navigation -->
   <nav class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
     <div class="max-w-5xl mx-auto px-5 h-14 flex items-center justify-between gap-4">
-      <a href="#overview" class="flex items-center gap-2 font-bold text-sm tracking-tight text-slate-900 whitespace-nowrap">
+      <a href="#overview" class="brand flex items-center gap-2 font-bold text-sm tracking-tight text-slate-900 whitespace-nowrap">
         <span class="w-6 h-6 rounded-md hero-grad flex items-center justify-center text-white text-[11px] font-extrabold">M</span>
         Lê Thị Thanh Mai <span class="text-indigo-700 font-semibold">· Sales Ops</span>
       </a>
       <div class="hidden md:flex items-center gap-5 text-xs font-medium text-slate-600">
-        <a href="#kpi-case" class="hover:text-indigo-700">1. KPI Intelligence</a>
-        <a href="#master-data-case" class="hover:text-teal-700">2. Customer &amp; Territory</a>
-        <a href="#doc-control-case" class="hover:text-violet-700">3. Docs &amp; ISO Control</a>
-        <a href="#purchasing-case" class="hover:text-sky-700">4. Purchasing</a>
-        <a href="#verified-experience" class="hover:text-emerald-700">Verified Experience</a>
-        <a href="#references" class="hover:text-slate-900">References</a>
+        <a href="#kpi-case" class="nav-link hover:text-indigo-700">KPI Intelligence</a>
+        <a href="#master-data-case" class="nav-link hover:text-teal-700">Customer &amp; Territory</a>
+        <a href="#doc-control-case" class="nav-link hover:text-violet-700">Docs &amp; ISO Control</a>
+        <a href="#purchasing-case" class="nav-link hover:text-sky-700">Purchasing</a>
+        <a href="#verified-experience" class="nav-link hover:text-emerald-700">Verified Experience</a>
+        <a href="#references" class="nav-link hover:text-slate-900">References</a>
       </div>
       <a href="mailto:lethanhmaicombo@gmail.com" class="text-xs font-semibold text-white px-3 py-1.5 rounded-md hero-grad hover:opacity-90 whitespace-nowrap">Liên hệ</a>
     </div>
@@ -40,12 +45,12 @@
 
     <!-- A. EXECUTIVE OVERVIEW -->
     <section id="overview" class="rounded-xl overflow-hidden shadow-sm">
-      <div class="hero-grad p-7 text-white">
-        <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-6">
+      <div class="hero-grad p-8 sm:p-10 text-white">
+        <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-8">
           <div class="max-w-2xl">
-            <p class="text-xs font-semibold uppercase tracking-wider text-indigo-100 mb-2">Sales Operations · Sales Admin · Data &amp; Document Control (Hà Nội)</p>
-            <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-white">Kiểm Soát Dữ Liệu Kinh Doanh, Quy Trình Đơn Hàng &amp; Vận Hành Bán Hàng</h1>
-            <p class="text-sm text-indigo-50 mt-3 leading-relaxed">
+            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-indigo-100 mb-3">Sales Operations · Sales Admin · Data &amp; Document Control (Hà Nội)</p>
+            <h1 class="text-3xl sm:text-4xl md:text-[2.75rem] font-bold tracking-tight text-white leading-[1.08]">Kiểm Soát Dữ Liệu Kinh Doanh, Quy Trình Đơn Hàng &amp; Vận Hành Bán Hàng</h1>
+            <p class="text-sm text-indigo-50 mt-4 leading-relaxed">
               Portfolio này trình bày <strong>4 mẫu công việc tương tác &amp; file Excel vận hành thực tế</strong> (sử dụng dữ liệu giả lập có gắn nhãn rõ) để minh họa cách tổ chức dữ liệu khách hàng, đo lường KPI bán hàng, kiểm soát chứng từ theo quy chuẩn ISO-style và điều phối mua sắm — dựa trên nền tảng gần 5 năm làm việc thực tế với dữ liệu quy mô lớn (Cennos), đơn hàng B2B trên Salesforce/ERP (Xometry) và đào tạo Cử nhân Kế toán (Học viện Tài chính).
             </p>
           </div>
@@ -61,25 +66,30 @@
 
       <!-- Capability Map -->
       <div class="bg-white p-6 grid grid-cols-1 sm:grid-cols-5 gap-3 text-xs">
-        <a href="#kpi-case" class="card-lift p-3 rounded-lg bg-indigo-50/60 border-l-4 border-indigo-600 border-y border-r border-slate-200">
-          <div class="font-semibold text-slate-900">1. Sales KPI &amp; Báo cáo</div>
-          <div class="text-slate-500 mt-1">Target vs Actual, chênh lệch địa bàn, kiểm soát chi phí KM</div>
+        <a href="#kpi-case" class="card-lift relative overflow-hidden p-3 rounded-lg bg-indigo-50/60 border-l-4 border-indigo-600 border-y border-r border-slate-200">
+          <span class="ghost-num text-indigo-900">01</span>
+          <div class="relative font-semibold text-slate-900">Sales KPI &amp; Báo cáo</div>
+          <div class="relative text-slate-500 mt-1">Target vs Actual, chênh lệch địa bàn, kiểm soát chi phí KM</div>
         </a>
-        <a href="#master-data-case" class="card-lift p-3 rounded-lg bg-teal-50/60 border-l-4 border-teal-600 border-y border-r border-slate-200">
-          <div class="font-semibold text-slate-900">2. Customer Master</div>
-          <div class="text-slate-500 mt-1">Mã KH duy nhất, lọc trùng, phân hạng &amp; điều chuyển địa bàn</div>
+        <a href="#master-data-case" class="card-lift relative overflow-hidden p-3 rounded-lg bg-teal-50/60 border-l-4 border-teal-600 border-y border-r border-slate-200">
+          <span class="ghost-num text-teal-900">02</span>
+          <div class="relative font-semibold text-slate-900">Customer Master</div>
+          <div class="relative text-slate-500 mt-1">Mã KH duy nhất, lọc trùng, phân hạng &amp; điều chuyển địa bàn</div>
         </a>
-        <a href="#doc-control-case" class="card-lift p-3 rounded-lg bg-violet-50/60 border-l-4 border-violet-600 border-y border-r border-slate-200">
-          <div class="font-semibold text-slate-900">3. Hồ sơ &amp; ISO Control</div>
-          <div class="text-slate-500 mt-1">Báo giá, hợp đồng, phiên bản Rev &amp; chứng từ thanh toán</div>
+        <a href="#doc-control-case" class="card-lift relative overflow-hidden p-3 rounded-lg bg-violet-50/60 border-l-4 border-violet-600 border-y border-r border-slate-200">
+          <span class="ghost-num text-violet-900">03</span>
+          <div class="relative font-semibold text-slate-900">Hồ sơ &amp; ISO Control</div>
+          <div class="relative text-slate-500 mt-1">Báo giá, hợp đồng, phiên bản Rev &amp; chứng từ thanh toán</div>
         </a>
-        <a href="#purchasing-case" class="card-lift p-3 rounded-lg bg-sky-50/60 border-l-4 border-sky-600 border-y border-r border-slate-200">
-          <div class="font-semibold text-slate-900">4. Mua sắm &amp; NCC</div>
-          <div class="text-slate-500 mt-1">So sánh 3 báo giá, ngân sách, duyệt mua &amp; nghiệm thu</div>
+        <a href="#purchasing-case" class="card-lift relative overflow-hidden p-3 rounded-lg bg-sky-50/60 border-l-4 border-sky-600 border-y border-r border-slate-200">
+          <span class="ghost-num text-sky-900">04</span>
+          <div class="relative font-semibold text-slate-900">Mua sắm &amp; NCC</div>
+          <div class="relative text-slate-500 mt-1">So sánh 3 báo giá, ngân sách, duyệt mua &amp; nghiệm thu</div>
         </a>
-        <a href="#verified-experience" class="card-lift p-3 rounded-lg bg-emerald-50/60 border-l-4 border-emerald-600 border-y border-r border-slate-200">
-          <div class="font-semibold text-slate-900">5. Kinh nghiệm kiểm chứng</div>
-          <div class="text-slate-500 mt-1">Xometry, Cennos, Sisan &amp; Order Ops Control System</div>
+        <a href="#verified-experience" class="card-lift relative overflow-hidden p-3 rounded-lg bg-emerald-50/60 border-l-4 border-emerald-600 border-y border-r border-slate-200">
+          <span class="ghost-num text-emerald-900">05</span>
+          <div class="relative font-semibold text-slate-900">Kinh nghiệm kiểm chứng</div>
+          <div class="relative text-slate-500 mt-1">Xometry, Cennos, Sisan &amp; Order Ops Control System</div>
         </a>
       </div>
     </section>
@@ -89,7 +99,7 @@
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-slate-200 pb-4">
         <div>
           <span class="text-[11px] font-semibold uppercase tracking-wider text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded">Case Study 01 · Synthetic Demo Data</span>
-          <h2 class="text-xl font-bold text-slate-900 mt-1.5">Sales Performance &amp; KPI Intelligence</h2>
+          <h2 class="text-2xl font-bold text-slate-900 mt-1.5 tracking-tight">Sales Performance &amp; KPI Intelligence</h2>
           <p class="text-xs text-slate-500 mt-0.5">Phân tích doanh số theo nhân viên, địa bàn, kênh bán; kiểm tra lỗi chứng từ và chuyển hóa số liệu thành hành động quản trị.</p>
         </div>
         <a href="./templates/01_Sales_KPI_Performance_Workbook.xlsx" download class="text-xs font-semibold bg-indigo-600 text-white px-3.5 py-2 rounded-md hover:bg-indigo-700 whitespace-nowrap">
@@ -176,7 +186,7 @@
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-slate-200 pb-4">
         <div>
           <span class="text-[11px] font-semibold uppercase tracking-wider text-teal-700 bg-teal-50 px-2 py-0.5 rounded">Case Study 02 · Synthetic Demo Data</span>
-          <h2 class="text-xl font-bold text-slate-900 mt-1.5">Customer Master Data &amp; Territory Governance</h2>
+          <h2 class="text-2xl font-bold text-slate-900 mt-1.5 tracking-tight">Customer Master Data &amp; Territory Governance</h2>
           <p class="text-xs text-slate-500 mt-0.5">Chuẩn hóa mã khách hàng duy nhất, phát hiện bản ghi trùng/thiếu trường bắt buộc, phân hạng tín dụng và kiểm soát lịch sử điều chuyển địa bàn.</p>
         </div>
         <a href="./templates/02_Customer_Master_Data_%26_Territory_Workbook.xlsx" download class="text-xs font-semibold bg-teal-600 text-white px-3.5 py-2 rounded-md hover:bg-teal-700 whitespace-nowrap">
@@ -233,7 +243,7 @@
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-slate-200 pb-4">
         <div>
           <span class="text-[11px] font-semibold uppercase tracking-wider text-violet-700 bg-violet-50 px-2 py-0.5 rounded">Case Study 03 · ISO-Style Demo (Không phải chứng nhận ISO)</span>
-          <h2 class="text-xl font-bold text-slate-900 mt-1.5">Sales Administration &amp; ISO-Style Document Control</h2>
+          <h2 class="text-2xl font-bold text-slate-900 mt-1.5 tracking-tight">Sales Administration &amp; ISO-Style Document Control</h2>
           <p class="text-xs text-slate-500 mt-0.5">Kiểm soát vòng đời Báo giá, Hợp đồng, Chính sách CTKM, Hồ sơ thanh toán trả thưởng và cấu trúc lưu trữ bản cứng/bản mềm.</p>
         </div>
         <a href="./templates/03_Sales_Document_Control_Register.xlsx" download class="text-xs font-semibold bg-violet-600 text-white px-3.5 py-2 rounded-md hover:bg-violet-700 whitespace-nowrap">
@@ -278,7 +288,7 @@
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-slate-200 pb-4">
         <div>
           <span class="text-[11px] font-semibold uppercase tracking-wider text-sky-700 bg-sky-50 px-2 py-0.5 rounded">Case Study 04 · Synthetic Demo Data</span>
-          <h2 class="text-xl font-bold text-slate-900 mt-1.5">Purchasing &amp; Three-Vendor Comparison</h2>
+          <h2 class="text-2xl font-bold text-slate-900 mt-1.5 tracking-tight">Purchasing &amp; Three-Vendor Comparison</h2>
           <p class="text-xs text-slate-500 mt-0.5">Quy trình mua sắm CCDC &amp; quà tặng khách hàng: Yêu cầu mua (PR) → So sánh 3 báo giá → Duyệt ngân sách → Nghiệm thu &amp; Thanh toán.</p>
         </div>
         <a href="./templates/04_Vendor_Comparison_%26_Purchasing_Tracker.xlsx" download class="text-xs font-semibold bg-sky-600 text-white px-3.5 py-2 rounded-md hover:bg-sky-700 whitespace-nowrap">
@@ -314,7 +324,7 @@
     <section id="verified-experience" class="card-lift bg-white border border-slate-200 border-t-4 border-t-emerald-600 rounded-xl p-7 shadow-sm space-y-5">
       <div class="border-b border-slate-200 pb-4">
         <span class="text-[11px] font-semibold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">Verified Background &amp; Reused Repository Assets</span>
-        <h2 class="text-xl font-bold text-slate-900 mt-1.5">Kinh Nghiệm Thực Tế Đã Kiểm Chứng &amp; Hệ Thống Liên Quan</h2>
+        <h2 class="text-2xl font-bold text-slate-900 mt-1.5 tracking-tight">Kinh Nghiệm Thực Tế Đã Kiểm Chứng &amp; Hệ Thống Liên Quan</h2>
         <p class="text-xs text-slate-500 mt-0.5">Phân tách rõ giữa kinh nghiệm làm việc thực tế (trích xuất từ CV đã xác thực) và dự án cá nhân trên GitHub.</p>
       </div>
 
@@ -360,7 +370,7 @@
     <!-- G. REFERENCES & ATTRIBUTION -->
     <section id="references" class="text-xs text-slate-500 border-t border-slate-200 pt-6 space-y-2">
       <div class="font-semibold text-slate-700">Reference Architecture &amp; Attribution</div>
-      <p>Thiết kế cấu trúc theo chuẩn case-study portfolio của <a href="https://github.com/JamieChristian22/business-analyst-portfolio" target="_blank" class="underline">JamieChristian22/business-analyst-portfolio</a> (MIT License), hệ thống giao diện dashboard từ <a href="https://github.com/TailAdmin/tailadmin-free-tailwind-dashboard-template" target="_blank" class="underline">TailAdmin</a> (MIT License), và khung phân tích biến động/địa bàn từ <a href="https://learn.microsoft.com/en-us/power-bi/create-reports/sample-retail-analysis" target="_blank" class="underline">Microsoft Power BI Retail &amp; Sales Samples</a>. Toàn bộ số liệu trong 4 Case Study tương tác &amp; 4 file Excel là dữ liệu giả lập (Synthetic Demo Data).</p>
+      <p>Hệ thống giao diện dashboard (thẻ/bảng/nhãn trạng thái) theo quy ước của <a href="https://github.com/TailAdmin/tailadmin-free-tailwind-dashboard-template" target="_blank" class="underline">TailAdmin</a> (MIT License), khung phân tích biến động/địa bàn từ <a href="https://learn.microsoft.com/en-us/power-bi/create-reports/sample-retail-analysis" target="_blank" class="underline">Microsoft Power BI Retail &amp; Sales Samples</a>. Màu sắc theo từng case study, font tiêu đề (Space Grotesk) và layout trang bìa là thiết kế riêng cho bản này. Toàn bộ số liệu trong 4 Case Study tương tác &amp; 4 file Excel là dữ liệu giả lập (Synthetic Demo Data).</p>
     </section>
 
   </main>
