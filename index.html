@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lê Thị Thanh Mai — Sales Admin & Business Operations Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+  </style>
+</head>
+<body class="bg-white text-zinc-900 antialiased max-w-4xl mx-auto px-6 py-14">
+
+  <!-- Header / Executive Summary -->
+  <header class="mb-10 pb-8 border-b border-zinc-200">
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div>
+        <span class="inline-block text-xs font-semibold uppercase tracking-wider text-blue-700 bg-blue-50 px-2.5 py-1 rounded mb-2">
+          Sales Admin · Business Operations · Data &amp; Order Control
+        </span>
+        <h1 class="text-3xl font-bold tracking-tight text-zinc-900">Lê Thị Thanh Mai</h1>
+        <p class="text-zinc-600 mt-1 text-sm">
+          Hà Nội · Cử nhân Kế toán (Học viện Tài chính) · Gần 5 năm kinh nghiệm Dữ liệu, Đơn hàng B2B &amp; Vận hành
+        </p>
+      </div>
+      <div class="text-sm text-zinc-600 space-y-1 sm:text-right">
+        <div><strong>Điện thoại:</strong> (+84) 847 759 130</div>
+        <div><strong>Email:</strong> <a href="mailto:lethanhmaicombo@gmail.com" class="text-blue-700 underline underline-offset-4">lethanhmaicombo@gmail.com</a></div>
+        <div><strong>GitHub:</strong> <a href="https://github.com/MaiLeac" target="_blank" class="text-blue-700 underline underline-offset-4">github.com/MaiLeac</a></div>
+      </div>
+    </div>
+    <p class="text-zinc-700 text-sm mt-5 leading-relaxed">
+      Chuyên sâu về <strong>kiểm soát dữ liệu, đối soát đơn hàng/chứng từ B2B, theo dõi KPI &amp; chi phí bán hàng</strong> và <strong>lưu trữ hồ sơ khoa học theo quy chuẩn</strong>. Thành thạo Microsoft Excel (XLOOKUP, VLOOKUP, SUMIFS, COUNTIFS, PivotTable), Salesforce CRM, ERP nội bộ, đồng thời ứng dụng AI để tự động hóa biểu mẫu, chuẩn hóa quy trình và kiểm tra sai lệch số liệu nhanh chóng.
+    </p>
+  </header>
+
+  <!-- Impact & Core Capabilities -->
+  <section class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-12 p-5 bg-zinc-50 rounded-xl border border-zinc-200">
+    <div>
+      <p class="text-2xl font-bold tracking-tight text-zinc-900">~5 Năm</p>
+      <p class="text-xs text-zinc-500 mt-1">Kinh nghiệm Data, Đơn hàng B2B &amp; Vận hành</p>
+    </div>
+    <div>
+      <p class="text-2xl font-bold tracking-tight text-zinc-900">Cử nhân</p>
+      <p class="text-xs text-zinc-500 mt-1">Kế toán — Học viện Tài chính (2018–2022)</p>
+    </div>
+    <div>
+      <p class="text-2xl font-bold tracking-tight text-zinc-900">CRM / ERP</p>
+      <p class="text-xs text-zinc-500 mt-1">Salesforce, Wayfair Partner, Excel Dashboard</p>
+    </div>
+    <div>
+      <p class="text-2xl font-bold tracking-tight text-zinc-900">ISO &amp; NCC</p>
+      <p class="text-xs text-zinc-500 mt-1">Lưu trữ hồ sơ chuẩn hóa &amp; Đàm phán mua sắm</p>
+    </div>
+  </section>
+
+  <!-- Interactive Sales KPI Dashboard Demo -->
+  <section class="mb-14">
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+      <div>
+        <h2 class="text-lg font-bold tracking-tight text-zinc-900">1. Demo Tương Tác: Dashboard Theo Dõi KPI Sales &amp; Chi Phí Khuyến Mại</h2>
+        <p class="text-xs text-zinc-500">Dữ liệu giả lập (Synthetic Demo Data) minh họa cách tổ chức báo cáo đo lường hiệu quả kinh doanh theo địa bàn &amp; kênh bán.</p>
+      </div>
+      <select id="channelFilter" onchange="renderDashboard()" class="text-xs border border-zinc-300 rounded px-2.5 py-1.5 bg-white text-zinc-800">
+        <option value="ALL">Tất cả kênh (OTC + Chuỗi + ETC)</option>
+        <option value="OTC">Kênh OTC (Nhà thuốc)</option>
+        <option value="Chuỗi">Kênh Chuỗi</option>
+        <option value="ETC">Kênh ETC (Phòng khám / BV)</option>
+      </select>
+    </div>
+
+    <div class="p-5 rounded-xl border border-zinc-200 bg-zinc-50/70">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5" id="kpiCards"></div>
+      <div class="bg-white p-4 rounded-lg border border-zinc-200">
+        <canvas id="kpiChart" height="115"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- Downloadable Excel & ISO Templates -->
+  <section class="mb-14">
+    <h2 class="text-lg font-bold tracking-tight text-zinc-900 mb-2">2. Bộ Biểu Mẫu Excel &amp; Hồ Sơ ISO Sẵn Sàng Sử Dụng (.xlsx)</h2>
+    <p class="text-xs text-zinc-500 mb-5">Các file Excel mẫu được thiết kế sẵn công thức tự động (`SUMIFS`, `COUNTIFS`, `MIN`, `IF`, kiểm tra trùng mã) và biểu đồ trực quan — tải về dùng ngay.</p>
+
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <div class="p-4 rounded-xl border border-zinc-200 bg-white flex flex-col justify-between">
+        <div>
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">4 Sheets · Native Chart</span>
+          <h3 class="font-semibold text-sm text-zinc-900 mt-2">Sales KPI &amp; Promotion Cost Dashboard</h3>
+          <p class="text-xs text-zinc-600 mt-1.5 leading-relaxed">
+            Tổng hợp doanh số thực đạt vs chỉ tiêu theo từng NVKD &amp; địa bàn (`SUMIFS`/`COUNTIFS`), cảnh báo màu đạt KPI và theo dõi tỷ lệ chi phí khuyến mại / doanh thu.
+          </p>
+        </div>
+        <a href="./templates/01_Sales_KPI_%26_Promotion_Dashboard_Template.xlsx" download class="mt-4 inline-block text-center text-xs font-semibold bg-zinc-900 text-white py-2 px-3 rounded hover:bg-zinc-700">
+          Tải file Excel (.xlsx)
+        </a>
+      </div>
+
+      <div class="p-4 rounded-xl border border-zinc-200 bg-white flex flex-col justify-between">
+        <div>
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-blue-700 bg-blue-50 px-2 py-0.5 rounded">ISO 9001 Structure</span>
+          <h3 class="font-semibold text-sm text-zinc-900 mt-2">Danh Mục Hồ Sơ ISO &amp; Master Data KH</h3>
+          <p class="text-xs text-zinc-600 mt-1.5 leading-relaxed">
+            Chuẩn hóa mã tài liệu (`QT-KD-01`, `BM-KD-01`, `HD-26-001`), phiên bản `Rev`, vị trí lưu bản cứng/mềm, kèm sheet Master Data KH tự động cảnh báo trùng mã.
+          </p>
+        </div>
+        <a href="./templates/02_ISO_Document_%26_Customer_Master_Register.xlsx" download class="mt-4 inline-block text-center text-xs font-semibold bg-zinc-900 text-white py-2 px-3 rounded hover:bg-zinc-700">
+          Tải file Excel (.xlsx)
+        </a>
+      </div>
+
+      <div class="p-4 rounded-xl border border-zinc-200 bg-white flex flex-col justify-between">
+        <div>
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-amber-700 bg-amber-50 px-2 py-0.5 rounded">Purchasing · 3 Quotes</span>
+          <h3 class="font-semibold text-sm text-zinc-900 mt-2">So Sánh Báo Giá NCC &amp; Mua Sắm CCDC</h3>
+          <p class="text-xs text-zinc-600 mt-1.5 leading-relaxed">
+            Đối chiếu 3 báo giá nhà cung cấp (`MIN`, `IF`), tự động chọn NCC giá tối ưu và tính tổng ngân sách mua sắm công cụ dụng cụ / quà tặng khách hàng.
+          </p>
+        </div>
+        <a href="./templates/03_Purchasing_%26_Gift_Supply_Tracker.xlsx" download class="mt-4 inline-block text-center text-xs font-semibold bg-zinc-900 text-white py-2 px-3 rounded hover:bg-zinc-700">
+          Tải file Excel (.xlsx)
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Selected Case Studies & Real Experience -->
+  <section class="mb-14">
+    <h2 class="text-lg font-bold tracking-tight text-zinc-900 mb-5">3. Kinh Nghiệm Thực Tế &amp; Hệ Thống Đã Triển Khai</h2>
+    <div class="space-y-6">
+
+      <div class="border-l-2 border-zinc-900 pl-4">
+        <div class="flex flex-wrap justify-between items-baseline gap-2">
+          <h3 class="font-semibold text-zinc-900">Hỗ Trợ Kinh Doanh &amp; Đối Soát Đơn Hàng B2B — Xometry</h3>
+          <span class="text-xs font-medium text-zinc-500">12/2024 – 04/2026</span>
+        </div>
+        <p class="text-sm text-zinc-600 mt-1.5 leading-relaxed">
+          Tiếp nhận và đối chiếu hồ sơ PO của khách hàng B2B với bảng báo giá (đơn giá, số lượng, điều khoản thanh toán, quy cách) trên <strong>Salesforce CRM &amp; ERP</strong>. Phối hợp với Kế toán - Tài chính kiểm tra Billing Profile, hạn mức tín dụng, hóa đơn quá hạn và xử lý các trường hợp phát sinh phụ phí / điều chỉnh chứng từ.
+        </p>
+        <div class="flex flex-wrap gap-1.5 mt-2.5">
+          <span class="bg-zinc-100 text-zinc-700 text-xs px-2 py-0.5 rounded">Salesforce CRM</span>
+          <span class="bg-zinc-100 text-zinc-700 text-xs px-2 py-0.5 rounded">Đối soát PO &amp; Billing</span>
+          <span class="bg-zinc-100 text-zinc-700 text-xs px-2 py-0.5 rounded">Phối hợp Kế toán &amp; Kỹ thuật</span>
+        </div>
+      </div>
+
+      <div class="border-l-2 border-zinc-300 pl-4 hover:border-zinc-900 transition-colors">
+        <div class="flex flex-wrap justify-between items-baseline gap-2">
+          <h3 class="font-semibold text-zinc-900">Quản Trị &amp; Làm Sạch Dữ Liệu Sản Phẩm Quy Mô Lớn — Cennos</h3>
+          <span class="text-xs font-medium text-zinc-500">05/2021 – 11/2024</span>
+        </div>
+        <p class="text-sm text-zinc-600 mt-1.5 leading-relaxed">
+          Quản lý danh mục SKU lớn cho sàn thương mại điện tử quốc tế qua Wayfair Partner Home. Chuẩn hóa thuộc tính, loại bỏ bản ghi trùng lặp và đối chiếu dữ liệu đa nguồn trên Excel bằng <strong>VLOOKUP/XLOOKUP, PivotTable, SUMIFS, COUNTIFS</strong> để đảm bảo tính đồng bộ và chính xác trước khi phát hành.
+        </p>
+        <div class="flex flex-wrap gap-1.5 mt-2.5">
+          <span class="bg-zinc-100 text-zinc-700 text-xs px-2 py-0.5 rounded">Excel XLOOKUP / Pivot</span>
+          <span class="bg-zinc-100 text-zinc-700 text-xs px-2 py-0.5 rounded">Master Data Hygiene</span>
+          <span class="bg-zinc-100 text-zinc-700 text-xs px-2 py-0.5 rounded">Kiểm soát sai lệch</span>
+        </div>
+      </div>
+
+      <div class="border-l-2 border-zinc-300 pl-4 hover:border-zinc-900 transition-colors">
+        <div class="flex flex-wrap justify-between items-baseline gap-2">
+          <h3 class="font-semibold text-zinc-900">Order Operations Control System (GitHub Portfolio Project)</h3>
+          <span class="text-xs font-medium text-zinc-500">2026 · Salesforce + n8n + Audit Log</span>
+        </div>
+        <p class="text-sm text-zinc-600 mt-1.5 leading-relaxed">
+          Thiết kế quy trình kiểm soát đơn hàng B2B (Order-to-Cash) gồm 8 Business Rules (BR-01 → BR-08): tự động kiểm tra trùng PO, lệch giá so với bảng giá hợp đồng, thiếu trường bắt buộc và định tuyến ticket ngoại lệ theo SLA — giữ nguyên nguyên tắc <strong>Human-in-the-Loop</strong> cho mọi phê duyệt tài chính.
+        </p>
+        <div class="flex flex-wrap gap-1.5 mt-2.5">
+          <span class="bg-zinc-100 text-zinc-700 text-xs px-2 py-0.5 rounded">Process Mapping (SOP)</span>
+          <span class="bg-zinc-100 text-zinc-700 text-xs px-2 py-0.5 rounded">Data Dictionary &amp; SLA</span>
+          <span class="bg-zinc-100 text-zinc-700 text-xs px-2 py-0.5 rounded">GRC Risk Register</span>
+        </div>
+      </div>
+
+      <div class="border-l-2 border-zinc-300 pl-4 hover:border-zinc-900 transition-colors">
+        <div class="flex flex-wrap justify-between items-baseline gap-2">
+          <h3 class="font-semibold text-zinc-900">Kinh Nghiệm Mua Sắm Vật Tư &amp; Điều Phối Nhà Cung Cấp — Sisan</h3>
+          <span class="text-xs font-medium text-zinc-500">Vận hành &amp; Mua hàng thực tế</span>
+        </div>
+        <p class="text-sm text-zinc-600 mt-1.5 leading-relaxed">
+          Trực tiếp tìm kiếm nhà cung cấp, lấy &amp; so sánh báo giá, đặt mua vật tư/nội thất/sơn số lượng lớn, làm việc với đội thợ và theo dõi tiến độ giao nhận – nghiệm thu tại Sisan. Kinh nghiệm này áp dụng trực tiếp vào quy trình tìm NCC và cung ứng CCDC, quà tặng chăm sóc khách hàng.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Toolkit -->
+  <section class="mb-10">
+    <h2 class="text-lg font-bold tracking-tight text-zinc-900 mb-3">4. Bộ Công Cụ &amp; Năng Lực Cốt Lõi</h2>
+    <div class="text-sm text-zinc-700 space-y-1.5 leading-relaxed">
+      <p><strong>Phân tích &amp; Báo cáo:</strong> Microsoft Excel (XLOOKUP, VLOOKUP, SUMIFS, COUNTIFS, PivotTable, Dashboard), PowerPoint, Google Sheets.</p>
+      <p><strong>Hệ thống &amp; Quy chuẩn:</strong> Salesforce CRM, ERP nội bộ, quy chuẩn đánh mã &amp; lưu trữ hồ sơ ISO 9001, kiểm soát bảo mật dữ liệu khách hàng.</p>
+      <p><strong>Nghiệp vụ Kế toán &amp; Chứng từ:</strong> Tốt nghiệp Cử nhân Kế toán (Học viện Tài chính), lập báo giá, hợp đồng, hồ sơ thanh toán khuyến mại / trả thưởng.</p>
+      <p><strong>Ứng dụng AI an toàn:</strong> Dùng ChatGPT, Claude, Antigravity để viết công thức Excel, chuẩn hóa biểu mẫu &amp; xây dựng công cụ hỗ trợ (tuyệt đối không đưa dữ liệu nội bộ lên AI công cộng).</p>
+    </div>
+  </section>
+
+  <footer class="pt-6 border-t border-zinc-200 text-xs text-zinc-400 flex justify-between">
+    <span>© 2026 Lê Thị Thanh Mai — Sales Admin &amp; Business Operations Portfolio</span>
+    <span>Hà Nội, Việt Nam</span>
+  </footer>
+
+  <script>
+    const ORDERS = [
+      { rep: 'NV01 - An (Hà Đông)', channel: 'OTC', target: 450, actual: 485, promo: 18 },
+      { rep: 'NV02 - Bình (Cầu Giấy)', channel: 'Chuỗi', target: 500, actual: 530, promo: 27 },
+      { rep: 'NV03 - Cường (Hoàn Kiếm)', channel: 'ETC', target: 420, actual: 450, promo: 19 },
+      { rep: 'NV04 - Dung (Long Biên)', channel: 'OTC', target: 350, actual: 230, promo: 9 },
+      { rep: 'NV05 - Em (Đống Đa)', channel: 'Chuỗi', target: 480, actual: 500, promo: 22 },
+      { rep: 'NV06 - Hà (Đông Anh)', channel: 'OTC', target: 300, actual: 215, promo: 8 }
+    ];
+
+    let chartInstance = null;
+
+    function renderDashboard() {
+      const ch = document.getElementById('channelFilter').value;
+      const rows = ch === 'ALL' ? ORDERS : ORDERS.filter(r => r.channel === ch);
+      const totTarget = rows.reduce((s, r) => s + r.target, 0);
+      const totActual = rows.reduce((s, r) => s + r.actual, 0);
+      const totPromo = rows.reduce((s, r) => s + r.promo, 0);
+      const kpiPct = totTarget ? ((totActual / totTarget) * 100).toFixed(1) : '0.0';
+      const promoRatio = totActual ? ((totPromo / totActual) * 100).toFixed(1) : '0.0';
+
+      document.getElementById('kpiCards').innerHTML = [
+        ['Doanh Số Thực Đạt', `${totActual.toLocaleString()} tr`],
+        ['Chỉ Tiêu KPI', `${totTarget.toLocaleString()} tr`],
+        ['Tỷ Lệ Đạt KPI', `${kpiPct}%`],
+        ['Chi Phí KM / Doanh Thu', `${promoRatio}% (${totPromo} tr)`]
+      ].map(([k, v]) => `
+        <div class="bg-white p-3 rounded-lg border border-zinc-200">
+          <div class="text-[11px] text-zinc-500">${k}</div>
+          <div class="text-base font-bold text-zinc-900 mt-0.5">${v}</div>
+        </div>
+      `).join('');
+
+      const ctx = document.getElementById('kpiChart').getContext('2d');
+      if (chartInstance) chartInstance.destroy();
+      chartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: rows.map(r => r.rep),
+          datasets: [
+            { label: 'Chỉ tiêu (triệu VND)', data: rows.map(r => r.target), backgroundColor: '#cbd5e1', borderRadius: 4 },
+            { label: 'Thực đạt (triệu VND)', data: rows.map(r => r.actual), backgroundColor: '#0f172a', borderRadius: 4 }
+          ]
+        },
+        options: {
+          responsive: true,
+          plugins: { legend: { position: 'bottom', labels: { font: { size: 11 } } } },
+          scales: { y: { beginAtZero: true } }
+        }
+      });
+    }
+
+    renderDashboard();
+  </script>
+</body>
+</html>
