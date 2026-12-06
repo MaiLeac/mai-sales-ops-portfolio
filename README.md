@@ -11,5 +11,6 @@ Reference-driven Sales Operations portfolio demonstrating practical business-cas
 - Dashboard UI system adapted from `TailAdmin/tailadmin-free-tailwind-dashboard-template` (MIT License)
 - Variance & territory reporting structure adapted from Microsoft Power BI Samples (`sample-retail-analysis`)
 - Order control rules & GRC risk mapping reused from `MaiLeac/order-operations-control-system`
+- Visual refresh: each case study carries its own accent color (Indigo/Teal/Violet/Sky) plus a gradient header band, for quick visual wayfinding — no data, labels, or disclaimers were changed.
 
 > **Synthetic Data Notice:** All interactive case-study tables, charts, and downloadable Excel sample records use clearly labeled synthetic demonstration data. Employment history reflects verified roles at Xometry, Cennos, and Sisan.
