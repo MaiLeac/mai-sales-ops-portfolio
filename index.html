@@ -169,7 +169,16 @@
     .contact-list a:hover { text-decoration: underline; }
 
     /* Sections */
-    section.block { padding: 52px 0; border-bottom: 1px solid var(--line); }
+    section.block { padding: 52px 0; border-bottom: 1px solid var(--line); scroll-margin-top: 76px; }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+    @media (max-width: 860px) {
+      .contact-grid { grid-template-columns: 1fr; }
+    }
     .sec-head { margin-bottom: 28px; max-width: 68ch; }
     .sec-kicker {
       font-size: 11.5px;
@@ -407,9 +416,8 @@
         <a href="#selected-work">Selected Work</a>
         <a href="#experience">Kinh nghiệm</a>
         <a href="#skills">Công cụ &amp; Kỹ năng</a>
-        <a href="#contact">Liên hệ</a>
       </nav>
-      <a href="https://zalo.me/0847759130" target="_blank" rel="noopener" class="btn-primary">Liên hệ Zalo</a>
+      <a href="#contact" class="btn-primary">Liên hệ</a>
     </div>
   </header>
 
@@ -429,21 +437,15 @@
             <a href="#experience" class="btn-outline">Kinh nghiệm thực tế</a>
           </div>
         </div>
-        <aside class="contact-panel" id="contact">
-          <h2>Thông tin ứng viên</h2>
+        <aside class="contact-panel">
+          <h2>Tóm tắt hồ sơ</h2>
           <ul class="contact-list">
-            <li><span>Họ tên</span><strong>Lê Thị Thanh Mai</strong></li>
             <li><span>Khu vực</span><strong>Đống Đa, Hà Nội</strong></li>
-            <li><span>Zalo</span><a href="https://zalo.me/0847759130" target="_blank" rel="noopener">zalo.me/0847759130</a></li>
-            <li><span>Điện thoại</span><a href="tel:+84847759130">(+84) 847 759 130</a></li>
-            <li><span>Email</span><a href="mailto:lethanhmaicombo@gmail.com">lethanhmaicombo@gmail.com</a></li>
-            <li><span>LinkedIn</span><a href="https://linkedin.com/in/mai-le-420419222/" target="_blank" rel="noopener">mai-le-420419222</a></li>
-            <li><span>GitHub</span><a href="https://github.com/MaiLeac" target="_blank" rel="noopener">github.com/MaiLeac</a></li>
+            <li><span>Kinh nghiệm</span><strong>4+ năm Sales Ops / B2B</strong></li>
+            <li><span>Hệ thống</span><strong>Salesforce CRM, ERP, Excel</strong></li>
+            <li><span>Ngoại ngữ</span><strong>Tiếng Anh B2 (Email B2B)</strong></li>
+            <li><span>Học vấn</span><strong>Cử nhân Kế toán · HVTC</strong></li>
           </ul>
-          <div class="contact-actions">
-            <a href="https://zalo.me/0847759130" target="_blank" rel="noopener" class="btn-primary">Nhắn Zalo</a>
-            <button type="button" class="btn-outline" id="copyEmailBtn">Copy Email</button>
-          </div>
         </aside>
       </div>
     </section>
@@ -642,7 +644,7 @@
           </div>
           <div class="brief-cell">
             <h3>Approach &amp; Controls</h3>
-            <p>Chuẩn hóa từ kinh nghiệm tìm NCC &amp; mua vật tư/nội thất thực tế tại Sisan: dùng <code>MIN</code> / <code>INDEX-MATCH</code> chọn đơn giá tối ưu, tách tiêu chí giao gấp và liên kết sang sheet <code>Delivery_Acceptance</code>.</p>
+            <p>Thiết kế bảng tính so sánh 3 báo giá theo từng hạng mục: dùng <code>MIN</code> / <code>INDEX-MATCH</code> chọn đơn giá tối ưu, tách tiêu chí giao gấp và liên kết sang sheet <code>Delivery_Acceptance</code>.</p>
           </div>
         </div>
         <div class="deliverable-box">
@@ -747,6 +749,34 @@
           <h3>Ngoại ngữ &amp; Giao tiếp</h3>
           <p>Tiếng Việt (Bản ngữ) · Tiếng Anh (B2 — làm việc tốt bằng văn bản; trao đổi email thường xuyên để làm rõ yêu cầu đơn hàng với khách hàng và đội ngũ quốc tế).</p>
         </div>
+      </div>
+    </section>
+
+    <!-- 5. CONTACT -->
+    <section id="contact" class="block">
+      <div class="sec-head">
+        <div class="sec-kicker">Contact</div>
+        <h2 class="sec-title">Liên Hệ Ứng Viên</h2>
+      </div>
+      <div class="contact-grid">
+        <div>
+          <p class="hero-lead" style="margin-bottom:18px;">
+            Sẵn sàng trao đổi cho các vị trí <strong>Sales Operations / Sales Admin / Order Control</strong> (Full-time hoặc Hybrid/Remote tại Hà Nội). Phản hồi nhanh nhất qua Zalo hoặc Email.
+          </p>
+          <div class="hero-actions">
+            <a href="https://zalo.me/0847759130" target="_blank" rel="noopener" class="btn-primary">Nhắn Zalo ngay</a>
+            <button type="button" class="btn-outline" id="copyEmailBtn" style="cursor:pointer;">Copy Email</button>
+          </div>
+        </div>
+        <aside class="contact-panel">
+          <h2>Kênh liên hệ trực tiếp</h2>
+          <ul class="contact-list">
+            <li><span>Zalo / SĐT</span><a href="tel:+84847759130">(+84) 847 759 130</a></li>
+            <li><span>Email</span><a href="mailto:lethanhmaicombo@gmail.com">lethanhmaicombo@gmail.com</a></li>
+            <li><span>LinkedIn</span><a href="https://linkedin.com/in/mai-le-420419222/" target="_blank" rel="noopener">mai-le-420419222</a></li>
+            <li><span>GitHub</span><a href="https://github.com/MaiLeac" target="_blank" rel="noopener">github.com/MaiLeac</a></li>
+          </ul>
+        </aside>
       </div>
     </section>
 
