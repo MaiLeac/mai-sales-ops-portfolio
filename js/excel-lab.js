@@ -13,6 +13,7 @@ window.initExcelLab = function initExcelLab(onDatasetChange) {
     RAW_ORDERS,
     titleCaseAccount,
     normalizeChannel,
+    channelLabel,
     normalizeSku,
     cloneOrders,
     cloneMaster,
@@ -372,7 +373,9 @@ window.initExcelLab = function initExcelLab(onDatasetChange) {
     const groups = new Map();
     evaluated.forEach(r => {
       const rawKey = r[dim] || '(Trống)';
-      const key = dim === 'status' ? (ISSUE_LABELS[rawKey] || rawKey) : rawKey;
+      const key = dim === 'status'
+        ? (ISSUE_LABELS[rawKey] || rawKey)
+        : (dim === 'channel' ? channelLabel(rawKey) : rawKey);
       if (!groups.has(key)) {
         groups.set(key, { key, orders: 0, value: 0, absVar: 0, issues: 0, clean: 0 });
       }

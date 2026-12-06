@@ -118,6 +118,15 @@ document.addEventListener('DOMContentLoaded', () => {
           data: cleanCurve,
           lineStyle: { width: 2.2, color: '#166534' },
           itemStyle: { color: '#166534', borderColor: '#ffffff', borderWidth: 2 },
+          label: {
+            show: true,
+            position: 'top',
+            color: '#166534',
+            fontFamily: FONT_VI,
+            fontSize: 10.5,
+            fontWeight: 600,
+            formatter: '{c}%',
+          },
           areaStyle: {
             color: new window.echarts.graphic.LinearGradient(0, 0, 0, 1, [
               { offset: 0, color: 'rgba(22, 101, 52, 0.12)' },
@@ -234,14 +243,13 @@ document.addEventListener('DOMContentLoaded', () => {
     if (window.ScrollTrigger) {
       document.querySelectorAll('.reveal-block').forEach(block => {
         gsap.from(block, {
-          opacity: 0,
-          y: 22,
-          duration: 0.55,
+          y: 12,
+          duration: 0.45,
           ease: 'power2.out',
-          clearProps: 'transform,opacity',
+          clearProps: 'transform',
           scrollTrigger: {
             trigger: block,
-            start: 'top 86%',
+            start: 'top 95%',
             once: true,
           },
         });

@@ -75,6 +75,17 @@ window.OPS_DATA = (() => {
     return str.trim();
   }
 
+  const CHANNEL_VI = {
+    'Direct B2B': 'B2B Trực tiếp',
+    'Marketplace': 'Sàn TMĐT',
+    'Distributor': 'Nhà phân phối',
+  };
+
+  function channelLabel(ch) {
+    const norm = normalizeChannel(ch);
+    return CHANNEL_VI[norm] || norm;
+  }
+
   function normalizeSku(str) {
     return str.trim().toUpperCase();
   }
@@ -138,6 +149,7 @@ window.OPS_DATA = (() => {
     PRIOR_PERIOD_SUMMARY,
     titleCaseAccount,
     normalizeChannel,
+    channelLabel,
     normalizeSku,
     cloneOrders,
     cloneMaster,

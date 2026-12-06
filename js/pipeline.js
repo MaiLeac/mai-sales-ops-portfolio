@@ -10,6 +10,7 @@ window.initDataPipeline = function initDataPipeline() {
     SKU_MASTER,
     titleCaseAccount,
     normalizeChannel,
+    channelLabel,
     normalizeSku,
     cloneOrders,
     evaluateRow,
@@ -212,7 +213,7 @@ window.initDataPipeline = function initDataPipeline() {
       ],
       tableHeaders: ['Kênh bán hàng', 'Số đơn', 'Hợp lệ', 'Treo đối soát', 'Tổng giá trị'],
       tableRows: channelRollup.map(c => [
-        `<strong>${c.channel}</strong>`,
+        `<strong>${channelLabel(c.channel)}</strong>`,
         `<span class="mono">${c.orders}</span>`,
         `<span class="status-chip clean">${c.clean}</span>`,
         `<span class="status-chip ${c.hold ? 'err' : 'clean'}">${c.hold}</span>`,

@@ -6,7 +6,7 @@
  */
 
 window.initDashboard = function initDashboard(initialRows) {
-  const { PRIOR_PERIOD_SUMMARY, normalizeChannel } = window.OPS_DATA;
+  const { PRIOR_PERIOD_SUMMARY, normalizeChannel, channelLabel } = window.OPS_DATA;
 
   const ISSUE_VI = {
     CLEAN: 'Hợp lệ',
@@ -118,16 +118,34 @@ window.initDashboard = function initDashboard(initialRows) {
         name: 'Đơn hợp lệ ($)',
         type: 'bar',
         stack: 'current',
-        barMaxWidth: 34,
+        barMaxWidth: 44,
         itemStyle: { color: '#166534', borderRadius: [0, 0, 1, 1] },
+        label: {
+          show: true,
+          position: 'inside',
+          color: '#ffffff',
+          fontFamily: FONT_VI,
+          fontSize: 11,
+          fontWeight: 600,
+          formatter: p => (p.value > 0 ? '$' + Math.round(p.value).toLocaleString('en-US') : ''),
+        },
         data: cleanSeries,
       },
       {
         name: 'Đơn cần đối soát ($)',
         type: 'bar',
         stack: 'current',
-        barMaxWidth: 34,
+        barMaxWidth: 44,
         itemStyle: { color: '#d4d4d8', borderRadius: [2, 2, 0, 0] },
+        label: {
+          show: true,
+          position: 'inside',
+          color: '#18181b',
+          fontFamily: FONT_VI,
+          fontSize: 11,
+          fontWeight: 600,
+          formatter: p => (p.value > 0 ? '$' + Math.round(p.value).toLocaleString('en-US') : ''),
+        },
         data: holdSeries,
       },
     ];
@@ -280,7 +298,7 @@ window.initDashboard = function initDashboard(initialRows) {
           <td class="mono">${r.po}</td>
           <td class="mono">${r.period}</td>
           <td>${r.account}</td>
-          <td>${normalizeChannel(r.channel)}</td>
+          <td>${channelLabel(r.channel)}</td>
           <td class="mono" style="text-align:right">$${r.poTotal.toLocaleString('en-US', { minimumFractionDigits: 2 })}</td>
           <td class="mono" style="text-align:right;color:${r.isPriceDiff || r.isSkuMissing ? '#be123c' : '#64748b'};font-weight:${r.isPriceDiff ? 600 : 400}">${varTxt}</td>
           <td><span class="status-chip ${chipCls}">${ISSUE_VI[key] || key}</span></td>
@@ -301,7 +319,7 @@ window.initDashboard = function initDashboard(initialRows) {
 
     els.insights.innerHTML = [
       topCh
-        ? `<li><strong>Kênh đóng góp lớn nhất:</strong> ${topCh[0]} chiếm <span class="mono">${formatMoney(topCh[1])}</span> trong nhóm đơn đang lọc.</li>`
+        ? `<li><strong>Kênh đóng góp lớn nhất:</strong> ${channelLabel(topCh[0])} chiếm <span class="mono">${formatMoney(topCh[1])}</span> trong nhóm đơn đang lọc.</li>`
         : '<li><strong>Chưa có dữ liệu lọc:</strong> Bỏ bộ lọc để xem lại tổng hợp theo kênh bán.</li>',
       largestVarRow
         ? `<li><strong>Đơn lệch giá lớn nhất:</strong> <span class="mono">${largestVarRow.po}</span> (${largestVarRow.sku}) chênh <span class="mono">${largestVarRow.variance > 0 ? '+' : '-'}$${Math.abs(largestVarRow.variance).toFixed(2)}</span> so với đơn giá chuẩn trên SKU_Master.</li>`
