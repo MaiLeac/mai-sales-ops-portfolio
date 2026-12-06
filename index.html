@@ -3,387 +3,469 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lê Thị Thanh Mai — Sales Operations &amp; Business Control Portfolio</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+  <title>Lê Thị Thanh Mai: Sales Operations &amp; Business Control Portfolio</title>
+  <meta name="description" content="Bốn mẫu công việc tương tác về KPI bán hàng, dữ liệu khách hàng, kiểm soát chứng từ và mua sắm, cùng kinh nghiệm thực tế đã kiểm chứng của Lê Thị Thanh Mai." />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
   <style>
-    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
-    h1, h2, nav a.brand, .display { font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif; letter-spacing: -0.01em; }
-    html { scroll-behavior: smooth; }
-    .card-lift { transition: transform .18s ease, box-shadow .18s ease; }
-    .card-lift:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -8px rgba(30,41,59,.15); }
-    .hero-grad { background: linear-gradient(120deg, #4338ca 0%, #4f46e5 45%, #7c3aed 100%); }
-    .nav-link { position: relative; padding-bottom: 2px; }
-    .nav-link::after { content:''; position:absolute; left:0; right:100%; bottom:-2px; height:2px; background:currentColor; transition: right .18s ease; }
-    .nav-link:hover::after { right:0; }
-    .ghost-num { font-family:'Space Grotesk',sans-serif; position:absolute; right:.25rem; top:-.5rem; font-size:3rem; font-weight:700; opacity:.07; line-height:1; pointer-events:none; }
+    @import url("tokens.css");
+    @import url("base.css");
+
+    /* Hallmark v2.0.0 · built: Claude · theme: almanac (dealt 3/3, seed sales-operations-portfolio-job-191a·1a9dd551·2026-12-06·r0) · genre: editorial · redesign: full · scope: app */
+    /* Critique: replaced the gradient hero and four colour-coded cards with one restrained system, ink, paper and a single accent, so the tables and figures carry the page instead of per-section colour. */
+    /* Hallmark · dropped https://cdn.tailwindcss.com · every colour and font now resolves through the token system instead of the default Tailwind palette (Floor 48) */
+    /* Hallmark · dropped https://cdn.jsdelivr.net/npm/chart.js · replaced with the same library pinned to a dated version, https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js, no behaviour change */
+
+    body { color: var(--color-ink-2); }
+    h1, h2, h3 { font-weight: var(--display-weight); color: var(--color-ink); }
+    a { color: var(--color-ink); text-decoration-color: var(--color-accent); text-underline-offset: 0.15em; }
+    a:hover { text-decoration-thickness: 2px; }
+
+    .num, td.num { font-family: var(--font-outlier); font-variant-numeric: tabular-nums; text-align: right; }
+
+    /* ---- top bar ---- */
+    .topbar { position: sticky; top: 0; z-index: var(--z-sticky-nav); background: var(--color-paper); border-bottom: var(--rule-bar) solid var(--color-rule-2); }
+    .topbar__row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-lg); height: 64px; }
+    .brand { font-family: var(--font-display); font-weight: 600; font-size: var(--text-sm); color: var(--color-ink); white-space: nowrap; text-decoration: none; }
+    .brand__role { color: var(--color-muted); font-weight: 500; }
+    .topnav { display: none; align-items: center; gap: var(--space-lg); font-family: var(--font-body); font-size: var(--text-sm); color: var(--color-muted); }
+    @media (min-width: 60rem) { .topnav { display: flex; } }
+    .topnav a { text-decoration: none; }
+    .topnav a:hover { color: var(--color-ink); text-decoration: underline; text-decoration-color: var(--color-accent); }
+
+    /* ---- buttons / controls ---- */
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2xs); min-height: 40px; border: var(--rule-hair) solid var(--color-ink); border-radius: var(--radius-pill); padding: var(--space-xs) var(--space-md); font: 500 var(--text-sm)/1 var(--font-display); color: var(--color-ink); background: transparent; text-decoration: none; cursor: pointer; white-space: nowrap; }
+    .btn:hover { background: var(--color-paper-2); }
+    .btn--primary { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); }
+    .btn--primary:hover { background: var(--color-accent-2); }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled, .btn[aria-disabled="true"] { opacity: 0.45; cursor: not-allowed; }
+    .btn--sm { min-height: 36px; padding: var(--space-2xs) var(--space-sm); font-size: var(--text-xs); }
+
+    select.field, label.field-label { font: 500 var(--text-xs)/1 var(--font-body); color: var(--color-muted); }
+    select.field { font-family: var(--font-body); font-size: var(--text-sm); color: var(--color-ink); border: var(--rule-hair) solid var(--color-muted); border-radius: var(--radius-pill); padding: var(--space-2xs) var(--space-sm); background: var(--color-paper); min-height: 36px; }
+
+    /* ---- sheet / surfaces ---- */
+    .sheet { background: var(--color-sheet); border-top: var(--rule-bar) solid var(--color-ink); }
+    .well { background: var(--color-paper-2); }
+    .rule-firm { border-bottom: var(--rule-bar) solid var(--color-rule-2); }
+    .rule-hair { border-top: var(--rule-hair) solid var(--color-rule); }
+
+    .section { padding-block: var(--space-2xl); border-top: var(--rule-hair) solid var(--color-rule); }
+    .section:first-of-type { border-top: none; }
+    .section__head { display: flex; flex-direction: column; gap: var(--space-xs); padding-bottom: var(--space-lg); margin-bottom: var(--space-lg); border-bottom: var(--rule-bar) solid var(--color-rule-2); }
+    @media (min-width: 48rem) { .section__head { flex-direction: row; align-items: flex-end; justify-content: space-between; } }
+    .eyebrow { font: 500 var(--text-sm)/1.3 var(--font-body); color: var(--color-muted); }
+    .section__lede { font-size: var(--text-sm); color: var(--color-muted); max-width: 62ch; margin-top: var(--space-2xs); }
+
+    /* ---- stat row ---- */
+    .stat-row { display: grid; grid-template-columns: repeat(2, 1fr); }
+    @media (min-width: 40rem) { .stat-row { grid-template-columns: repeat(4, 1fr); } }
+    .stat { padding: var(--space-md) var(--space-lg); border-top: var(--rule-bar) solid var(--color-rule-2); border-left: var(--rule-hair) solid var(--color-rule); }
+    .stat:first-child, .stat-row > .stat:nth-child(2n+1) { border-left: none; }
+    @media (min-width: 40rem) { .stat-row > .stat:nth-child(2n+1) { border-left: var(--rule-hair) solid var(--color-rule); } .stat-row > .stat:first-child { border-left: none; } }
+    .stat__label { font: 500 var(--text-xs)/1.3 var(--font-body); color: var(--color-muted); }
+    .stat__value { font-family: var(--font-outlier); font-weight: 500; font-size: var(--text-xl); color: var(--color-ink); margin-top: var(--space-3xs); font-variant-numeric: tabular-nums; }
+    .stat__value.accent { color: var(--color-accent-2); }
+
+    /* ---- tables ---- */
+    table.data { width: 100%; border-collapse: collapse; font-size: var(--text-sm); text-align: left; }
+    table.data th { font: 500 var(--text-sm)/1.3 var(--font-body); color: var(--color-muted); text-align: left; padding: var(--space-xs) var(--space-sm); border-bottom: var(--rule-bar) solid var(--color-rule-2); white-space: nowrap; }
+    table.data th.num { text-align: right; font-family: var(--font-body); }
+    table.data td { padding: var(--space-xs) var(--space-sm); border-top: var(--rule-hair) solid var(--color-rule); vertical-align: top; }
+    table.data tbody tr:hover { background: var(--color-paper-2); }
+    .data-wrap { overflow-x: auto; }
+    .sub { color: var(--color-muted); font-size: var(--text-xs); }
+    .tag { font: 500 var(--text-xs)/1 var(--font-body); padding: var(--space-3xs) var(--space-xs); border: var(--rule-hair) solid currentColor; border-radius: var(--radius-pill); display: inline-block; }
+    .tag--ok { color: var(--color-success); }
+    .tag--warn { color: var(--color-error); }
+
+    /* ---- index / capability list ---- */
+    .index-list { border-top: var(--rule-bar) solid var(--color-rule-2); }
+    .index-row { display: grid; grid-template-columns: 2.5rem 1fr; gap: var(--space-md); padding: var(--space-md) 0; border-top: var(--rule-hair) solid var(--color-rule); text-decoration: none; color: inherit; align-items: baseline; }
+    .index-row:first-child { border-top: none; }
+    @media (min-width: 40rem) { .index-row { grid-template-columns: 2.5rem 16rem 1fr; } }
+    .index-row:hover .index-row__title { text-decoration: underline; text-decoration-color: var(--color-accent); }
+    .index-row__num { font-family: var(--font-outlier); color: var(--color-muted); font-variant-numeric: tabular-nums; }
+    .index-row__title { font-family: var(--font-display); font-weight: 600; color: var(--color-ink); }
+    .index-row__desc { color: var(--color-muted); font-size: var(--text-sm); }
+
+    /* ---- steps / reasoning chain ---- */
+    .steps { border-top: var(--rule-bar) solid var(--color-rule-2); }
+    .step { display: grid; grid-template-columns: 2.5rem 1fr; gap: var(--space-md); padding: var(--space-sm) 0; border-top: var(--rule-hair) solid var(--color-rule); }
+    .step:first-child { border-top: none; }
+    .step__num { font-family: var(--font-outlier); color: var(--color-muted); }
+    .step__label { font: 500 var(--text-sm)/1.3 var(--font-body); color: var(--color-ink); }
+    .step__body { font-size: var(--text-sm); color: var(--color-muted); margin-top: var(--space-3xs); max-width: 70ch; }
+    .reasoning-strip { display: flex; overflow-x: auto; border-top: var(--rule-bar) solid var(--color-rule-2); }
+    .reasoning-cell { flex: 1 1 220px; min-width: 220px; padding: var(--space-md); border-left: var(--rule-hair) solid var(--color-rule); }
+    .reasoning-cell:first-child { border-left: none; }
+    .reasoning-cell__label { font: 500 var(--text-xs)/1.3 var(--font-body); color: var(--color-accent-2); margin-bottom: var(--space-2xs); }
+    .reasoning-cell p { font-size: var(--text-sm); }
+
+    .chart-well { padding: var(--space-md); background: var(--color-paper-2); }
+    .chart-caption { font-size: var(--text-xs); color: var(--color-muted); margin-bottom: var(--space-sm); }
+
+    .contact-well { background: var(--color-paper-2); border-top: var(--rule-bar) solid var(--color-rule-2); padding: var(--space-lg); font-size: var(--text-sm); }
+    .contact-well dt { color: var(--color-muted); }
+    .contact-well dd { margin: 0 0 var(--space-xs); color: var(--color-ink); }
+
+    .exp-grid { display: grid; grid-template-columns: 1fr; gap: 0; border-top: var(--rule-bar) solid var(--color-rule-2); }
+    @media (min-width: 48rem) { .exp-grid { grid-template-columns: 1fr 1fr; } }
+    .exp-cell { padding: var(--space-lg); border-top: var(--rule-hair) solid var(--color-rule); }
+    @media (min-width: 48rem) {
+      .exp-grid > .exp-cell:nth-child(odd) { border-right: var(--rule-hair) solid var(--color-rule); }
+      .exp-grid > .exp-cell:nth-child(-n+2) { border-top: none; }
+    }
+    .exp-cell__head { display: flex; justify-content: space-between; gap: var(--space-sm); font-family: var(--font-display); font-weight: 600; color: var(--color-ink); margin-bottom: var(--space-xs); }
+    .exp-cell__when { font-family: var(--font-outlier); font-size: var(--text-xs); color: var(--color-muted); font-weight: 400; white-space: nowrap; }
+    .exp-cell p { font-size: var(--text-sm); margin-top: var(--space-2xs); }
+    code.inline { font-family: var(--font-outlier); font-size: 0.9em; background: var(--color-paper-2); padding: var(--space-3xs) var(--space-2xs); }
+
+    footer.references { font-size: var(--text-xs); color: var(--color-muted); padding-block: var(--space-xl); border-top: var(--rule-bar) solid var(--color-rule-2); }
+    footer.references .eyebrow { margin-bottom: var(--space-2xs); }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-900 antialiased">
+<body>
 
-  <!-- Sticky Top Navigation -->
-  <nav class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
-    <div class="max-w-5xl mx-auto px-5 h-14 flex items-center justify-between gap-4">
-      <a href="#overview" class="brand flex items-center gap-2 font-bold text-sm tracking-tight text-slate-900 whitespace-nowrap">
-        <span class="w-6 h-6 rounded-md hero-grad flex items-center justify-center text-white text-[11px] font-extrabold">M</span>
-        Lê Thị Thanh Mai <span class="text-indigo-700 font-semibold">· Sales Ops</span>
-      </a>
-      <div class="hidden md:flex items-center gap-5 text-xs font-medium text-slate-600">
-        <a href="#kpi-case" class="nav-link hover:text-indigo-700">KPI Intelligence</a>
-        <a href="#master-data-case" class="nav-link hover:text-teal-700">Customer &amp; Territory</a>
-        <a href="#doc-control-case" class="nav-link hover:text-violet-700">Docs &amp; ISO Control</a>
-        <a href="#purchasing-case" class="nav-link hover:text-sky-700">Purchasing</a>
-        <a href="#verified-experience" class="nav-link hover:text-emerald-700">Verified Experience</a>
-        <a href="#references" class="nav-link hover:text-slate-900">References</a>
+  <nav class="topbar">
+    <div class="container topbar__row">
+      <a href="#overview" class="brand">Lê Thị Thanh Mai <span class="brand__role">(Sales Ops)</span></a>
+      <div class="topnav">
+        <a href="#kpi-case">Sales KPI</a>
+        <a href="#master-data-case">Khách hàng &amp; địa bàn</a>
+        <a href="#doc-control-case">Hồ sơ &amp; chứng từ</a>
+        <a href="#purchasing-case">Mua sắm</a>
+        <a href="#verified-experience">Kinh nghiệm</a>
+        <a href="#references">Tham chiếu</a>
       </div>
-      <a href="mailto:lethanhmaicombo@gmail.com" class="text-xs font-semibold text-white px-3 py-1.5 rounded-md hero-grad hover:opacity-90 whitespace-nowrap">Liên hệ</a>
+      <a href="mailto:lethanhmaicombo@gmail.com" class="btn btn--primary btn--sm">Liên hệ</a>
     </div>
   </nav>
 
-  <main class="max-w-5xl mx-auto px-5 py-10 space-y-14">
+  <main class="container">
 
-    <!-- A. EXECUTIVE OVERVIEW -->
-    <section id="overview" class="rounded-xl overflow-hidden shadow-sm">
-      <div class="hero-grad p-8 sm:p-10 text-white">
-        <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-8">
-          <div class="max-w-2xl">
-            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-indigo-100 mb-3">Sales Operations · Sales Admin · Data &amp; Document Control (Hà Nội)</p>
-            <h1 class="text-3xl sm:text-4xl md:text-[2.75rem] font-bold tracking-tight text-white leading-[1.08]">Kiểm Soát Dữ Liệu Kinh Doanh, Quy Trình Đơn Hàng &amp; Vận Hành Bán Hàng</h1>
-            <p class="text-sm text-indigo-50 mt-4 leading-relaxed">
-              Portfolio này trình bày <strong>4 mẫu công việc tương tác &amp; file Excel vận hành thực tế</strong> (sử dụng dữ liệu giả lập có gắn nhãn rõ) để minh họa cách tổ chức dữ liệu khách hàng, đo lường KPI bán hàng, kiểm soát chứng từ theo quy chuẩn ISO-style và điều phối mua sắm — dựa trên nền tảng gần 5 năm làm việc thực tế với dữ liệu quy mô lớn (Cennos), đơn hàng B2B trên Salesforce/ERP (Xometry) và đào tạo Cử nhân Kế toán (Học viện Tài chính).
-            </p>
-          </div>
-          <div class="text-xs text-white bg-white/10 backdrop-blur border border-white/20 rounded-lg p-4 space-y-1.5 min-w-[230px]">
-            <div><strong class="text-white">Ứng viên:</strong> Lê Thị Thanh Mai</div>
-            <div><strong class="text-white">Khu vực:</strong> Hà Nội</div>
-            <div><strong class="text-white">Điện thoại:</strong> (+84) 847 759 130</div>
-            <div><strong class="text-white">Email:</strong> <a href="mailto:lethanhmaicombo@gmail.com" class="text-white underline">lethanhmaicombo@gmail.com</a></div>
-            <div><strong class="text-white">GitHub:</strong> <a href="https://github.com/MaiLeac" target="_blank" class="text-white underline">github.com/MaiLeac</a></div>
-          </div>
+    <!-- A. OVERVIEW -->
+    <section id="overview" class="section">
+      <div style="display:grid; grid-template-columns: 1fr; gap: var(--space-xl);">
+        <div style="max-width: 62ch;">
+          <p class="eyebrow">Sales Operations, Sales Admin và Data &amp; Document Control tại Hà Nội</p>
+          <h1 style="margin-top: var(--space-xs);">Kiểm soát dữ liệu kinh doanh, quy trình đơn hàng &amp; vận hành bán hàng</h1>
+          <p class="lead" style="margin-top: var(--space-md); color: var(--color-ink-2);">
+            Portfolio này trình bày <strong>4 mẫu công việc tương tác &amp; file Excel vận hành thực tế</strong> (dữ liệu giả lập, có gắn nhãn rõ) minh họa cách tổ chức dữ liệu khách hàng, đo lường KPI bán hàng, kiểm soát chứng từ theo quy chuẩn ISO-style và điều phối mua sắm, dựa trên nền tảng gần 5 năm làm việc thực tế với dữ liệu quy mô lớn, đơn hàng B2B trên Salesforce/ERP và đào tạo Cử nhân Kế toán.
+          </p>
         </div>
+        <dl class="contact-well" style="max-width: 28rem;">
+          <dt>Ứng viên</dt><dd>Lê Thị Thanh Mai</dd>
+          <dt>Khu vực</dt><dd>Hà Nội</dd>
+          <dt>Điện thoại</dt><dd>(+84) 847 759 130</dd>
+          <dt>Email</dt><dd><a href="mailto:lethanhmaicombo@gmail.com">lethanhmaicombo@gmail.com</a></dd>
+          <dt>GitHub</dt><dd><a href="https://github.com/MaiLeac" target="_blank">github.com/MaiLeac</a></dd>
+        </dl>
       </div>
 
-      <!-- Capability Map -->
-      <div class="bg-white p-6 grid grid-cols-1 sm:grid-cols-5 gap-3 text-xs">
-        <a href="#kpi-case" class="card-lift relative overflow-hidden p-3 rounded-lg bg-indigo-50/60 border-l-4 border-indigo-600 border-y border-r border-slate-200">
-          <span class="ghost-num text-indigo-900">01</span>
-          <div class="relative font-semibold text-slate-900">Sales KPI &amp; Báo cáo</div>
-          <div class="relative text-slate-500 mt-1">Target vs Actual, chênh lệch địa bàn, kiểm soát chi phí KM</div>
+      <div class="index-list" style="margin-top: var(--space-2xl);">
+        <a href="#kpi-case" class="index-row">
+          <span class="index-row__num">01</span>
+          <span class="index-row__title">Sales KPI &amp; báo cáo</span>
+          <span class="index-row__desc">Target vs actual, chênh lệch địa bàn, kiểm soát chi phí khuyến mại</span>
         </a>
-        <a href="#master-data-case" class="card-lift relative overflow-hidden p-3 rounded-lg bg-teal-50/60 border-l-4 border-teal-600 border-y border-r border-slate-200">
-          <span class="ghost-num text-teal-900">02</span>
-          <div class="relative font-semibold text-slate-900">Customer Master</div>
-          <div class="relative text-slate-500 mt-1">Mã KH duy nhất, lọc trùng, phân hạng &amp; điều chuyển địa bàn</div>
+        <a href="#master-data-case" class="index-row">
+          <span class="index-row__num">02</span>
+          <span class="index-row__title">Customer master</span>
+          <span class="index-row__desc">Mã khách hàng duy nhất, lọc trùng, phân hạng &amp; điều chuyển địa bàn</span>
         </a>
-        <a href="#doc-control-case" class="card-lift relative overflow-hidden p-3 rounded-lg bg-violet-50/60 border-l-4 border-violet-600 border-y border-r border-slate-200">
-          <span class="ghost-num text-violet-900">03</span>
-          <div class="relative font-semibold text-slate-900">Hồ sơ &amp; ISO Control</div>
-          <div class="relative text-slate-500 mt-1">Báo giá, hợp đồng, phiên bản Rev &amp; chứng từ thanh toán</div>
+        <a href="#doc-control-case" class="index-row">
+          <span class="index-row__num">03</span>
+          <span class="index-row__title">Hồ sơ &amp; ISO control</span>
+          <span class="index-row__desc">Báo giá, hợp đồng, phiên bản Rev &amp; chứng từ thanh toán</span>
         </a>
-        <a href="#purchasing-case" class="card-lift relative overflow-hidden p-3 rounded-lg bg-sky-50/60 border-l-4 border-sky-600 border-y border-r border-slate-200">
-          <span class="ghost-num text-sky-900">04</span>
-          <div class="relative font-semibold text-slate-900">Mua sắm &amp; NCC</div>
-          <div class="relative text-slate-500 mt-1">So sánh 3 báo giá, ngân sách, duyệt mua &amp; nghiệm thu</div>
+        <a href="#purchasing-case" class="index-row">
+          <span class="index-row__num">04</span>
+          <span class="index-row__title">Mua sắm &amp; nhà cung cấp</span>
+          <span class="index-row__desc">So sánh 3 báo giá, ngân sách, duyệt mua &amp; nghiệm thu</span>
         </a>
-        <a href="#verified-experience" class="card-lift relative overflow-hidden p-3 rounded-lg bg-emerald-50/60 border-l-4 border-emerald-600 border-y border-r border-slate-200">
-          <span class="ghost-num text-emerald-900">05</span>
-          <div class="relative font-semibold text-slate-900">Kinh nghiệm kiểm chứng</div>
-          <div class="relative text-slate-500 mt-1">Xometry, Cennos, Sisan &amp; Order Ops Control System</div>
+        <a href="#verified-experience" class="index-row">
+          <span class="index-row__num">05</span>
+          <span class="index-row__title">Kinh nghiệm kiểm chứng</span>
+          <span class="index-row__desc">Xometry, Cennos, Sisan &amp; Order Ops Control System</span>
         </a>
       </div>
     </section>
 
-    <!-- B. CASE STUDY 1: SALES PERFORMANCE & KPI INTELLIGENCE -->
-    <section id="kpi-case" class="card-lift bg-white border border-slate-200 border-t-4 border-t-indigo-600 rounded-xl p-7 shadow-sm space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-slate-200 pb-4">
+    <!-- B. CASE STUDY 1 -->
+    <section id="kpi-case" class="section">
+      <div class="section__head">
         <div>
-          <span class="text-[11px] font-semibold uppercase tracking-wider text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded">Case Study 01 · Synthetic Demo Data</span>
-          <h2 class="text-2xl font-bold text-slate-900 mt-1.5 tracking-tight">Sales Performance &amp; KPI Intelligence</h2>
-          <p class="text-xs text-slate-500 mt-0.5">Phân tích doanh số theo nhân viên, địa bàn, kênh bán; kiểm tra lỗi chứng từ và chuyển hóa số liệu thành hành động quản trị.</p>
+          <p class="eyebrow">Case 01, dữ liệu minh họa: không phải số liệu thật</p>
+          <h2>Sales performance &amp; KPI intelligence</h2>
+          <p class="section__lede">Phân tích doanh số theo nhân viên, địa bàn, kênh bán; kiểm tra lỗi chứng từ và chuyển hóa số liệu thành hành động quản trị.</p>
         </div>
-        <a href="./templates/01_Sales_KPI_Performance_Workbook.xlsx" download class="text-xs font-semibold bg-indigo-600 text-white px-3.5 py-2 rounded-md hover:bg-indigo-700 whitespace-nowrap">
-          Tải Workbook 01 (.xlsx)
-        </a>
+        <a href="./templates/01_Sales_KPI_Performance_Workbook.xlsx" download class="btn">Tải workbook 01 (.xlsx)</a>
       </div>
 
-      <!-- Interactive Controls -->
-      <div class="flex flex-wrap items-center gap-3">
-        <label class="text-xs font-medium text-slate-600">Lọc kênh bán:
-          <select id="kpiChannelFilter" onchange="renderKpiCase()" class="ml-1.5 text-xs border border-slate-300 rounded px-2.5 py-1.5 bg-white text-slate-900">
-            <option value="ALL">Tất cả kênh (OTC + Chuỗi + ETC)</option>
-            <option value="OTC">Kênh OTC (Nhà thuốc)</option>
-            <option value="Chuỗi">Kênh Chuỗi</option>
-            <option value="ETC">Kênh ETC (Phòng khám)</option>
+      <div style="display:flex; flex-wrap:wrap; gap: var(--space-md); margin-bottom: var(--space-lg);">
+        <label class="field-label">Lọc kênh bán
+          <select id="kpiChannelFilter" onchange="renderKpiCase()" class="field" style="display:block; margin-top: var(--space-3xs);">
+            <option value="ALL">Tất cả kênh (Đại lý + Chuỗi + Trực tiếp)</option>
+            <option value="DL">Đại lý</option>
+            <option value="CHUOI">Chuỗi phân phối</option>
+            <option value="TT">Khách hàng trực tiếp</option>
           </select>
         </label>
-        <label class="text-xs font-medium text-slate-600">Chỉ tiêu cảnh báo:
-          <select id="kpiStatusFilter" onchange="renderKpiCase()" class="ml-1.5 text-xs border border-slate-300 rounded px-2.5 py-1.5 bg-white text-slate-900">
+        <label class="field-label">Chỉ tiêu cảnh báo
+          <select id="kpiStatusFilter" onchange="renderKpiCase()" class="field" style="display:block; margin-top: var(--space-3xs);">
             <option value="ALL">Tất cả trạng thái KPI</option>
             <option value="RISK">Chỉ xem dưới ngưỡng (&lt; 85% KPI)</option>
-            <option value="PASS">Đạt / Vượt KPI (&gt;= 100%)</option>
+            <option value="PASS">Đạt / vượt KPI (&gt;= 100%)</option>
           </select>
         </label>
       </div>
 
-      <!-- KPI Cards -->
-      <div id="kpiSummaryCards" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+      <div id="kpiSummaryCards" class="stat-row" style="margin-bottom: var(--space-lg);"></div>
 
-      <!-- Chart + Table Grid -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-        <div class="lg:col-span-5 bg-slate-50 border border-slate-200 rounded-lg p-4">
-          <div class="text-xs font-semibold text-slate-700 mb-2">Chỉ Tiêu vs Thực Đạt (Triệu VND)</div>
-          <canvas id="kpiBarChart" height="220"></canvas>
+      <div style="display:grid; grid-template-columns: 1fr; gap: var(--space-lg);">
+        <div class="chart-well">
+          <div class="chart-caption">Chỉ tiêu vs thực đạt, triệu VND</div>
+          <canvas id="kpiBarChart" height="220" role="img" aria-label="Biểu đồ cột so sánh chỉ tiêu và thực đạt của từng nhân viên theo bộ lọc hiện tại"></canvas>
         </div>
-        <div class="lg:col-span-7 overflow-x-auto border border-slate-200 rounded-lg">
-          <table class="w-full text-xs text-left">
-            <thead class="bg-slate-900 text-white">
+        <div class="data-wrap">
+          <table class="data">
+            <thead>
               <tr>
-                <th class="p-2.5">NV &amp; Địa Bàn</th>
-                <th class="p-2.5">Kênh</th>
-                <th class="p-2.5 text-right">Chỉ tiêu</th>
-                <th class="p-2.5 text-right">Thực đạt</th>
-                <th class="p-2.5 text-right">Tăng/Giảm T10</th>
-                <th class="p-2.5 text-right">% KPI</th>
-                <th class="p-2.5">Kiểm tra Data</th>
+                <th>NV &amp; địa bàn</th>
+                <th>Kênh</th>
+                <th class="num">Chỉ tiêu</th>
+                <th class="num">Thực đạt</th>
+                <th class="num">Tăng/giảm T10</th>
+                <th class="num">% KPI</th>
+                <th>Kiểm tra data</th>
               </tr>
             </thead>
-            <tbody id="kpiRepTable" class="divide-y divide-slate-200 bg-white"></tbody>
+            <tbody id="kpiRepTable"></tbody>
           </table>
         </div>
       </div>
 
-      <!-- Management Reasoning Chain -->
-      <div class="bg-slate-50 border border-slate-200 rounded-lg p-5">
-        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-900 mb-3">Chuỗi Phân Tích Ra Quyết Định (Observation → Analysis → Finding → Implication → Action)</h3>
-        <div class="grid grid-cols-1 md:grid-cols-5 gap-3 text-xs leading-relaxed">
-          <div class="bg-white p-3 rounded border border-slate-200">
-            <div class="font-semibold text-slate-900 mb-1">1. Observation</div>
-            <p class="text-slate-600">Địa bàn Long Biên (NV04) chỉ đạt <strong>65.7% KPI</strong> và Đông Anh (NV06) đạt <strong>71.7%</strong>, trong khi Cầu Giấy &amp; Đống Đa vượt 104%.</p>
+      <div style="margin-top: var(--space-xl);">
+        <h3 style="font-size: var(--text-sm); color: var(--color-muted); font-weight: 500; font-family: var(--font-body); margin-bottom: var(--space-2xs);">Chuỗi phân tích ra quyết định</h3>
+        <div class="reasoning-strip">
+          <div class="reasoning-cell">
+            <div class="reasoning-cell__label">1. Observation</div>
+            <p>Địa bàn Long Biên (NV04) chỉ đạt <strong class="num" style="display:inline;">65.7%</strong> KPI và Đông Anh (NV06) đạt <strong class="num" style="display:inline;">71.7%</strong>, trong khi Cầu Giấy &amp; Đống Đa vượt 104%.</p>
           </div>
-          <div class="bg-white p-3 rounded border border-slate-200">
-            <div class="font-semibold text-slate-900 mb-1">2. Analysis</div>
-            <p class="text-slate-600">Tách theo kênh cho thấy Long Biên hụt ở nhóm Nhà thuốc OTC mới mở và có <strong>1 đơn 95tr bị treo do thiếu biên bản</strong>.</p>
+          <div class="reasoning-cell">
+            <div class="reasoning-cell__label">2. Analysis</div>
+            <p>Tách theo kênh cho thấy Long Biên hụt ở nhóm đại lý mới mở và có 1 đơn 95tr bị treo do thiếu biên bản.</p>
           </div>
-          <div class="bg-white p-3 rounded border border-slate-200">
-            <div class="font-semibold text-slate-900 mb-1">3. Finding</div>
-            <p class="text-slate-600">Chi phí KM toàn team đang ở mức 4.5% doanh thu (trong ngưỡng), nhưng 2 địa bàn ngoại thành bị tắc ở khâu chứng từ &amp; độ phủ tuyến.</p>
+          <div class="reasoning-cell">
+            <div class="reasoning-cell__label">3. Finding</div>
+            <p>Chi phí khuyến mại toàn team ở mức 4.5% doanh thu (trong ngưỡng), nhưng 2 địa bàn ngoại thành tắc ở khâu chứng từ &amp; độ phủ tuyến.</p>
           </div>
-          <div class="bg-white p-3 rounded border border-slate-200">
-            <div class="font-semibold text-slate-900 mb-1">4. Business Implication</div>
-            <p class="text-slate-600">Nếu không bổ sung chứng từ kịp trước ngày 30, doanh số ghi nhận của NV04 bị hụt tiếp và sai lệch kỳ trả thưởng.</p>
+          <div class="reasoning-cell">
+            <div class="reasoning-cell__label">4. Business implication</div>
+            <p>Nếu không bổ sung chứng từ kịp trước ngày 30, doanh số ghi nhận của NV04 bị hụt tiếp và sai lệch kỳ trả thưởng.</p>
           </div>
-          <div class="bg-white p-3 rounded border border-slate-200">
-            <div class="font-semibold text-indigo-700 mb-1">5. Recommended Action</div>
-            <p class="text-slate-600">Đôn đốc thu hồi biên bản đơn ORD-2605 trong 48h; đề xuất tách tuyến Gia Lâm – Long Biên để tăng tần suất chăm sóc điểm bán.</p>
+          <div class="reasoning-cell">
+            <div class="reasoning-cell__label">5. Recommended action</div>
+            <p>Đôn đốc thu hồi biên bản đơn ORD-2605 trong 48h; đề xuất tách tuyến Gia Lâm - Long Biên để tăng tần suất chăm sóc điểm bán.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- C. CASE STUDY 2: CUSTOMER MASTER DATA & TERRITORY MANAGEMENT -->
-    <section id="master-data-case" class="card-lift bg-white border border-slate-200 border-t-4 border-t-teal-600 rounded-xl p-7 shadow-sm space-y-5">
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-slate-200 pb-4">
+    <!-- C. CASE STUDY 2 -->
+    <section id="master-data-case" class="section">
+      <div class="section__head">
         <div>
-          <span class="text-[11px] font-semibold uppercase tracking-wider text-teal-700 bg-teal-50 px-2 py-0.5 rounded">Case Study 02 · Synthetic Demo Data</span>
-          <h2 class="text-2xl font-bold text-slate-900 mt-1.5 tracking-tight">Customer Master Data &amp; Territory Governance</h2>
-          <p class="text-xs text-slate-500 mt-0.5">Chuẩn hóa mã khách hàng duy nhất, phát hiện bản ghi trùng/thiếu trường bắt buộc, phân hạng tín dụng và kiểm soát lịch sử điều chuyển địa bàn.</p>
+          <p class="eyebrow">Case 02, dữ liệu minh họa: không phải số liệu thật</p>
+          <h2>Customer master data &amp; territory governance</h2>
+          <p class="section__lede">Chuẩn hóa mã khách hàng duy nhất, phát hiện bản ghi trùng/thiếu trường bắt buộc, phân hạng tín dụng và kiểm soát lịch sử điều chuyển địa bàn.</p>
         </div>
-        <a href="./templates/02_Customer_Master_Data_%26_Territory_Workbook.xlsx" download class="text-xs font-semibold bg-teal-600 text-white px-3.5 py-2 rounded-md hover:bg-teal-700 whitespace-nowrap">
-          Tải Workbook 02 (.xlsx)
-        </a>
+        <a href="./templates/02_Customer_Master_Data_%26_Territory_Workbook.xlsx" download class="btn">Tải workbook 02 (.xlsx)</a>
       </div>
 
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <div class="flex items-center gap-2 text-xs">
-          <button onclick="setMasterFilter('ALL')" id="btnMasterAll" class="px-3 py-1.5 rounded bg-teal-700 text-white font-medium">Tất cả bản ghi (6)</button>
-          <button onclick="setMasterFilter('ERROR')" id="btnMasterErr" class="px-3 py-1.5 rounded bg-slate-100 text-slate-700 font-medium hover:bg-slate-200">Chỉ xem Lỗi Data / Trùng mã (3)</button>
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap: var(--space-md); margin-bottom: var(--space-lg);">
+        <div style="display:flex; gap: var(--space-xs);">
+          <button onclick="setMasterFilter('ALL')" id="btnMasterAll" class="btn btn--primary btn--sm">Tất cả bản ghi (6)</button>
+          <button onclick="setMasterFilter('ERROR')" id="btnMasterErr" class="btn btn--sm">Chỉ xem lỗi data / trùng mã (3)</button>
         </div>
-        <div class="text-xs text-slate-500">Quy tắc kiểm soát: Mã KH duy nhất · Bắt buộc MST &amp; SĐT · Phân quyền sửa đổi</div>
+        <div class="sub">Quy tắc kiểm soát: mã KH duy nhất, bắt buộc MST và SĐT, phân quyền sửa đổi</div>
       </div>
 
-      <div class="overflow-x-auto border border-slate-200 rounded-lg">
-        <table class="w-full text-xs text-left">
-          <thead class="bg-slate-900 text-white">
+      <div class="data-wrap">
+        <table class="data">
+          <thead>
             <tr>
-              <th class="p-2.5">Mã KH</th>
-              <th class="p-2.5">Tên Khách Hàng</th>
-              <th class="p-2.5">MST</th>
-              <th class="p-2.5">Kênh / Hạng</th>
-              <th class="p-2.5">Địa Bàn · NV</th>
-              <th class="p-2.5 text-right">Hạn mức CN</th>
-              <th class="p-2.5">Validation Rule</th>
+              <th>Mã KH</th>
+              <th>Tên khách hàng</th>
+              <th>MST</th>
+              <th>Kênh / hạng</th>
+              <th>Địa bàn · NV</th>
+              <th class="num">Hạn mức CN</th>
+              <th>Validation rule</th>
             </tr>
           </thead>
-          <tbody id="masterDataTable" class="divide-y divide-slate-200 bg-white"></tbody>
+          <tbody id="masterDataTable"></tbody>
         </table>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-        <div class="p-4 rounded-lg bg-slate-50 border border-slate-200">
-          <div class="font-semibold text-slate-900 mb-1.5">Quy Tắc Quản Trị &amp; Bảo Mật Data</div>
-          <ul class="list-disc pl-4 space-y-1 text-slate-600">
-            <li>Chỉ Sales Admin được phép khởi tạo mã mới sau khi kiểm tra trùng MST/SĐT bằng `COUNTIF`.</li>
-            <li>Xuất danh sách khách hàng ra ngoài hệ thống bắt buộc có phê duyệt bằng văn bản của cấp quản lý/TGĐ.</li>
+      <div class="exp-grid" style="margin-top: var(--space-xl); border-top: var(--rule-bar) solid var(--color-rule-2);">
+        <div class="exp-cell" style="border-top:none;">
+          <div class="index-row__title" style="margin-bottom: var(--space-2xs);">Quy tắc quản trị &amp; bảo mật data</div>
+          <ul style="margin:0; padding-left: 1.1em; font-size: var(--text-sm); color: var(--color-ink-2);">
+            <li>Chỉ Sales Admin được phép khởi tạo mã mới sau khi kiểm tra trùng MST/SĐT bằng <code class="inline">COUNTIF</code>.</li>
+            <li>Xuất danh sách khách hàng ra ngoài hệ thống bắt buộc có phê duyệt bằng văn bản của cấp quản lý.</li>
             <li>Mọi thay đổi hạn mức công nợ hoặc phân vùng địa bàn phải lưu log người đề xuất và người duyệt.</li>
           </ul>
         </div>
-        <div class="p-4 rounded-lg bg-slate-50 border border-slate-200">
-          <div class="font-semibold text-slate-900 mb-1.5">Nhật Ký Điều Chuyển Địa Bàn (Change Log Mẫu)</div>
-          <div class="space-y-1.5 text-slate-600">
-            <div><strong>2026-11-15 · KH-LB01:</strong> Long Biên → Gia Lâm - Long Biên (Tối ưu tuyến giao hàng · Duyệt: Trưởng phòng KD)</div>
-            <div><strong>2026-11-20 · KH-NTL2:</strong> Cầu Giấy → Nam Từ Liêm (Tách địa bàn khi doanh số vượt 200tr · Duyệt: Trưởng phòng KD)</div>
+        <div class="exp-cell" style="border-top:none;">
+          <div class="index-row__title" style="margin-bottom: var(--space-2xs);">Nhật ký điều chuyển địa bàn (mẫu)</div>
+          <div style="font-size: var(--text-sm); color: var(--color-ink-2); display:flex; flex-direction:column; gap: var(--space-sm);">
+            <div>
+              <div class="num" style="text-align:left; font-weight:500;">2026-11-15, KH-LB01</div>
+              <div>Long Biên → Gia Lâm - Long Biên. Tối ưu tuyến giao hàng, duyệt bởi Trưởng phòng KD.</div>
+            </div>
+            <div>
+              <div class="num" style="text-align:left; font-weight:500;">2026-11-20, KH-NTL2</div>
+              <div>Cầu Giấy → Nam Từ Liêm. Tách địa bàn khi doanh số vượt 200tr, duyệt bởi Trưởng phòng KD.</div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- D. CASE STUDY 3: SALES ADMINISTRATION & DOCUMENT CONTROL -->
-    <section id="doc-control-case" class="card-lift bg-white border border-slate-200 border-t-4 border-t-violet-600 rounded-xl p-7 shadow-sm space-y-5">
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-slate-200 pb-4">
+    <!-- D. CASE STUDY 3 -->
+    <section id="doc-control-case" class="section">
+      <div class="section__head">
         <div>
-          <span class="text-[11px] font-semibold uppercase tracking-wider text-violet-700 bg-violet-50 px-2 py-0.5 rounded">Case Study 03 · ISO-Style Demo (Không phải chứng nhận ISO)</span>
-          <h2 class="text-2xl font-bold text-slate-900 mt-1.5 tracking-tight">Sales Administration &amp; ISO-Style Document Control</h2>
-          <p class="text-xs text-slate-500 mt-0.5">Kiểm soát vòng đời Báo giá, Hợp đồng, Chính sách CTKM, Hồ sơ thanh toán trả thưởng và cấu trúc lưu trữ bản cứng/bản mềm.</p>
+          <p class="eyebrow">Case 03, minh họa theo phong cách ISO: không phải chứng nhận ISO</p>
+          <h2>Sales administration &amp; ISO-style document control</h2>
+          <p class="section__lede">Kiểm soát vòng đời báo giá, hợp đồng, chính sách khuyến mại, hồ sơ thanh toán trả thưởng và cấu trúc lưu trữ bản cứng/bản mềm.</p>
         </div>
-        <a href="./templates/03_Sales_Document_Control_Register.xlsx" download class="text-xs font-semibold bg-violet-600 text-white px-3.5 py-2 rounded-md hover:bg-violet-700 whitespace-nowrap">
-          Tải Workbook 03 (.xlsx)
-        </a>
+        <a href="./templates/03_Sales_Document_Control_Register.xlsx" download class="btn">Tải workbook 03 (.xlsx)</a>
       </div>
 
-      <!-- Document Lifecycle -->
-      <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-xs text-center">
-        <div class="p-2.5 rounded bg-violet-50 border border-violet-100"><div class="font-bold text-slate-900">1. Khởi tạo</div><div class="text-slate-500">Gán mã &amp; Rev 01</div></div>
-        <div class="p-2.5 rounded bg-violet-50 border border-violet-100"><div class="font-bold text-slate-900">2. Rà soát</div><div class="text-slate-500">Kiểm tra giá &amp; điều khoản</div></div>
-        <div class="p-2.5 rounded bg-violet-50 border border-violet-100"><div class="font-bold text-slate-900">3. Phê duyệt</div><div class="text-slate-500">Trưởng bộ phận / BGĐ</div></div>
-        <div class="p-2.5 rounded bg-violet-50 border border-violet-100"><div class="font-bold text-slate-900">4. Lưu trữ</div><div class="text-slate-500">Tủ hồ sơ + Folder chuẩn</div></div>
-        <div class="p-2.5 rounded bg-violet-50 border border-violet-100"><div class="font-bold text-slate-900">5. Truy xuất</div><div class="text-slate-500">Đối chiếu thanh toán</div></div>
+      <div class="steps" style="margin-bottom: var(--space-lg);">
+        <div class="step"><span class="step__num">01</span><div><div class="step__label">Khởi tạo</div><div class="step__body">Gán mã &amp; Rev 01</div></div></div>
+        <div class="step"><span class="step__num">02</span><div><div class="step__label">Rà soát</div><div class="step__body">Kiểm tra giá &amp; điều khoản</div></div></div>
+        <div class="step"><span class="step__num">03</span><div><div class="step__label">Phê duyệt</div><div class="step__body">Trưởng bộ phận / BGĐ</div></div></div>
+        <div class="step"><span class="step__num">04</span><div><div class="step__label">Lưu trữ</div><div class="step__body">Tủ hồ sơ + folder chuẩn</div></div></div>
+        <div class="step"><span class="step__num">05</span><div><div class="step__label">Truy xuất</div><div class="step__body">Đối chiếu thanh toán</div></div></div>
       </div>
 
-      <div class="flex flex-wrap gap-2 text-xs">
-        <button onclick="renderDocTable('ALL')" id="docBtnAll" class="px-3 py-1.5 rounded bg-violet-700 text-white font-medium">Tất cả hồ sơ</button>
-        <button onclick="renderDocTable('SOP')" id="docBtnSop" class="px-3 py-1.5 rounded bg-slate-100 text-slate-700 font-medium hover:bg-slate-200">SOP &amp; Biểu mẫu</button>
-        <button onclick="renderDocTable('DEAL')" id="docBtnDeal" class="px-3 py-1.5 rounded bg-slate-100 text-slate-700 font-medium hover:bg-slate-200">Báo giá &amp; Hợp đồng</button>
-        <button onclick="renderDocTable('PAY')" id="docBtnPay" class="px-3 py-1.5 rounded bg-slate-100 text-slate-700 font-medium hover:bg-slate-200">Chứng từ Thanh toán</button>
+      <div style="display:flex; flex-wrap:wrap; gap: var(--space-xs); margin-bottom: var(--space-lg);">
+        <button onclick="renderDocTable('ALL')" id="docBtnAll" class="btn btn--primary btn--sm">Tất cả hồ sơ</button>
+        <button onclick="renderDocTable('SOP')" id="docBtnSop" class="btn btn--sm">SOP &amp; biểu mẫu</button>
+        <button onclick="renderDocTable('DEAL')" id="docBtnDeal" class="btn btn--sm">Báo giá &amp; hợp đồng</button>
+        <button onclick="renderDocTable('PAY')" id="docBtnPay" class="btn btn--sm">Chứng từ thanh toán</button>
       </div>
 
-      <div class="overflow-x-auto border border-slate-200 rounded-lg">
-        <table class="w-full text-xs text-left">
-          <thead class="bg-slate-900 text-white">
+      <div class="data-wrap">
+        <table class="data">
+          <thead>
             <tr>
-              <th class="p-2.5">Mã Tài Liệu</th>
-              <th class="p-2.5">Nội Dung / Tên Hồ Sơ</th>
-              <th class="p-2.5">Loại · Phiên Bản</th>
-              <th class="p-2.5">Vị Trí Lưu (Cứng / Mềm)</th>
-              <th class="p-2.5">Trạng Thái</th>
+              <th>Mã tài liệu</th>
+              <th>Nội dung / tên hồ sơ</th>
+              <th>Loại · phiên bản</th>
+              <th>Vị trí lưu (cứng / mềm)</th>
+              <th>Trạng thái</th>
             </tr>
           </thead>
-          <tbody id="docControlTable" class="divide-y divide-slate-200 bg-white"></tbody>
+          <tbody id="docControlTable"></tbody>
         </table>
       </div>
     </section>
 
-    <!-- E. CASE STUDY 4: PURCHASING & VENDOR MANAGEMENT -->
-    <section id="purchasing-case" class="card-lift bg-white border border-slate-200 border-t-4 border-t-sky-600 rounded-xl p-7 shadow-sm space-y-5">
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-slate-200 pb-4">
+    <!-- E. CASE STUDY 4 -->
+    <section id="purchasing-case" class="section">
+      <div class="section__head">
         <div>
-          <span class="text-[11px] font-semibold uppercase tracking-wider text-sky-700 bg-sky-50 px-2 py-0.5 rounded">Case Study 04 · Synthetic Demo Data</span>
-          <h2 class="text-2xl font-bold text-slate-900 mt-1.5 tracking-tight">Purchasing &amp; Three-Vendor Comparison</h2>
-          <p class="text-xs text-slate-500 mt-0.5">Quy trình mua sắm CCDC &amp; quà tặng khách hàng: Yêu cầu mua (PR) → So sánh 3 báo giá → Duyệt ngân sách → Nghiệm thu &amp; Thanh toán.</p>
+          <p class="eyebrow">Case 04, dữ liệu minh họa: không phải số liệu thật</p>
+          <h2>Purchasing &amp; three-vendor comparison</h2>
+          <p class="section__lede">Quy trình mua sắm CCDC &amp; quà tặng khách hàng: yêu cầu mua (PR) → so sánh 3 báo giá → duyệt ngân sách → nghiệm thu &amp; thanh toán.</p>
         </div>
-        <a href="./templates/04_Vendor_Comparison_%26_Purchasing_Tracker.xlsx" download class="text-xs font-semibold bg-sky-600 text-white px-3.5 py-2 rounded-md hover:bg-sky-700 whitespace-nowrap">
-          Tải Workbook 04 (.xlsx)
-        </a>
+        <a href="./templates/04_Vendor_Comparison_%26_Purchasing_Tracker.xlsx" download class="btn">Tải workbook 04 (.xlsx)</a>
       </div>
 
-      <div class="flex flex-wrap items-center gap-3 text-xs">
-        <span class="font-medium text-slate-600">Tiêu chí ưu tiên đề xuất:</span>
-        <button onclick="renderVendorTable('PRICE')" id="vBtnPrice" class="px-3 py-1.5 rounded bg-sky-700 text-white font-medium">Tối ưu Đơn giá thấp nhất</button>
-        <button onclick="renderVendorTable('SPEED')" id="vBtnSpeed" class="px-3 py-1.5 rounded bg-slate-100 text-slate-700 font-medium hover:bg-slate-200">Ưu tiên Giao hàng nhanh (Lead Time)</button>
+      <div style="display:flex; flex-wrap:wrap; align-items:center; gap: var(--space-sm); margin-bottom: var(--space-lg);">
+        <span class="sub">Tiêu chí ưu tiên đề xuất:</span>
+        <button onclick="renderVendorTable('PRICE')" id="vBtnPrice" class="btn btn--primary btn--sm">Tối ưu đơn giá thấp nhất</button>
+        <button onclick="renderVendorTable('SPEED')" id="vBtnSpeed" class="btn btn--sm">Ưu tiên giao hàng nhanh (lead time)</button>
       </div>
 
-      <div class="overflow-x-auto border border-slate-200 rounded-lg">
-        <table class="w-full text-xs text-left">
-          <thead class="bg-slate-900 text-white">
+      <div class="data-wrap">
+        <table class="data">
+          <thead>
             <tr>
-              <th class="p-2.5">Hạng Mục (SL)</th>
-              <th class="p-2.5 text-right">NCC A</th>
-              <th class="p-2.5 text-right">NCC B</th>
-              <th class="p-2.5 text-right">NCC C</th>
-              <th class="p-2.5">Điều khoản &amp; Lead Time</th>
-              <th class="p-2.5 text-right">Thành tiền tối ưu</th>
-              <th class="p-2.5">Đề xuất &amp; Nghiệm thu</th>
+              <th>Hạng mục (SL)</th>
+              <th class="num">NCC A</th>
+              <th class="num">NCC B</th>
+              <th class="num">NCC C</th>
+              <th>Điều khoản &amp; lead time</th>
+              <th class="num">Thành tiền tối ưu</th>
+              <th>Đề xuất &amp; nghiệm thu</th>
             </tr>
           </thead>
-          <tbody id="vendorTable" class="divide-y divide-slate-200 bg-white"></tbody>
+          <tbody id="vendorTable"></tbody>
         </table>
       </div>
     </section>
 
-    <!-- F. VERIFIED EXPERIENCE & REUSED ASSETS -->
-    <section id="verified-experience" class="card-lift bg-white border border-slate-200 border-t-4 border-t-emerald-600 rounded-xl p-7 shadow-sm space-y-5">
-      <div class="border-b border-slate-200 pb-4">
-        <span class="text-[11px] font-semibold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">Verified Background &amp; Reused Repository Assets</span>
-        <h2 class="text-2xl font-bold text-slate-900 mt-1.5 tracking-tight">Kinh Nghiệm Thực Tế Đã Kiểm Chứng &amp; Hệ Thống Liên Quan</h2>
-        <p class="text-xs text-slate-500 mt-0.5">Phân tách rõ giữa kinh nghiệm làm việc thực tế (trích xuất từ CV đã xác thực) và dự án cá nhân trên GitHub.</p>
+    <!-- F. VERIFIED EXPERIENCE -->
+    <section id="verified-experience" class="section">
+      <div class="section__head" style="border-bottom-width: var(--rule-bar);">
+        <div>
+          <p class="eyebrow">Kinh nghiệm thực tế đã kiểm chứng &amp; tài nguyên tái sử dụng</p>
+          <h2>Kinh nghiệm thực tế đã kiểm chứng &amp; hệ thống liên quan</h2>
+          <p class="section__lede">Phân tách rõ giữa kinh nghiệm làm việc thực tế (trích xuất từ CV đã xác thực) và dự án cá nhân trên GitHub.</p>
+        </div>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs leading-relaxed">
-        <div class="p-4 rounded-lg border border-slate-200 bg-slate-50">
-          <div class="flex justify-between font-bold text-slate-900 mb-1">
-            <span>Xometry — Hỗ Trợ Kinh Doanh</span>
-            <span class="text-slate-500 font-medium">12/2024 – 04/2026</span>
-          </div>
-          <p class="text-slate-600"><strong>Bối cảnh &amp; Trách nhiệm:</strong> Tiếp nhận và đối soát PO khách hàng B2B với bảng báo giá (đơn giá, số lượng, điều khoản, quy cách) trên <strong>Salesforce CRM &amp; ERP</strong>. Phối hợp Kế toán - Tài chính &amp; Kỹ thuật kiểm tra Billing Profile, hạn mức tín dụng, hóa đơn quá hạn và xử lý sai lệch chi phí.</p>
-          <p class="text-slate-700 mt-2"><strong>Năng lực chuyển giao:</strong> Kiểm soát tính khớp đúng giữa báo giá – đơn hàng – chứng từ thanh toán và điều phối liên phòng ban.</p>
+      <div class="exp-grid">
+        <div class="exp-cell">
+          <div class="exp-cell__head"><span>Xometry: Hỗ trợ kinh doanh</span><span class="exp-cell__when">12/2024 - 04/2026</span></div>
+          <p><strong>Bối cảnh &amp; trách nhiệm:</strong> Tiếp nhận và đối soát PO khách hàng B2B với bảng báo giá (đơn giá, số lượng, điều khoản, quy cách) trên Salesforce CRM &amp; ERP. Phối hợp Kế toán - Tài chính &amp; Kỹ thuật kiểm tra billing profile, hạn mức tín dụng, hóa đơn quá hạn và xử lý sai lệch chi phí.</p>
+          <p><strong>Năng lực chuyển giao:</strong> Kiểm soát tính khớp đúng giữa báo giá, đơn hàng và chứng từ thanh toán, và điều phối liên phòng ban.</p>
         </div>
-
-        <div class="p-4 rounded-lg border border-slate-200 bg-slate-50">
-          <div class="flex justify-between font-bold text-slate-900 mb-1">
-            <span>Cennos — Quản Trị Dữ Liệu</span>
-            <span class="text-slate-500 font-medium">05/2021 – 11/2024</span>
-          </div>
-          <p class="text-slate-600"><strong>Bối cảnh &amp; Trách nhiệm:</strong> Quản trị, chuẩn hóa thuộc tính danh mục sản phẩm (SKU) lớn cho sàn TMĐT qua Wayfair Partner Home. Sử dụng <strong>VLOOKUP/XLOOKUP, PivotTable, SUM, IF, COUNTIFS</strong> để đối chiếu đa nguồn, lọc trùng và làm sạch dữ liệu trước khi đăng tải.</p>
-          <p class="text-slate-700 mt-2"><strong>Năng lực chuyển giao:</strong> Chuẩn hóa Customer Master Data, phát hiện bản ghi trùng và đảm bảo tính đồng bộ số liệu báo cáo.</p>
+        <div class="exp-cell">
+          <div class="exp-cell__head"><span>Cennos: Quản trị dữ liệu</span><span class="exp-cell__when">05/2021 - 11/2024</span></div>
+          <p><strong>Bối cảnh &amp; trách nhiệm:</strong> Quản trị, chuẩn hóa thuộc tính danh mục sản phẩm (SKU) lớn cho sàn TMĐT qua Wayfair Partner Home. Sử dụng VLOOKUP/XLOOKUP, PivotTable, SUM, IF, COUNTIFS để đối chiếu đa nguồn, lọc trùng và làm sạch dữ liệu trước khi đăng tải.</p>
+          <p><strong>Năng lực chuyển giao:</strong> Chuẩn hóa customer master data, phát hiện bản ghi trùng và đảm bảo tính đồng bộ số liệu báo cáo.</p>
         </div>
-
-        <div class="p-4 rounded-lg border border-slate-200 bg-slate-50">
-          <div class="flex justify-between font-bold text-slate-900 mb-1">
-            <span>Sisan — Operations &amp; Financial Admin</span>
-            <span class="text-slate-500 font-medium">02/2022 – 07/2025 · Hybrid</span>
-          </div>
-          <p class="text-slate-600"><strong>Bối cảnh &amp; Trách nhiệm (theo CV đã xác thực):</strong> Điều phối nhân sự nội bộ, kỹ thuật viên, nhà thầu và nhà cung cấp; theo dõi bảo trì cơ sở vật chất, hỗ trợ khách thuê, cập nhật sổ sách thu chi và chi phí vận hành.</p>
-          <p class="text-slate-700 mt-2"><strong>Năng lực chuyển giao:</strong> Làm việc với nhà cung cấp/đối tác, theo dõi chi phí và xử lý sự cố vận hành đa nhiệm.</p>
+        <div class="exp-cell">
+          <div class="exp-cell__head"><span>Sisan: Operations &amp; financial admin</span><span class="exp-cell__when">02/2022 - 07/2025 · hybrid</span></div>
+          <p><strong>Bối cảnh &amp; trách nhiệm (theo CV đã xác thực):</strong> Điều phối nhân sự nội bộ, kỹ thuật viên, nhà thầu và nhà cung cấp; theo dõi bảo trì cơ sở vật chất, hỗ trợ khách thuê, cập nhật sổ sách thu chi và chi phí vận hành.</p>
+          <p><strong>Năng lực chuyển giao:</strong> Làm việc với nhà cung cấp/đối tác, theo dõi chi phí và xử lý sự cố vận hành đa nhiệm.</p>
         </div>
-
-        <div class="p-4 rounded-lg border border-slate-200 bg-slate-50">
-          <div class="flex justify-between font-bold text-slate-900 mb-1">
-            <span>Order Operations Control System (GitHub)</span>
-            <span class="text-slate-500 font-medium">Personal Project</span>
-          </div>
-          <p class="text-slate-600"><strong>Tài nguyên tái sử dụng:</strong> Bộ quy tắc kiểm soát 8 Business Rules (<code class="bg-white px-1 border rounded">docs/business-requirements.md</code>), Data Dictionary (<code class="bg-white px-1 border rounded">docs/data-dictionary.md</code>) và GRC Risk Register (<code class="bg-white px-1 border rounded">risk/risk-register.md</code>) với nguyên tắc Human-in-the-Loop cho phê duyệt tài chính.</p>
-          <p class="text-slate-700 mt-2"><a href="https://github.com/MaiLeac/order-operations-control-system" target="_blank" class="text-indigo-700 underline">Xem repo gốc trên GitHub →</a></p>
+        <div class="exp-cell">
+          <div class="exp-cell__head"><span>Order Operations Control System</span><span class="exp-cell__when">personal project</span></div>
+          <p><strong>Tài nguyên tái sử dụng:</strong> Bộ quy tắc kiểm soát 8 business rules (<code class="inline">docs/business-requirements.md</code>), data dictionary (<code class="inline">docs/data-dictionary.md</code>) và GRC risk register (<code class="inline">risk/risk-register.md</code>) với nguyên tắc human-in-the-loop cho phê duyệt tài chính.</p>
+          <p><a href="https://github.com/MaiLeac/order-operations-control-system" target="_blank">Xem repo gốc trên GitHub</a></p>
         </div>
       </div>
     </section>
 
-    <!-- G. REFERENCES & ATTRIBUTION -->
-    <section id="references" class="text-xs text-slate-500 border-t border-slate-200 pt-6 space-y-2">
-      <div class="font-semibold text-slate-700">Reference Architecture &amp; Attribution</div>
-      <p>Hệ thống giao diện dashboard (thẻ/bảng/nhãn trạng thái) theo quy ước của <a href="https://github.com/TailAdmin/tailadmin-free-tailwind-dashboard-template" target="_blank" class="underline">TailAdmin</a> (MIT License), khung phân tích biến động/địa bàn từ <a href="https://learn.microsoft.com/en-us/power-bi/create-reports/sample-retail-analysis" target="_blank" class="underline">Microsoft Power BI Retail &amp; Sales Samples</a>. Màu sắc theo từng case study, font tiêu đề (Space Grotesk) và layout trang bìa là thiết kế riêng cho bản này. Toàn bộ số liệu trong 4 Case Study tương tác &amp; 4 file Excel là dữ liệu giả lập (Synthetic Demo Data).</p>
-    </section>
+    <!-- G. REFERENCES -->
+    <footer id="references" class="references">
+      <div class="eyebrow">Reference architecture &amp; attribution</div>
+      <p>Hệ thống giao diện dashboard (bảng/nhãn trạng thái) theo quy ước của <a href="https://github.com/TailAdmin/tailadmin-free-tailwind-dashboard-template" target="_blank">TailAdmin</a> (MIT License); khung phân tích biến động/địa bàn tham khảo <a href="https://learn.microsoft.com/en-us/power-bi/create-reports/sample-retail-analysis" target="_blank">Microsoft Power BI Retail &amp; Sales Samples</a>. Hệ thống chữ, màu và bố cục trang (Hanken Grotesk / Newsreader / IBM Plex Mono, tông slate-mực-magenta) là thiết kế riêng cho bản này. Toàn bộ số liệu trong 4 case study tương tác &amp; 4 file Excel là dữ liệu giả lập (synthetic demo data).</p>
+    </footer>
 
   </main>
 
   <script>
+    const CHANNEL_LABEL = { DL: 'Đại lý', CHUOI: 'Chuỗi', TT: 'Trực tiếp' };
+
     // --- CASE STUDY 1: SALES KPI DATA (SYNTHETIC) ---
     const KPI_DATA = [
-      { code: 'NV01', rep: 'Nguyễn Văn An', area: 'Hà Đông - Thanh Xuân', channel: 'OTC', target: 450, actual: 485, prev: 440, promo: 18, dq: 'OK' },
-      { code: 'NV02', rep: 'Trần Thị Bình', area: 'Cầu Giấy - Nam Từ Liêm', channel: 'Chuỗi', target: 500, actual: 530, prev: 495, promo: 27, dq: 'OK' },
-      { code: 'NV03', rep: 'Lê Minh Cường', area: 'Hoàn Kiếm - Hai Bà Trưng', channel: 'ETC', target: 420, actual: 450, prev: 410, promo: 19, dq: 'OK' },
-      { code: 'NV04', rep: 'Phạm Thu Dung', area: 'Long Biên - Gia Lâm', channel: 'OTC', target: 350, actual: 230, prev: 290, promo: 9, dq: 'Thiếu biên bản (ORD-2605)' },
-      { code: 'NV05', rep: 'Hoàng Đức Em', area: 'Đống Đa - Ba Đình', channel: 'Chuỗi', target: 480, actual: 500, prev: 470, promo: 22, dq: 'OK' },
-      { code: 'NV06', rep: 'Vũ Ngọc Hà', area: 'Đông Anh - Sóc Sơn', channel: 'OTC', target: 300, actual: 215, prev: 245, promo: 8, dq: 'Chờ đối soát (ORD-2613)' },
+      { code: 'NV01', rep: 'Nguyễn Văn An', area: 'Hà Đông - Thanh Xuân', channel: 'DL', target: 450, actual: 485, prev: 440, promo: 18, dq: 'OK' },
+      { code: 'NV02', rep: 'Trần Thị Bình', area: 'Cầu Giấy - Nam Từ Liêm', channel: 'CHUOI', target: 500, actual: 530, prev: 495, promo: 27, dq: 'OK' },
+      { code: 'NV03', rep: 'Lê Minh Cường', area: 'Hoàn Kiếm - Hai Bà Trưng', channel: 'TT', target: 420, actual: 450, prev: 410, promo: 19, dq: 'OK' },
+      { code: 'NV04', rep: 'Phạm Thu Dung', area: 'Long Biên - Gia Lâm', channel: 'DL', target: 350, actual: 230, prev: 290, promo: 9, dq: 'Thiếu biên bản (ORD-2605)' },
+      { code: 'NV05', rep: 'Hoàng Đức Em', area: 'Đống Đa - Ba Đình', channel: 'CHUOI', target: 480, actual: 500, prev: 470, promo: 22, dq: 'OK' },
+      { code: 'NV06', rep: 'Vũ Ngọc Hà', area: 'Đông Anh - Sóc Sơn', channel: 'DL', target: 300, actual: 215, prev: 245, promo: 8, dq: 'Chờ đối soát (ORD-2613)' },
     ];
     let kpiChart = null;
 
@@ -401,63 +483,68 @@
       const promoPct = totAct ? ((totPromo / totAct) * 100).toFixed(1) : '0.0';
 
       document.getElementById('kpiSummaryCards').innerHTML = [
-        ['Doanh Số Thực Đạt', `${totAct.toLocaleString()} tr VND`, 'text-slate-900'],
-        ['Chỉ Tiêu KPI', `${totTgt.toLocaleString()} tr VND`, 'text-slate-900'],
-        ['Tỷ Lệ Đạt KPI', `${pct}%`, Number(pct) >= 100 ? 'text-emerald-700' : 'text-indigo-700'],
-        ['Chi Phí KM / Doanh Thu', `${promoPct}% (${totPromo} tr)`, 'text-slate-900'],
-      ].map(([k, v, cls]) => `
-        <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200">
-          <div class="text-[11px] text-slate-500">${k}</div>
-          <div class="text-lg font-bold ${cls} mt-0.5">${v}</div>
+        ['Doanh số thực đạt', `${totAct.toLocaleString()} tr VND`, false],
+        ['Chỉ tiêu KPI', `${totTgt.toLocaleString()} tr VND`, false],
+        ['Tỷ lệ đạt KPI', `${pct}%`, true],
+        ['Chi phí KM / doanh thu', `${promoPct}% (${totPromo} tr)`, false],
+      ].map(([k, v, acc]) => `
+        <div class="stat">
+          <div class="stat__label">${k}</div>
+          <div class="stat__value${acc ? ' accent' : ''}">${v}</div>
         </div>
       `).join('');
 
       document.getElementById('kpiRepTable').innerHTML = rows.map(r => {
         const ach = ((r.actual / r.target) * 100).toFixed(1);
         const mom = (((r.actual - r.prev) / r.prev) * 100).toFixed(1);
-        const achCls = ach >= 100 ? 'bg-emerald-50 text-emerald-700' : (ach < 85 ? 'bg-rose-50 text-rose-700' : 'bg-amber-50 text-amber-700');
-        const dqCls = r.dq === 'OK' ? 'text-emerald-700' : 'text-rose-700 font-semibold';
+        const dqOk = r.dq === 'OK';
         return `<tr>
-          <td class="p-2.5"><div class="font-semibold text-slate-900">${r.rep}</div><div class="text-[11px] text-slate-500">${r.area}</div></td>
-          <td class="p-2.5">${r.channel}</td>
-          <td class="p-2.5 text-right">${r.target} tr</td>
-          <td class="p-2.5 text-right font-semibold">${r.actual} tr</td>
-          <td class="p-2.5 text-right ${mom >= 0 ? 'text-emerald-700' : 'text-rose-700'}">${mom >= 0 ? '+' : ''}${mom}%</td>
-          <td class="p-2.5 text-right"><span class="px-2 py-0.5 rounded font-semibold ${achCls}">${ach}%</span></td>
-          <td class="p-2.5 ${dqCls}">${r.dq}</td>
+          <td><div style="font-family:var(--font-display); font-weight:600; color:var(--color-ink);">${r.rep}</div><div class="sub">${r.area}</div></td>
+          <td>${CHANNEL_LABEL[r.channel]}</td>
+          <td class="num">${r.target} tr</td>
+          <td class="num">${r.actual} tr</td>
+          <td class="num">${mom >= 0 ? '+' : ''}${mom}%</td>
+          <td class="num"><span class="tag ${ach >= 100 ? 'tag--ok' : (ach < 85 ? 'tag--warn' : '')}">${ach}%</span></td>
+          <td class="${dqOk ? '' : 'tag--warn'}">${r.dq}</td>
         </tr>`;
-      }).join('') || '<tr><td colspan="7" class="p-4 text-center text-slate-500">Không có bản ghi phù hợp bộ lọc.</td></tr>';
+      }).join('') || '<tr><td colspan="7" style="text-align:center; color:var(--color-muted); padding: var(--space-lg) 0;">Không có bản ghi phù hợp bộ lọc.</td></tr>';
 
-      const ctx = document.getElementById('kpiBarChart').getContext('2d');
-      if (kpiChart) kpiChart.destroy();
-      kpiChart = new Chart(ctx, {
-        type: 'bar',
-        data: {
-          labels: rows.map(r => r.code + ' ' + r.rep.split(' ').slice(-1)[0]),
-          datasets: [
-            { label: 'Chỉ tiêu', data: rows.map(r => r.target), backgroundColor: '#cbd5e1', borderRadius: 4 },
-            { label: 'Thực đạt', data: rows.map(r => r.actual), backgroundColor: '#4f46e5', borderRadius: 4 }
-          ]
-        },
-        options: { responsive: true, plugins: { legend: { position: 'bottom' } }, scales: { y: { beginAtZero: true } } }
-      });
+      try {
+        const ctx = document.getElementById('kpiBarChart').getContext('2d');
+        if (kpiChart) kpiChart.destroy();
+        const styles = getComputedStyle(document.documentElement);
+        kpiChart = new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels: rows.map(r => r.code + ' ' + r.rep.split(' ').slice(-1)[0]),
+            datasets: [
+              { label: 'Chỉ tiêu', data: rows.map(r => r.target), backgroundColor: styles.getPropertyValue('--color-rule').trim(), borderRadius: 0 },
+              { label: 'Thực đạt', data: rows.map(r => r.actual), backgroundColor: styles.getPropertyValue('--color-accent').trim(), borderRadius: 0 }
+            ]
+          },
+          options: { responsive: true, plugins: { legend: { position: 'bottom', labels: { font: { family: "'Newsreader', serif" }, color: styles.getPropertyValue('--color-ink-2').trim() } } }, scales: { y: { beginAtZero: true, ticks: { font: { family: "'IBM Plex Mono', monospace" } } }, x: { ticks: { font: { family: "'IBM Plex Mono', monospace" } } } } }
+        });
+      } catch (e) {
+        // Chart.js failed to load (e.g. the CDN was unreachable): leave the table as the record of the data instead of breaking the rest of the page.
+        console.warn('KPI chart skipped:', e);
+      }
     }
 
     // --- CASE STUDY 2: CUSTOMER MASTER DATA ---
     const CUSTOMERS = [
-      { id: 'KH-HD01', name: 'Nhà thuốc Minh Tâm', mst: '0108123451', ch: 'OTC', tier: 'A', area: 'Hà Đông', rep: 'NV01', limit: '150 tr', check: 'OK · Hợp lệ' },
-      { id: 'KH-CG04', name: 'Chuỗi Pharma Care', mst: '0109234562', ch: 'Chuỗi', tier: 'VIP', area: 'Cầu Giấy', rep: 'NV02', limit: '350 tr', check: 'TRÙNG MÃ (Duplicate)' },
-      { id: 'KH-HK02', name: 'Nhà thuốc An Khang HN', mst: '0107345673', ch: 'OTC', tier: 'A', area: 'Hoàn Kiếm', rep: 'NV03', limit: '180 tr', check: 'OK · Hợp lệ' },
-      { id: 'KH-TX03', name: 'Phòng khám 108B', mst: '0106456784', ch: 'ETC', tier: 'VIP', area: 'Thanh Xuân', rep: 'NV01', limit: '300 tr', check: 'OK · Hợp lệ' },
-      { id: 'KH-LB01', name: 'Nhà thuốc Hồng Hà', mst: '(Trống)', ch: 'OTC', tier: 'B', area: 'Long Biên', rep: 'NV04', limit: '100 tr', check: 'THIẾU MST (Missing Field)' },
-      { id: 'KH-CG04', name: 'Chuỗi Pharma Care (CN2)', mst: '0109234562', ch: 'Chuỗi', tier: 'VIP', area: 'Nam Từ Liêm', rep: 'NV02', limit: '350 tr', check: 'TRÙNG MÃ (Duplicate)' },
+      { id: 'KH-HD01', name: 'Công ty TNHH Minh Tâm', mst: '0108123451', ch: 'DL', tier: 'A', area: 'Hà Đông', rep: 'NV01', limit: '150 tr', check: 'OK · Hợp lệ' },
+      { id: 'KH-CG04', name: 'Chuỗi bán lẻ Phúc An', mst: '0109234562', ch: 'CHUOI', tier: 'VIP', area: 'Cầu Giấy', rep: 'NV02', limit: '350 tr', check: 'TRÙNG MÃ (Duplicate)' },
+      { id: 'KH-HK02', name: 'Công ty TNHH An Khang HN', mst: '0107345673', ch: 'DL', tier: 'A', area: 'Hoàn Kiếm', rep: 'NV03', limit: '180 tr', check: 'OK · Hợp lệ' },
+      { id: 'KH-TX03', name: 'Công ty CP Kim Long', mst: '0106456784', ch: 'TT', tier: 'VIP', area: 'Thanh Xuân', rep: 'NV01', limit: '300 tr', check: 'OK · Hợp lệ' },
+      { id: 'KH-LB01', name: 'Công ty TNHH Hồng Hà', mst: '(Trống)', ch: 'DL', tier: 'B', area: 'Long Biên', rep: 'NV04', limit: '100 tr', check: 'THIẾU MST (Missing field)' },
+      { id: 'KH-CG04', name: 'Chuỗi bán lẻ Phúc An (CN2)', mst: '0109234562', ch: 'CHUOI', tier: 'VIP', area: 'Nam Từ Liêm', rep: 'NV02', limit: '350 tr', check: 'TRÙNG MÃ (Duplicate)' },
     ];
     let masterMode = 'ALL';
 
     function setMasterFilter(mode) {
       masterMode = mode;
-      document.getElementById('btnMasterAll').className = mode === 'ALL' ? 'px-3 py-1.5 rounded bg-teal-700 text-white font-medium' : 'px-3 py-1.5 rounded bg-slate-100 text-slate-700 font-medium hover:bg-slate-200';
-      document.getElementById('btnMasterErr').className = mode === 'ERROR' ? 'px-3 py-1.5 rounded bg-teal-700 text-white font-medium' : 'px-3 py-1.5 rounded bg-slate-100 text-slate-700 font-medium hover:bg-slate-200';
+      document.getElementById('btnMasterAll').className = mode === 'ALL' ? 'btn btn--primary btn--sm' : 'btn btn--sm';
+      document.getElementById('btnMasterErr').className = mode === 'ERROR' ? 'btn btn--primary btn--sm' : 'btn btn--sm';
       renderMasterData();
     }
 
@@ -466,69 +553,69 @@
       document.getElementById('masterDataTable').innerHTML = rows.map(c => {
         const isOk = c.check.startsWith('OK');
         return `<tr>
-          <td class="p-2.5 font-mono font-semibold">${c.id}</td>
-          <td class="p-2.5 font-medium text-slate-900">${c.name}</td>
-          <td class="p-2.5 ${c.mst === '(Trống)' ? 'text-rose-700 font-semibold' : ''}">${c.mst}</td>
-          <td class="p-2.5">${c.ch} · <span class="font-semibold">${c.tier}</span></td>
-          <td class="p-2.5">${c.area} (${c.rep})</td>
-          <td class="p-2.5 text-right">${c.limit}</td>
-          <td class="p-2.5"><span class="px-2 py-0.5 rounded font-semibold ${isOk ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700'}">${c.check}</span></td>
+          <td class="num" style="font-family:var(--font-outlier); text-align:left;">${c.id}</td>
+          <td style="font-weight:500; color:var(--color-ink);">${c.name}</td>
+          <td class="${c.mst === '(Trống)' ? 'tag--warn' : ''}">${c.mst}</td>
+          <td>${CHANNEL_LABEL[c.ch]} · <strong>${c.tier}</strong></td>
+          <td>${c.area} (${c.rep})</td>
+          <td class="num">${c.limit}</td>
+          <td><span class="tag ${isOk ? 'tag--ok' : 'tag--warn'}">${c.check}</span></td>
         </tr>`;
       }).join('');
     }
 
     // --- CASE STUDY 3: DOCUMENT CONTROL ---
     const DOCS = [
-      { cat: 'SOP', code: 'QT-KD-01', title: 'Quy trình Tiếp nhận & Xử lý Đơn hàng B2B', meta: 'SOP · Rev 02', loc: 'Tủ A1-01 | /ISO/SOP/QT-KD-01_v2.pdf', status: 'Hiệu lực' },
-      { cat: 'SOP', code: 'BM-KD-01', title: 'Biểu mẫu Báo giá & Chính sách Khuyến mại', meta: 'Biểu mẫu · Rev 03', loc: 'Tủ A1-02 | /ISO/Form/BM-KD-01_v3.xlsx', status: 'Hiệu lực' },
-      { cat: 'DEAL', code: 'BG-26-041', title: 'Báo giá Quý IV — Chuỗi Pharma Care', meta: 'Báo giá · Rev 01', loc: 'Tủ B1-04 | /Sales/Quotes/BG-26-041.pdf', status: 'Đã duyệt' },
-      { cat: 'DEAL', code: 'HD-26-018', title: 'Hợp đồng Nguyên tắc 2026 — MedPlus', meta: 'Hợp đồng · Bản gốc', loc: 'Tủ B2-01 | /Sales/Contracts/HD-26-018.pdf', status: 'Hiệu lực' },
-      { cat: 'PAY', code: 'TT-2611-01', title: 'Hồ sơ Trả thưởng KM-2611-A (Minh Tâm · 6.25 tr)', meta: 'Thanh toán · Đủ HĐ + BB', loc: 'Kẹp KT-11 | /Finance/Pay/TT-2611-01.pdf', status: 'Đã chi' },
-      { cat: 'PAY', code: 'TT-2611-03', title: 'Hồ sơ Trả thưởng KM-2611-A (Hồng Hà · 3.80 tr)', meta: 'Thanh toán · Thiếu biên bản', loc: 'Chờ bổ sung bản cứng', status: 'Tạm giữ chờ bổ sung' },
+      { cat: 'SOP', code: 'QT-KD-01', title: 'Quy trình tiếp nhận &amp; xử lý đơn hàng B2B', meta: 'SOP · Rev 02', loc: 'Tủ A1-01 | /ISO/SOP/QT-KD-01_v2.pdf', status: 'Hiệu lực' },
+      { cat: 'SOP', code: 'BM-KD-01', title: 'Biểu mẫu báo giá &amp; chính sách khuyến mại', meta: 'Biểu mẫu · Rev 03', loc: 'Tủ A1-02 | /ISO/Form/BM-KD-01_v3.xlsx', status: 'Hiệu lực' },
+      { cat: 'DEAL', code: 'BG-26-041', title: 'Báo giá Quý IV, Chuỗi bán lẻ Phúc An', meta: 'Báo giá · Rev 01', loc: 'Tủ B1-04 | /Sales/Quotes/BG-26-041.pdf', status: 'Đã duyệt' },
+      { cat: 'DEAL', code: 'HD-26-018', title: 'Hợp đồng nguyên tắc 2026, Công ty CP Kim Long', meta: 'Hợp đồng · Bản gốc', loc: 'Tủ B2-01 | /Sales/Contracts/HD-26-018.pdf', status: 'Hiệu lực' },
+      { cat: 'PAY', code: 'TT-2611-01', title: 'Hồ sơ trả thưởng KM-2611-A (Minh Tâm · 6.25 tr)', meta: 'Thanh toán · Đủ HĐ + BB', loc: 'Kẹp KT-11 | /Finance/Pay/TT-2611-01.pdf', status: 'Đã chi' },
+      { cat: 'PAY', code: 'TT-2611-03', title: 'Hồ sơ trả thưởng KM-2611-A (Hồng Hà · 3.80 tr)', meta: 'Thanh toán · Thiếu biên bản', loc: 'Chờ bổ sung bản cứng', status: 'Tạm giữ chờ bổ sung' },
     ];
 
     function renderDocTable(cat) {
       ['All', 'Sop', 'Deal', 'Pay'].forEach(k => {
         const el = document.getElementById('docBtn' + k);
         const active = (k.toUpperCase() === cat);
-        el.className = active ? 'px-3 py-1.5 rounded bg-violet-700 text-white font-medium' : 'px-3 py-1.5 rounded bg-slate-100 text-slate-700 font-medium hover:bg-slate-200';
+        el.className = active ? 'btn btn--primary btn--sm' : 'btn btn--sm';
       });
       const rows = cat === 'ALL' ? DOCS : DOCS.filter(d => d.cat === cat);
       document.getElementById('docControlTable').innerHTML = rows.map(d => {
         const warn = d.status.includes('Tạm giữ');
         return `<tr>
-          <td class="p-2.5 font-mono font-semibold">${d.code}</td>
-          <td class="p-2.5 font-medium text-slate-900">${d.title}</td>
-          <td class="p-2.5">${d.meta}</td>
-          <td class="p-2.5 text-slate-600">${d.loc}</td>
-          <td class="p-2.5"><span class="px-2 py-0.5 rounded font-semibold ${warn ? 'bg-amber-50 text-amber-800' : 'bg-emerald-50 text-emerald-700'}">${d.status}</span></td>
+          <td class="num" style="font-family:var(--font-outlier); text-align:left;">${d.code}</td>
+          <td style="font-weight:500; color:var(--color-ink);">${d.title}</td>
+          <td>${d.meta}</td>
+          <td class="sub">${d.loc}</td>
+          <td><span class="tag ${warn ? 'tag--warn' : 'tag--ok'}">${d.status}</span></td>
         </tr>`;
       }).join('');
     }
 
     // --- CASE STUDY 4: VENDOR COMPARISON ---
     const VENDORS = [
-      { item: 'Áo Polo đồng phục NVKD (120 chiếc)', qty: 120, a: 185, b: 172, c: 190, terms: '7 ngày · Công nợ 15 ngày', bestPrice: 'NCC B (20.64 tr)', fast: 'NCC B (5 ngày)', status: 'PR-2611-01 · Đã nghiệm thu' },
-      { item: 'Bộ Sổ da + Bút ký quà tặng OTC (300 bộ)', qty: 300, a: 95, b: 102, c: 88, terms: '10 ngày · Cọc 30%', bestPrice: 'NCC C (26.40 tr)', fast: 'NCC A (7 ngày)', status: 'PR-2611-02 · Đang sản xuất mẫu' },
-      { item: 'Kệ trưng bày POSM điểm bán (80 cái)', qty: 80, a: 320, b: 305, c: 315, terms: '12 ngày · Giao tại kho HN', bestPrice: 'NCC B (24.40 tr)', fast: 'NCC B (10 ngày)', status: 'Chờ trình duyệt ngân sách' },
-      { item: 'Bộ quà Tết khách hàng VIP (60 bộ)', qty: 60, a: 460, b: 480, c: 445, terms: '14 ngày · Xuất VAT đầy đủ', bestPrice: 'NCC C (26.70 tr)', fast: 'NCC A (10 ngày)', status: 'Dự kiến đặt T12' },
+      { item: 'Áo polo đồng phục NVKD (120 chiếc)', qty: 120, a: 185, b: 172, c: 190, terms: '7 ngày · công nợ 15 ngày', bestPrice: 'NCC B (20.64 tr)', fast: 'NCC B (5 ngày)', status: 'PR-2611-01 · Đã nghiệm thu' },
+      { item: 'Bộ sổ da + bút ký quà tặng khách hàng (300 bộ)', qty: 300, a: 95, b: 102, c: 88, terms: '10 ngày · cọc 30%', bestPrice: 'NCC C (26.40 tr)', fast: 'NCC A (7 ngày)', status: 'PR-2611-02 · Đang sản xuất mẫu' },
+      { item: 'Kệ trưng bày POSM điểm bán (80 cái)', qty: 80, a: 320, b: 305, c: 315, terms: '12 ngày · giao tại kho HN', bestPrice: 'NCC B (24.40 tr)', fast: 'NCC B (10 ngày)', status: 'Chờ trình duyệt ngân sách' },
+      { item: 'Bộ quà Tết khách hàng VIP (60 bộ)', qty: 60, a: 460, b: 480, c: 445, terms: '14 ngày · xuất VAT đầy đủ', bestPrice: 'NCC C (26.70 tr)', fast: 'NCC A (10 ngày)', status: 'Dự kiến đặt T12' },
     ];
 
     function renderVendorTable(mode) {
-      document.getElementById('vBtnPrice').className = mode === 'PRICE' ? 'px-3 py-1.5 rounded bg-sky-700 text-white font-medium' : 'px-3 py-1.5 rounded bg-slate-100 text-slate-700 font-medium hover:bg-slate-200';
-      document.getElementById('vBtnSpeed').className = mode === 'SPEED' ? 'px-3 py-1.5 rounded bg-sky-700 text-white font-medium' : 'px-3 py-1.5 rounded bg-slate-100 text-slate-700 font-medium hover:bg-slate-200';
+      document.getElementById('vBtnPrice').className = mode === 'PRICE' ? 'btn btn--primary btn--sm' : 'btn btn--sm';
+      document.getElementById('vBtnSpeed').className = mode === 'SPEED' ? 'btn btn--primary btn--sm' : 'btn btn--sm';
       document.getElementById('vendorTable').innerHTML = VENDORS.map(v => {
         const minP = Math.min(v.a, v.b, v.c);
         const tot = ((minP * v.qty) / 1000).toFixed(2);
         const pick = mode === 'PRICE' ? v.bestPrice : v.fast;
         return `<tr>
-          <td class="p-2.5 font-medium text-slate-900">${v.item}</td>
-          <td class="p-2.5 text-right ${v.a === minP ? 'font-bold text-emerald-700' : ''}">${v.a}k</td>
-          <td class="p-2.5 text-right ${v.b === minP ? 'font-bold text-emerald-700' : ''}">${v.b}k</td>
-          <td class="p-2.5 text-right ${v.c === minP ? 'font-bold text-emerald-700' : ''}">${v.c}k</td>
-          <td class="p-2.5 text-slate-600">${v.terms}</td>
-          <td class="p-2.5 text-right font-semibold">${tot} tr</td>
-          <td class="p-2.5"><div class="font-semibold text-sky-700">${pick}</div><div class="text-[11px] text-slate-500">${v.status}</div></td>
+          <td style="font-weight:500; color:var(--color-ink);">${v.item}</td>
+          <td class="num"${v.a === minP ? ' style="font-weight:600; color:var(--color-accent-2);"' : ''}>${v.a}k</td>
+          <td class="num"${v.b === minP ? ' style="font-weight:600; color:var(--color-accent-2);"' : ''}>${v.b}k</td>
+          <td class="num"${v.c === minP ? ' style="font-weight:600; color:var(--color-accent-2);"' : ''}>${v.c}k</td>
+          <td class="sub">${v.terms}</td>
+          <td class="num" style="font-weight:600;">${tot} tr</td>
+          <td><div style="font-weight:600; color:var(--color-ink);">${pick}</div><div class="sub">${v.status}</div></td>
         </tr>`;
       }).join('');
     }
