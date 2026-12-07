@@ -1,12 +1,13 @@
 /**
- * Điều phối ứng dụng, Biểu đồ Hero (Light Mode) & Hiệu ứng GSAP
- * -------------------------------------------------------------
+ * Main Orchestration, Hero Signal Visualization & Motion Choreography
+ * -------------------------------------------------------------------
  */
 
 document.addEventListener('DOMContentLoaded', () => {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const FONT_VI = '"Be Vietnam Pro", system-ui, sans-serif';
 
-  // 1. Menu di động
+  // 1. Mobile navigation drawer
   const navToggle = document.getElementById('navToggle');
   const navLinks = document.getElementById('navLinks');
   if (navToggle && navLinks) {
@@ -22,7 +23,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 2. Thanh tiến độ cuộn & Highlight mục đang xem
+  // 2. Scroll progress & active navigation link
   const progressBar = document.getElementById('scrollProgress');
   const sections = Array.from(document.querySelectorAll('section[id]'));
   const navAnchorList = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
@@ -33,7 +34,6 @@ document.addEventListener('DOMContentLoaded', () => {
     if (progressBar && maxScroll > 0) {
       progressBar.style.width = `${Math.min(100, (window.scrollY / maxScroll) * 100)}%`;
     }
-
     const scrollPos = window.scrollY + 130;
     let currentId = '';
     for (const sec of sections) {
@@ -46,111 +46,94 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  // 3. Biểu đồ Hero (Tính trực tiếp 100% từ OPS_DATA — không hardcode số liệu)
-  const FONT_VI = '"Be Vietnam Pro", system-ui, sans-serif';
+  // 3. Hero Signal Chart (Computed honestly from OPS_DATA without claiming 100% auto-resolved)
   const heroChartDom = document.getElementById('heroChart');
-  let heroChart = null;
   if (heroChartDom && window.echarts && window.OPS_DATA) {
     const { RAW_ORDERS, SKU_MASTER, titleCaseAccount, normalizeChannel, normalizeSku, cloneOrders, evaluateRow } = window.OPS_DATA;
     const mMap = new Map(SKU_MASTER.map(m => [m.sku, m]));
+
     const st1 = cloneOrders(RAW_ORDERS);
     const pct1 = Number(((st1.map(r => evaluateRow(r, st1, mMap)).filter(r => r.status === 'CLEAN').length / st1.length) * 100).toFixed(1));
+
     const st2 = st1.map(r => ({ ...r, account: titleCaseAccount(r.account), channel: normalizeChannel(r.channel), sku: normalizeSku(r.sku) }));
     const pct2 = Number(((st2.map(r => evaluateRow(r, st2, mMap)).filter(r => r.status === 'CLEAN').length / st2.length) * 100).toFixed(1));
+
     const seen = new Set();
     const st3 = st2.filter(r => (seen.has(r.po) ? false : (seen.add(r.po), true)));
     const pct3 = Number(((st3.map(r => evaluateRow(r, st3, mMap)).filter(r => r.status === 'CLEAN').length / st3.length) * 100).toFixed(1));
-    const st4 = st3.map(r => {
-      const m = mMap.get(r.sku);
-      // Gợi ý ETA/phụ trách cho ô trống KHÔNG phải là xác nhận thật — đánh dấu rõ để
-      // evaluateRow giữ các dòng này ở trạng thái "chờ xác nhận", không tính là sạch.
-      const out = { ...r };
-      if (!out.etaDate) {
-        out.etaDate = `${out.period}-${String(Math.min(28, 12 + (m ? m.stdLeadDays : 7))).padStart(2, '0')}`;
-        out.etaAutoFilled = true;
-      }
-      if (!out.owner) {
-        out.owner = 'Ops-Queue';
-        out.ownerAutoFilled = true;
-      }
-      return out;
-    });
-    const pct4 = Number(((st4.map(r => evaluateRow(r, st4, mMap)).filter(r => r.status === 'CLEAN').length / st4.length) * 100).toFixed(1));
-    // Bước 5 (Báo cáo) chỉ tổng hợp lại theo kênh bán, không làm sạch thêm dữ liệu —
-    // nên tỷ lệ sạch thực sự không đổi so với bước 4. Không bịa một điểm 100% ở cuối.
-    const cleanCurve = [pct1, pct2, pct3, pct4, pct4];
-    const unresolvedCurve = cleanCurve.map(v => Number((100 - v).toFixed(1)));
 
-    heroChart = window.echarts.init(heroChartDom);
+    const readyCurve = [
+      { value: pct1, label: { position: 'bottom' } },
+      { value: pct2, label: { position: 'bottom' } },
+      { value: pct3, label: { position: 'top' } },
+    ];
+    const holdCurve = [
+      { value: Number((100 - pct1).toFixed(1)), label: { position: 'top' } },
+      { value: Number((100 - pct2).toFixed(1)), label: { position: 'top' } },
+      { value: Number((100 - pct3).toFixed(1)), label: { position: 'bottom' } },
+    ];
+
+    const heroChart = window.echarts.init(heroChartDom);
     const heroOption = {
       textStyle: { fontFamily: FONT_VI },
       animation: !reducedMotion,
-      animationDuration: 1000,
-      animationEasing: 'cubicOut',
+      animationDuration: 900,
       tooltip: {
         trigger: 'axis',
-        backgroundColor: '#ffffff',
-        borderColor: '#d4d4d8',
-        borderWidth: 1,
-        textStyle: { color: '#111111', fontFamily: FONT_VI, fontSize: 11.5 },
+        backgroundColor: '#111622',
+        borderColor: 'rgba(255,255,255,0.2)',
+        textStyle: { color: '#f8fafc', fontFamily: FONT_VI, fontSize: 11.5 },
         valueFormatter: v => v + '%',
       },
-      grid: { top: 20, left: 44, right: 32, bottom: 28 },
+      legend: {
+        bottom: 0,
+        itemGap: 16,
+        textStyle: { color: '#94a3b8', fontFamily: FONT_VI, fontSize: 11 },
+      },
+      grid: { top: 24, left: 44, right: 34, bottom: 42 },
       xAxis: {
         type: 'category',
         boundaryGap: false,
-        data: ['Dữ liệu thô', 'Làm sạch', 'Lọc trùng', 'Gợi ý ô thiếu', 'Báo cáo'],
-        axisLine: { lineStyle: { color: '#d4d4d8' } },
+        data: ['Dữ liệu thô', 'Auto-correct', 'Sau lọc trùng'],
+        axisLine: { lineStyle: { color: 'rgba(255,255,255,0.2)' } },
         axisTick: { show: false },
-        axisLabel: { color: '#52525b', fontFamily: FONT_VI, fontSize: 11 },
+        axisLabel: { color: '#cbd5e1', fontFamily: FONT_VI, fontSize: 11 },
       },
       yAxis: {
         type: 'value',
         min: 0,
         max: 100,
-        splitLine: { lineStyle: { color: '#ecece9' } },
-        axisLabel: {
-          color: '#71717a',
-          fontFamily: FONT_VI,
-          fontSize: 10.5,
-          formatter: '{value}%',
-        },
+        splitLine: { lineStyle: { color: 'rgba(255,255,255,0.08)' } },
+        axisLabel: { color: '#94a3b8', fontFamily: FONT_VI, fontSize: 10.5, formatter: '{value}%' },
       },
       series: [
         {
-          name: 'Tỷ lệ sạch / kiểm soát',
+          name: 'Sẵn sàng ERP (Tự động)',
           type: 'line',
           smooth: 0.2,
           symbol: 'circle',
-          symbolSize: 6,
-          data: cleanCurve,
-          lineStyle: { width: 2.2, color: '#166534' },
-          itemStyle: { color: '#166534', borderColor: '#ffffff', borderWidth: 2 },
-          label: {
-            show: true,
-            position: 'top',
-            color: '#166534',
-            fontFamily: FONT_VI,
-            fontSize: 10.5,
-            fontWeight: 600,
-            formatter: '{c}%',
-          },
+          symbolSize: 7,
+          data: readyCurve,
+          lineStyle: { width: 2.5, color: '#10b981' },
+          itemStyle: { color: '#10b981', borderColor: '#0b0e14', borderWidth: 2 },
+          label: { show: true, position: 'top', color: '#34d399', fontFamily: FONT_VI, fontSize: 11, fontWeight: 700, formatter: '{c}%' },
           areaStyle: {
             color: new window.echarts.graphic.LinearGradient(0, 0, 0, 1, [
-              { offset: 0, color: 'rgba(22, 101, 52, 0.12)' },
-              { offset: 1, color: 'rgba(22, 101, 52, 0.00)' },
+              { offset: 0, color: 'rgba(16, 185, 129, 0.25)' },
+              { offset: 1, color: 'rgba(16, 185, 129, 0.00)' },
             ]),
           },
         },
         {
-          name: 'Lỗi chưa xử lý',
+          name: 'Giữ lại Exception Hold',
           type: 'line',
           smooth: 0.2,
           symbol: 'circle',
-          symbolSize: 5,
-          data: unresolvedCurve,
-          lineStyle: { width: 1.8, type: 'dashed', color: '#71717a' },
-          itemStyle: { color: '#71717a' },
+          symbolSize: 6,
+          data: holdCurve,
+          lineStyle: { width: 2, type: 'dashed', color: '#f59e0b' },
+          itemStyle: { color: '#f59e0b' },
+          label: { show: true, position: 'bottom', color: '#fbbf24', fontFamily: FONT_VI, fontSize: 10.5, fontWeight: 600, formatter: '{c}%' },
         },
       ],
     };
@@ -161,7 +144,10 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('resize', () => heroChart.resize());
   }
 
-  // 4. Khởi chạy Excel Lab <-> Đồng bộ live Dashboard & Quy trình 5 bước
+  // 4. Initialize Experience Casebook, Excel Lab <-> Dashboard Live Sync, and Pipeline
+  if (typeof window.initExperienceCasebook === 'function') {
+    window.initExperienceCasebook();
+  }
   let dashboardApi = null;
   const excelApi = window.initExcelLab(evaluatedRows => {
     if (dashboardApi) dashboardApi.updateRows(evaluatedRows);
@@ -169,7 +155,7 @@ document.addEventListener('DOMContentLoaded', () => {
   dashboardApi = window.initDashboard(excelApi.getEvaluatedRows());
   window.initDataPipeline();
 
-  // 5. Nút Copy Email
+  // 5. Copy Email
   const copyBtn = document.getElementById('copyEmailBtn');
   if (copyBtn) {
     copyBtn.addEventListener('click', async () => {
@@ -195,57 +181,17 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 6. Hiệu ứng GSAP + ScrollTrigger (tôn trọng prefers-reduced-motion)
-  const counters = document.querySelectorAll('[data-counter]');
-  if (!window.gsap || reducedMotion) {
-    counters.forEach(el => {
-      const suffix = el.dataset.suffix || '';
-      el.textContent = el.dataset.counter + suffix;
-    });
-    return;
-  }
+  // 6. Purposeful GSAP Motion (NEVER hides sections with opacity: 0!)
+  if (window.gsap && !reducedMotion) {
+    const gsap = window.gsap;
+    if (window.ScrollTrigger) gsap.registerPlugin(window.ScrollTrigger);
 
-  const gsap = window.gsap;
-  if (window.ScrollTrigger) gsap.registerPlugin(window.ScrollTrigger);
-
-  const mm = gsap.matchMedia();
-  mm.add('(prefers-reduced-motion: no-preference)', () => {
     gsap.from('.hero-anim', {
-      opacity: 0,
-      y: 18,
-      duration: 0.65,
-      stagger: 0.09,
-      ease: 'power3.out',
-      clearProps: 'transform,opacity',
-    });
-
-    const heroBg = document.querySelector('.hero-grid-bg');
-    if (heroBg && window.ScrollTrigger) {
-      gsap.to(heroBg, {
-        y: 44,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: '.hero',
-          start: 'top top',
-          end: 'bottom top',
-          scrub: true,
-        },
-      });
-    }
-
-    counters.forEach(el => {
-      const target = parseFloat(el.dataset.counter);
-      const decimals = Number(el.dataset.decimals || 0);
-      const suffix = el.dataset.suffix || '';
-      const obj = { val: 0 };
-      gsap.to(obj, {
-        val: target,
-        duration: 1.35,
-        ease: 'power2.out',
-        onUpdate: () => {
-          el.textContent = obj.val.toFixed(decimals) + suffix;
-        },
-      });
+      y: 14,
+      duration: 0.55,
+      stagger: 0.08,
+      ease: 'power2.out',
+      clearProps: 'transform',
     });
 
     if (window.ScrollTrigger) {
@@ -263,5 +209,5 @@ document.addEventListener('DOMContentLoaded', () => {
         });
       });
     }
-  });
+  }
 });

@@ -1,24 +1,29 @@
-# Lê Thị Thanh Mai — Sales Operations & Data Portfolio
+# Lê Thị Thanh Mai — Interactive Sales Operations & Data Control Portfolio
 
-Live site: https://maileac.github.io/mai-sales-ops-portfolio/
+Live website: https://maileac.github.io/mai-sales-ops-portfolio/
 
-An interactive, static-deployable Sales Admin / Data Operations portfolio: two real case studies first, then an Excel + pipeline + dashboard demo that shows the same skills in motion.
+## Architecture & Narrative Structure
 
-## Sections
+Dual-Tone Editorial Narrative built for recruiters and hiring managers in **Sales Operations / Order Processing / Sales Admin / Product Data Operations**:
 
-1. **Hero (`index.html`, `js/main.js`)** — Swiss Editorial light interface, Be Vietnam Pro / JetBrains Mono, one data chart computed live from `OPS_DATA` (not hardcoded), GSAP entrance choreography (respects `prefers-reduced-motion`).
-2. **Kinh nghiệm thực tế / Case Studies (`index.html`)** — Two real jobs (Xometry, Cennos), each with context → problem → how it was actually handled → tools used, written only from verified CV facts, zero invented metrics. Sisan is listed as supporting experience, not a third case study.
-3. **Luồng xử lý 5 bước (`js/pipeline.js`)** — 5-stage executable pipeline (Raw → Clean → Dedupe/Suggest → Reconcile → Report) run on the real sample dataset, with stage diffs and a Play Walkthrough mode. A blank ETA/owner the pipeline suggests is tagged **"cần xác nhận thủ công"** and never silently counted as resolved — the clean/pending/error split is always three real buckets, not a 100% claim.
-4. **Excel Lab (`js/excel-lab.js`, `js/data.js`)** — 3 linked interactive sheets (`PO_Order_Reconciliation`, editable `SKU_Master`, dynamic `Pivot_Summary`): clickable cells with a live formula bar (`XLOOKUP`, variance calc, `COUNTIF` duplicate gate), Trim/Dedupe/Suggest-missing/Clean-all/Reset, search, status filter, live-editable quote prices, CSV export.
-5. **Dashboard (`js/dashboard.js`)** — Apache ECharts, synced live with Excel Lab, Q4 2025 synthetic baseline comparison, channel/status filters, click-to-drill-down, computed insights.
-6. **Contact** — Zalo, email, phone, LinkedIn, GitHub.
+1. **Signature Hero** — Editorial positioning at the intersection of operations, data, and B2B systems, paired with a live ECharts exception-separation signal computed from `OPS_DATA`.
+2. **01 · Professional Experience (`js/experience.js`)** — Interactive timeline & 6-part casebook covering verified roles:
+   - **Xometry** (`12/2024 – 04/2026`, Full-time · Remote): Order Processing & System Support (Salesforce CRM, ERP, direct SAP exposure, SLA tickets, PO discrepancy resolution, English B2B communication).
+   - **Cennos / Wayfair** (`05/2021 – 11/2024`, Full-time · Remote): Product Data Operations (SKU QA, Wayfair Partner Home uploads, large Excel datasets, cleaning, splitting/merging, XLOOKUP & Pivot Tables).
+   - **Sisan** (`02/2022 – 07/2025`, Part-time / Flexible · Hybrid, Hanoi): Supplementary Operations Coordinator experience (contractor/maintenance scheduling, expense & service voucher tracking).
+   - **Học viện Tài chính** (`2018 – 2022`): Bachelor of Accounting foundation.
+3. **02 · Selected Case Studies** — Clearly separates anonymized experience-backed workflows (Xometry & Cennos) from an independent synthetic simulation.
+4. **03 · Excel Lab & Data Quality Inspector (`js/excel-lab.js`)** — 3 linked sheets (`Đối_soát_PO`, editable `SKU_Master`, dynamic `Pivot_Tổng_hợp`), clickable `fx` formula bar, Vietnamese accent-insensitive search, CSV export, and a live DQA Inspector panel.
+5. **04 · Operational Intelligence (`js/pipeline.js`, `js/dashboard.js`)** — 5-step Exception Control Pipeline (`Tiếp nhận thô → Auto-correct → Auto-match → Exception Hold → Báo cáo phân tách`) and live-synced ECharts Dashboard with click-to-drill-down.
+6. **05 · Skills, CV PDF & Contact** — Evidence-based skills matrix, downloadable CV PDF (`assets/CV_Le_Thi_Thanh_Mai_Sales_Support.pdf`), downloadable sample `.xlsx` (`templates/01_Sales_KPI_Performance_Workbook.xlsx`), Zalo & email contact.
 
-## Synthetic Data Notice
+## Operational & Data Honesty Rules
 
-All records in the Excel Lab, Pipeline, Dashboard and the downloadable sample workbook (`templates/01_Sales_KPI_Performance_Workbook.xlsx`) are clearly labeled synthetic demonstration data — zero confidential employer data. The other three workbooks in `templates/` were built as Excel-skill exercises alongside this project; they are kept in the repo as supporting drafts but are **not linked from the live page** so they can't be mistaken for an actual past job function. Verified work history (Xometry, Cennos, Sisan) lives only in the Case Studies section and the CV, and is never mixed with the synthetic dataset above.
+- **Auto-correct vs. Exception Hold:** Only deterministic formatting fixes (`TRIM`, case normalization) and exact duplicate PO removals run automatically. Records missing `ETA_Date`, missing `Owner`, or carrying price/SKU discrepancies remain explicitly in **`Exception Hold`** (`Chờ xác minh`) until manually verified — missing operational dates or owners are never fabricated.
+- **No Fabricated Achievements:** Synthetic datasets (`js/data.js`, `templates/`) are clearly labeled as demonstration data and contain zero confidential employer data or invented performance percentages.
 
 ## Open-Source Libraries & Attribution
 
-- **[Apache ECharts 5.5.1](https://echarts.apache.org/)** — Apache-2.0 License (interactive charts and drill-down visualizations)
-- **[GSAP 3.12.5 & ScrollTrigger](https://gsap.com/)** — Standard GSAP License (scroll reveals, counters, and motion choreography)
-- **Google Fonts** (`Be Vietnam Pro`, `JetBrains Mono`) — SIL Open Font License 1.1
+- **[Apache ECharts 5.5.1](https://echarts.apache.org/)** — Apache-2.0 License
+- **[GSAP 3.12.5 & ScrollTrigger](https://gsap.com/)** — Standard GSAP License
+- **[Be Vietnam Pro & JetBrains Mono](https://fonts.google.com/)** — SIL Open Font License 1.1

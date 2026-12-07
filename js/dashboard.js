@@ -1,15 +1,20 @@
 /**
- * Dashboard Phân tích Vận hành (Apache ECharts — Light Mode, Tiếng Việt)
- * ----------------------------------------------------------------------
- * Đồng bộ trực tiếp 100% từ dữ liệu giả lập của Excel Lab.
- * Hỗ trợ: So sánh cùng kỳ (Q4 2025), lọc Kênh & Trạng thái, bấm cột để drill-down.
+ * Operational Intelligence Dashboard (Dark Editorial ECharts)
+ * ---------------------------------------------------------
+ * 100% derived from live Excel Lab dataset.
+ * NO synthetic Q4/2025 baseline or invented growth % claims.
+ * Strictly separates ERP-Ready orders (Clean + Manually Verified)
+ * from Held Exceptions (Missing ETA/Owner, Price Diff, Unmapped SKU).
  */
 
 window.initDashboard = function initDashboard(initialRows) {
-  const { PRIOR_PERIOD_SUMMARY, normalizeChannel, channelLabel } = window.OPS_DATA;
+  const { normalizeChannel, channelLabel } = window.OPS_DATA;
+
+  const FONT_VI = '"Be Vietnam Pro", system-ui, sans-serif';
 
   const ISSUE_VI = {
-    CLEAN: 'Hợp lệ',
+    CLEAN: 'Sẵn sàng ERP',
+    RESOLVED: 'Đã xác minh',
     PRICE_MISMATCH: 'Lệch đơn giá',
     DUPLICATE_PO: 'Trùng mã PO',
     MISSING_FIELD: 'Thiếu dữ liệu',
@@ -21,7 +26,6 @@ window.initDashboard = function initDashboard(initialRows) {
     sourceRows: initialRows || [],
     channel: 'ALL',
     status: 'ALL',
-    comparePrior: true,
     drillPeriod: null,
     drillIssue: null,
   };
@@ -29,7 +33,6 @@ window.initDashboard = function initDashboard(initialRows) {
   const els = {
     channelSel: document.getElementById('dashChannel'),
     statusSel: document.getElementById('dashStatus'),
-    compareToggle: document.getElementById('dashComparePrior'),
     drillStatus: document.getElementById('dashDrillStatus'),
     kpis: document.getElementById('dashKpis'),
     tableBody: document.getElementById('dashTableBody'),
@@ -38,7 +41,6 @@ window.initDashboard = function initDashboard(initialRows) {
     issueChartDom: document.getElementById('dashIssueChart'),
   };
 
-  const FONT_VI = '"Be Vietnam Pro", system-ui, sans-serif';
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const mainChart = window.echarts ? window.echarts.init(els.mainChartDom) : null;
   const issueChart = window.echarts ? window.echarts.init(els.issueChartDom) : null;
@@ -50,8 +52,10 @@ window.initDashboard = function initDashboard(initialRows) {
       if (state.status !== 'ALL' && r.status !== state.status) return false;
       if (!ignoreDrill && state.drillPeriod && r.period !== state.drillPeriod) return false;
       if (!ignoreDrill && state.drillIssue) {
-        const primary = r.issues.length ? r.issues[0] : 'CLEAN';
-        if (primary !== state.drillIssue) return false;
+        const key = r.status === 'CLEAN'
+          ? 'CLEAN'
+          : (r.status === 'RESOLVED' ? 'RESOLVED' : (r.issues[0] || 'CLEAN'));
+        if (key !== state.drillIssue) return false;
       }
       return true;
     });
@@ -64,38 +68,31 @@ window.initDashboard = function initDashboard(initialRows) {
   function renderKpis(rows) {
     const totalVal = rows.reduce((s, r) => s + r.poTotal, 0);
     const totalOrders = rows.length;
-    const cleanOrders = rows.filter(r => r.status === 'CLEAN').length;
-    const cleanRate = totalOrders ? (cleanOrders / totalOrders) * 100 : 0;
-    const flaggedOrders = totalOrders - cleanOrders;
-    const absVariance = rows.reduce((s, r) => s + (r.variance ? Math.abs(r.variance) : 0), 0);
-
-    const activePeriods = state.drillPeriod ? [state.drillPeriod] : ['2026-01', '2026-02', '2026-03'];
-    const priorVal = activePeriods.reduce((s, p) => s + (PRIOR_PERIOD_SUMMARY[p]?.priorValue || 0), 0);
-    const valDeltaPct = priorVal ? (((totalVal - priorVal) / priorVal) * 100).toFixed(1) : '0.0';
-    const showDelta = state.channel === 'ALL' && state.status === 'ALL' && !state.drillIssue && state.comparePrior;
+    const readyOrders = rows.filter(r => r.status === 'CLEAN' || r.status === 'RESOLVED').length;
+    const readyRate = totalOrders ? (readyOrders / totalOrders) * 100 : 0;
+    const exceptionOrders = rows.filter(r => r.status === 'EXCEPTION').length;
+    const absVariance = rows.filter(r => !r.isManuallyVerified).reduce((s, r) => s + (r.variance ? Math.abs(r.variance) : 0), 0);
 
     els.kpis.innerHTML = `
-      <div class="kpi-tile cyan">
-        <small>Tổng giá trị PO (Mẫu)</small>
+      <div class="kpi-tile">
+        <small>Tổng giá trị lô (Mẫu)</small>
         <strong>${formatMoney(totalVal)}</strong>
-        <span class="kpi-delta ${Number(valDeltaPct) >= 0 ? 'up' : 'down'}">
-          ${showDelta ? `${Number(valDeltaPct) >= 0 ? '+' : ''}${valDeltaPct}% so với kỳ mẫu Q4/2025` : `${totalOrders} đơn hàng giả lập đang lọc`}
-        </span>
+        <span class="kpi-delta">${totalOrders} dòng đơn hàng giả lập</span>
       </div>
-      <div class="kpi-tile emerald">
-        <small>Tỷ lệ đơn hợp lệ</small>
-        <strong>${cleanRate.toFixed(1)}%</strong>
-        <span class="kpi-delta">${cleanOrders}/${totalOrders} đơn đạt đủ điều kiện</span>
+      <div class="kpi-tile">
+        <small>Đủ chuẩn lên ERP</small>
+        <strong style="color:var(--emerald)">${readyRate.toFixed(1)}%</strong>
+        <span class="kpi-delta">${readyOrders}/${totalOrders} đơn sạch hoặc đã xác minh</span>
       </div>
-      <div class="kpi-tile amber">
-        <small>Đơn có cảnh báo</small>
-        <strong>${flaggedOrders}</strong>
-        <span class="kpi-delta">${flaggedOrders ? 'Đang giữ lại trước khi lên ERP' : 'Không còn đơn lỗi nào'}</span>
+      <div class="kpi-tile">
+        <small>Đang treo Exception</small>
+        <strong style="color:${exceptionOrders ? '#fbbf24' : 'var(--emerald)'}">${exceptionOrders}</strong>
+        <span class="kpi-delta">${exceptionOrders ? 'Giữ lại chờ xác minh thủ công' : 'Không còn đơn treo Exception'}</span>
       </div>
-      <div class="kpi-tile rose">
-        <small>Tổng chênh lệch giá</small>
-        <strong>${formatMoney(absVariance)}</strong>
-        <span class="kpi-delta">Tính tự động qua hàm XLOOKUP</span>
+      <div class="kpi-tile">
+        <small>Tổng lệch giá (XLOOKUP)</small>
+        <strong style="color:${absVariance ? '#fb7185' : 'var(--emerald)'}">${formatMoney(absVariance)}</strong>
+        <span class="kpi-delta">Chênh lệch PO vs SKU_Master chưa xử lý</span>
       </div>
     `;
   }
@@ -105,117 +102,104 @@ window.initDashboard = function initDashboard(initialRows) {
     const periods = ['2026-01', '2026-02', '2026-03'];
     const labels = ['Tháng 01/2026', 'Tháng 02/2026', 'Tháng 03/2026'];
 
-    const cleanSeries = periods.map(p =>
-      Number(baseRows.filter(r => r.period === p && r.status === 'CLEAN').reduce((s, r) => s + r.poTotal, 0).toFixed(2))
+    const readySeries = periods.map(p =>
+      Number(baseRows.filter(r => r.period === p && (r.status === 'CLEAN' || r.status === 'RESOLVED')).reduce((s, r) => s + r.poTotal, 0).toFixed(2))
     );
     const holdSeries = periods.map(p =>
-      Number(baseRows.filter(r => r.period === p && r.status !== 'CLEAN').reduce((s, r) => s + r.poTotal, 0).toFixed(2))
+      Number(baseRows.filter(r => r.period === p && r.status !== 'CLEAN' && r.status !== 'RESOLVED').reduce((s, r) => s + r.poTotal, 0).toFixed(2))
     );
-    const priorSeries = periods.map(p => PRIOR_PERIOD_SUMMARY[p].priorValue);
-
-    const series = [
-      {
-        name: 'Đơn hợp lệ ($)',
-        type: 'bar',
-        stack: 'current',
-        barMaxWidth: 44,
-        itemStyle: { color: '#166534', borderRadius: [0, 0, 1, 1] },
-        label: {
-          show: true,
-          position: 'inside',
-          color: '#ffffff',
-          fontFamily: FONT_VI,
-          fontSize: 11,
-          fontWeight: 600,
-          formatter: p => (p.value > 0 ? '$' + Math.round(p.value).toLocaleString('en-US') : ''),
-        },
-        data: cleanSeries,
-      },
-      {
-        name: 'Đơn cần đối soát ($)',
-        type: 'bar',
-        stack: 'current',
-        barMaxWidth: 44,
-        itemStyle: { color: '#d4d4d8', borderRadius: [2, 2, 0, 0] },
-        label: {
-          show: true,
-          position: 'inside',
-          color: '#18181b',
-          fontFamily: FONT_VI,
-          fontSize: 11,
-          fontWeight: 600,
-          formatter: p => (p.value > 0 ? '$' + Math.round(p.value).toLocaleString('en-US') : ''),
-        },
-        data: holdSeries,
-      },
-    ];
-
-    if (state.comparePrior && state.channel === 'ALL' && state.status === 'ALL') {
-      series.push({
-        name: 'Kỳ trước Q4/2025 ($)',
-        type: 'line',
-        smooth: false,
-        symbol: 'circle',
-        symbolSize: 7,
-        lineStyle: { width: 2, type: 'dashed', color: '#18181b' },
-        itemStyle: { color: '#18181b' },
-        data: priorSeries,
-      });
-    }
 
     mainChart.setOption({
       textStyle: { fontFamily: FONT_VI },
       animation: !reducedMotion,
-      animationDuration: 600,
+      animationDuration: 550,
       tooltip: {
         trigger: 'axis',
-        backgroundColor: '#ffffff',
-        borderColor: '#d4d4d8',
-        borderWidth: 1,
-        textStyle: { color: '#111111', fontFamily: FONT_VI, fontSize: 12 },
+        backgroundColor: '#111622',
+        borderColor: 'rgba(255,255,255,0.2)',
+        textStyle: { color: '#f8fafc', fontFamily: FONT_VI, fontSize: 12 },
       },
       legend: {
         bottom: 0,
         itemGap: 18,
-        textStyle: { color: '#52525b', fontFamily: FONT_VI, fontSize: 11.5 },
+        textStyle: { color: '#cbd5e1', fontFamily: FONT_VI, fontSize: 11.5 },
         itemWidth: 12,
         itemHeight: 8,
       },
-      grid: { top: 20, left: 54, right: 16, bottom: 40 },
+      grid: { top: 18, left: 54, right: 16, bottom: 40 },
       xAxis: {
         type: 'category',
         data: labels,
-        axisLine: { lineStyle: { color: '#d4d4d8' } },
+        axisLine: { lineStyle: { color: 'rgba(255,255,255,0.2)' } },
         axisTick: { show: false },
-        axisLabel: { color: '#27272a', fontFamily: FONT_VI, fontSize: 12 },
+        axisLabel: { color: '#cbd5e1', fontFamily: FONT_VI, fontSize: 12 },
       },
       yAxis: {
         type: 'value',
-        splitLine: { lineStyle: { color: '#f4f4f5' } },
+        splitLine: { lineStyle: { color: 'rgba(255,255,255,0.08)' } },
         axisLabel: {
-          color: '#71717a',
+          color: '#94a3b8',
           fontFamily: FONT_VI,
           fontSize: 11,
           formatter: v => '$' + (v / 1000).toFixed(0) + 'k',
         },
       },
-      series,
+      series: [
+        {
+          name: 'Đủ chuẩn lên ERP ($)',
+          type: 'bar',
+          stack: 'current',
+          barMaxWidth: 46,
+          itemStyle: { color: '#10b981', borderRadius: [0, 0, 2, 2] },
+          label: {
+            show: true,
+            position: 'inside',
+            color: '#04130d',
+            fontFamily: FONT_VI,
+            fontSize: 11,
+            fontWeight: 700,
+            formatter: p => (p.value > 0 ? '$' + Math.round(p.value).toLocaleString('en-US') : ''),
+          },
+          data: readySeries,
+        },
+        {
+          name: 'Đang treo / Lỗi ($)',
+          type: 'bar',
+          stack: 'current',
+          barMaxWidth: 46,
+          itemStyle: { color: '#475569', borderRadius: [2, 2, 0, 0] },
+          label: {
+            show: true,
+            position: 'inside',
+            color: '#f8fafc',
+            fontFamily: FONT_VI,
+            fontSize: 11,
+            fontWeight: 600,
+            formatter: p => (p.value > 0 ? '$' + Math.round(p.value).toLocaleString('en-US') : ''),
+          },
+          data: holdSeries,
+        },
+      ],
     }, true);
   }
 
   function renderIssueChart(baseRows) {
     if (!issueChart) return;
     const buckets = [
-      { key: 'CLEAN', label: 'Hợp lệ', color: '#166534' },
-      { key: 'PRICE_MISMATCH', label: 'Lệch đơn giá', color: '#b91c1c' },
-      { key: 'DUPLICATE_PO', label: 'Trùng mã PO', color: '#27272a' },
-      { key: 'MISSING_FIELD', label: 'Thiếu dữ liệu', color: '#52525b' },
-      { key: 'FORMAT_NOISE', label: 'Lỗi định dạng', color: '#71717a' },
-      { key: 'SKU_NOT_FOUND', label: 'Thiếu mã SKU', color: '#a1a1aa' },
+      { key: 'CLEAN', label: 'Sẵn sàng ERP', color: '#10b981' },
+      { key: 'RESOLVED', label: 'Đã xác minh', color: '#34d399' },
+      { key: 'PRICE_MISMATCH', label: 'Lệch đơn giá', color: '#f43f5e' },
+      { key: 'MISSING_FIELD', label: 'Thiếu dữ liệu', color: '#f59e0b' },
+      { key: 'DUPLICATE_PO', label: 'Trùng mã PO', color: '#94a3b8' },
+      { key: 'FORMAT_NOISE', label: 'Lỗi định dạng', color: '#64748b' },
+      { key: 'SKU_NOT_FOUND', label: 'Thiếu mã SKU', color: '#475569' },
     ];
 
     const counts = buckets.map(b => {
-      const n = baseRows.filter(r => (r.issues.length ? r.issues[0] : 'CLEAN') === b.key).length;
+      const n = baseRows.filter(r => {
+        const key = r.status === 'CLEAN' ? 'CLEAN' : (r.status === 'RESOLVED' ? 'RESOLVED' : (r.issues[0] || 'CLEAN'));
+        return key === b.key;
+      }).length;
       return { ...b, value: n };
     }).filter(b => b.value > 0);
 
@@ -226,17 +210,16 @@ window.initDashboard = function initDashboard(initialRows) {
       tooltip: {
         trigger: 'axis',
         axisPointer: { type: 'shadow' },
-        backgroundColor: '#ffffff',
-        borderColor: '#d4d4d8',
-        borderWidth: 1,
-        textStyle: { color: '#111111', fontFamily: FONT_VI, fontSize: 12 },
+        backgroundColor: '#111622',
+        borderColor: 'rgba(255,255,255,0.2)',
+        textStyle: { color: '#f8fafc', fontFamily: FONT_VI, fontSize: 12 },
       },
-      grid: { top: 12, left: 108, right: 32, bottom: 24 },
+      grid: { top: 12, left: 114, right: 32, bottom: 24 },
       xAxis: {
         type: 'value',
         minInterval: 1,
-        splitLine: { lineStyle: { color: '#f4f4f5' } },
-        axisLabel: { color: '#71717a', fontFamily: FONT_VI, fontSize: 11 },
+        splitLine: { lineStyle: { color: 'rgba(255,255,255,0.08)' } },
+        axisLabel: { color: '#94a3b8', fontFamily: FONT_VI, fontSize: 11 },
       },
       yAxis: {
         type: 'category',
@@ -244,7 +227,7 @@ window.initDashboard = function initDashboard(initialRows) {
         data: counts.map(c => c.label),
         axisLine: { show: false },
         axisTick: { show: false },
-        axisLabel: { color: '#27272a', fontFamily: FONT_VI, fontSize: 12 },
+        axisLabel: { color: '#cbd5e1', fontFamily: FONT_VI, fontSize: 12 },
       },
       series: [{
         name: 'Số đơn',
@@ -253,7 +236,7 @@ window.initDashboard = function initDashboard(initialRows) {
         label: {
           show: true,
           position: 'right',
-          color: '#111111',
+          color: '#f8fafc',
           fontFamily: FONT_VI,
           fontSize: 11.5,
           fontWeight: 600,
@@ -273,11 +256,11 @@ window.initDashboard = function initDashboard(initialRows) {
       chips.push(`<span class="drill-pill">Đang lọc tháng: ${state.drillPeriod} <button type="button" class="drill-clear" data-clear="period" aria-label="Bỏ lọc tháng">×</button></span>`);
     }
     if (state.drillIssue) {
-      chips.push(`<span class="drill-pill">Đang lọc lỗi: ${ISSUE_VI[state.drillIssue] || state.drillIssue} <button type="button" class="drill-clear" data-clear="issue" aria-label="Bỏ lọc nhóm lỗi">×</button></span>`);
+      chips.push(`<span class="drill-pill">Nhóm: ${ISSUE_VI[state.drillIssue] || state.drillIssue} <button type="button" class="drill-clear" data-clear="issue" aria-label="Bỏ lọc nhóm">×</button></span>`);
     }
     els.drillStatus.innerHTML = chips.length
       ? chips.join(' ')
-      : '<span class="mono" style="font-size:11.5px;color:var(--ink-3)">Mẹo: Bấm trực tiếp vào cột biểu đồ để xem chi tiết đơn hàng bên dưới</span>';
+      : '<span style="font-size:12px;color:var(--dark-ink-2)">Mẹo: Bấm thẳng vào cột biểu đồ để xem các đơn tương ứng</span>';
 
     els.drillStatus.querySelectorAll('.drill-clear').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -288,8 +271,10 @@ window.initDashboard = function initDashboard(initialRows) {
     });
 
     els.tableBody.innerHTML = rows.slice(0, 10).map(r => {
-      const chipCls = r.status === 'CLEAN' ? 'clean' : (r.status === 'WARNING' ? 'warn' : 'err');
-      const key = r.issues.length ? r.issues[0] : 'CLEAN';
+      const chipCls = r.status === 'CLEAN' || r.status === 'RESOLVED' ? 'clean' : (r.status === 'EXCEPTION' ? 'err' : 'warn');
+      const label = r.status === 'CLEAN'
+        ? 'Sẵn sàng ERP'
+        : (r.status === 'RESOLVED' ? 'Đã xác minh' : (ISSUE_VI[r.issues[0]] || r.issues[0]));
       const varTxt = r.variance === null
         ? 'LỖI_SKU'
         : (Math.abs(r.variance) < 0.01 ? '$0.00' : `${r.variance > 0 ? '+' : '-'}$${Math.abs(r.variance).toFixed(2)}`);
@@ -299,15 +284,15 @@ window.initDashboard = function initDashboard(initialRows) {
           <td class="mono">${r.period}</td>
           <td>${r.account}</td>
           <td>${channelLabel(r.channel)}</td>
-          <td class="mono" style="text-align:right">$${r.poTotal.toLocaleString('en-US', { minimumFractionDigits: 2 })}</td>
-          <td class="mono" style="text-align:right;color:${r.isPriceDiff || r.isSkuMissing ? '#be123c' : '#64748b'};font-weight:${r.isPriceDiff ? 600 : 400}">${varTxt}</td>
-          <td><span class="status-chip ${chipCls}">${ISSUE_VI[key] || key}</span></td>
+          <td class="num">$${r.poTotal.toLocaleString('en-US', { minimumFractionDigits: 2 })}</td>
+          <td class="num" style="color:${(r.isPriceDiff || r.isSkuMissing) && !r.isManuallyVerified ? '#fb7185' : 'var(--dark-ink-2)'}">${varTxt}</td>
+          <td><span class="status-chip ${chipCls}">${label}</span></td>
         </tr>
       `;
-    }).join('') || '<tr><td colspan="7" style="text-align:center;padding:18px;color:var(--ink-3)">Không có đơn hàng nào khớp bộ lọc đang chọn.</td></tr>';
+    }).join('') || '<tr><td colspan="7" style="text-align:center;padding:18px;color:var(--dark-ink-2)">Không có đơn hàng nào khớp bộ lọc.</td></tr>';
 
     const total = rows.length;
-    const priceDiffRows = rows.filter(r => r.isPriceDiff);
+    const priceDiffRows = rows.filter(r => r.isPriceDiff && !r.isManuallyVerified);
     const largestVarRow = [...priceDiffRows].sort((a, b) => Math.abs(b.variance) - Math.abs(a.variance))[0];
     const channelTotals = new Map();
     rows.forEach(r => {
@@ -315,17 +300,17 @@ window.initDashboard = function initDashboard(initialRows) {
       channelTotals.set(ch, (channelTotals.get(ch) || 0) + r.poTotal);
     });
     const topCh = Array.from(channelTotals.entries()).sort((a, b) => b[1] - a[1])[0];
-    const avgSla = total ? (rows.reduce((s, r) => s + r.slaHours, 0) / total).toFixed(1) : '0.0';
+    const missingRows = rows.filter(r => r.isMissing && !r.isManuallyVerified).length;
 
     els.insights.innerHTML = [
       topCh
-        ? `<li><strong>Kênh đóng góp lớn nhất:</strong> ${channelLabel(topCh[0])} chiếm <span class="mono">${formatMoney(topCh[1])}</span> trong nhóm đơn đang lọc.</li>`
-        : '<li><strong>Chưa có dữ liệu lọc:</strong> Bỏ bộ lọc để xem lại tổng hợp theo kênh bán.</li>',
+        ? `<li><strong>Kênh tỷ trọng cao nhất:</strong> ${channelLabel(topCh[0])} đạt <span class="mono">${formatMoney(topCh[1])}</span> trong nhóm đơn đang xem.</li>`
+        : '<li><strong>Chưa có dữ liệu:</strong> Bỏ bộ lọc để xem lại tổng hợp.</li>',
       largestVarRow
-        ? `<li><strong>Đơn lệch giá lớn nhất:</strong> <span class="mono">${largestVarRow.po}</span> (${largestVarRow.sku}) chênh <span class="mono">${largestVarRow.variance > 0 ? '+' : '-'}$${Math.abs(largestVarRow.variance).toFixed(2)}</span> so với đơn giá chuẩn trên SKU_Master.</li>`
-        : '<li><strong>Độ khớp đơn giá:</strong> Không phát hiện đơn hàng nào bị lệch đơn giá trong bộ lọc hiện tại.</li>',
-      `<li><strong>Thời gian xử lý SLA (Mẫu):</strong> Trung bình <span class="mono">${avgSla} giờ/đơn</span> (${rows.filter(r => r.slaHours > 10).length} đơn vượt ngưỡng 10 giờ cần ưu tiên).</li>`,
-      `<li><strong>Đồng bộ trực tiếp với Excel Lab:</strong> Thử bấm <em>Làm sạch toàn bộ</em> hoặc sửa đơn giá ở phần <strong>Excel Lab</strong> phía trên — toàn bộ biểu đồ ở đây sẽ cập nhật ngay lập tức.</li>`,
+        ? `<li><strong>Chênh lệch giá lớn nhất:</strong> <span class="mono">${largestVarRow.po}</span> (${largestVarRow.sku}) lệch <span class="mono">${largestVarRow.variance > 0 ? '+' : '-'}$${Math.abs(largestVarRow.variance).toFixed(2)}</span> so với giá chuẩn trên SKU_Master.</li>`
+        : '<li><strong>Đối chiếu đơn giá:</strong> Không còn đơn nào bị lệch đơn giá trong bộ lọc này.</li>',
+      `<li><strong>Đơn thiếu trường bắt buộc:</strong> Hiện còn <span class="mono">${missingRows}</span> đơn thiếu Ngày giao hoặc Phụ trách đang giữ ở <em>Exception Hold</em>.</li>`,
+      '<li><strong>Đồng bộ với Excel Lab:</strong> Khi bạn bấm <em>Chuẩn hóa</em> hoặc <em>Xác minh dòng đang chọn</em> ở phần 03, các con số trên Dashboard tự động cập nhật theo.</li>',
     ].join('');
   }
 
@@ -357,20 +342,8 @@ window.initDashboard = function initDashboard(initialRows) {
     });
   }
 
-  els.channelSel.addEventListener('change', e => {
-    state.channel = e.target.value;
-    render();
-  });
-
-  els.statusSel.addEventListener('change', e => {
-    state.status = e.target.value;
-    render();
-  });
-
-  els.compareToggle.addEventListener('change', e => {
-    state.comparePrior = e.target.checked;
-    render();
-  });
+  els.channelSel.addEventListener('change', e => { state.channel = e.target.value; render(); });
+  els.statusSel.addEventListener('change', e => { state.status = e.target.value; render(); });
 
   window.addEventListener('resize', () => {
     mainChart && mainChart.resize();
