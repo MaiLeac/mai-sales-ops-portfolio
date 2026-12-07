@@ -1013,8 +1013,24 @@ button, input, select { font: inherit; color: inherit; }
   grid-template-columns: repeat(3, minmax(0, 1fr));
   border: 1px solid var(--light-line-strong);
   background: var(--light-1);
+  margin-bottom: 24px;
+}
+
+.how-strip {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  border: 1px solid var(--light-line-strong);
+  background: var(--light-2);
   margin-bottom: 40px;
 }
+.how-step {
+  padding: 14px 16px;
+  border-right: 1px solid var(--light-line);
+}
+.how-step:last-child { border-right: 0; }
+.how-step small { display: block; font-family: var(--font-mono); font-size: 10.5px; color: var(--emerald-dark); font-weight: 700; margin-bottom: 3px; }
+.how-step strong { display: block; font-size: 13.5px; color: var(--light-ink-0); }
+.how-step span { font-size: 12px; color: var(--light-ink-2); }
 
 .skill-cell {
   padding: 24px 26px;
@@ -1096,9 +1112,9 @@ footer {
   .nav-toggle { display: inline-flex; align-items: center; gap: 6px; }
   .sheet-tabs { max-width: 100%; overflow-x: auto; }
   .tag-badge { white-space: normal; }
-  .hero-index-grid, .dash-kpis, .skills-matrix, .pipeline-stepper, .pipe-diff-bar { grid-template-columns: 1fr; }
-  .hero-index-item, .kpi-tile, .diff-stat, .signal-cell, .skill-cell { border-right: 0; border-bottom: 1px solid var(--dark-line); margin-right: 0; }
-  .skill-cell { border-bottom-color: var(--light-line); }
+  .hero-index-grid, .dash-kpis, .skills-matrix, .how-strip, .pipeline-stepper, .pipe-diff-bar { grid-template-columns: 1fr; }
+  .hero-index-item, .kpi-tile, .diff-stat, .signal-cell, .skill-cell, .how-step { border-right: 0; border-bottom: 1px solid var(--dark-line); margin-right: 0; }
+  .skill-cell, .how-step { border-bottom-color: var(--light-line); }
   .formula-bar { grid-template-columns: 56px 28px 1fr; }
   .formula-hint { display: none; }
   .lab-input { width: 100%; }
