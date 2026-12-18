@@ -1072,6 +1072,57 @@ footer {
 
 .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
 
+/* Wayfair Catalog Cleaning Showcase */
+.wayfair-lab { margin-top: 28px; scroll-margin-top: calc(var(--topbar-h) + 20px); }
+.wf-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 14px;
+  padding: 18px 20px 14px;
+  background: var(--light-1);
+  border-bottom: 1px solid var(--light-line);
+}
+.wf-kicker {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--emerald-dark);
+  margin-bottom: 4px;
+}
+.wf-head h3 { margin: 0; font-size: 17px; font-weight: 700; color: var(--light-ink-0); }
+.wf-kpis { display: flex; flex-wrap: wrap; gap: 8px; }
+.wf-kpi {
+  padding: 4px 10px;
+  border: 1px solid var(--light-line-strong);
+  border-radius: var(--radius);
+  background: var(--light-0);
+  font-size: 12px;
+  color: var(--light-ink-1);
+  font-variant-numeric: tabular-nums;
+}
+.wf-kpi.ok { background: var(--emerald-soft); border-color: var(--emerald-border); color: var(--emerald-dark); }
+.wf-kpi.warn { background: var(--amber-soft); border-color: var(--amber-border); color: #92400e; }
+.wf-kpi.err { background: var(--rose-soft); border-color: var(--rose-border); color: var(--rose); }
+.wf-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px 20px;
+  background: var(--light-0);
+  border-bottom: 1px solid var(--light-line);
+}
+.wf-summary {
+  padding: 10px 20px;
+  background: var(--light-1);
+  border-bottom: 1px solid var(--light-line);
+  font-size: 13px;
+  color: var(--light-ink-1);
+}
+.wf-table { min-width: 860px; }
+
 /* Grid overflow safeguards */
 .hero-grid > *, .exp-layout > *, .case-row > *, .excel-workbench > *, .pipeline-workspace > *, .dash-charts > *, .dash-bottom > *, .contact-grid > *, .excel-shell, .chart-panel, .dark-panel, .pipe-output { min-width: 0; }
 

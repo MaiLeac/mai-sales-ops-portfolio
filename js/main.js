@@ -148,6 +148,9 @@ document.addEventListener('DOMContentLoaded', () => {
   if (typeof window.initExperienceCasebook === 'function') {
     window.initExperienceCasebook();
   }
+  if (typeof window.initWayfairLab === 'function') {
+    window.initWayfairLab();
+  }
   let dashboardApi = null;
   const excelApi = window.initExcelLab(evaluatedRows => {
     if (dashboardApi) dashboardApi.updateRows(evaluatedRows);
