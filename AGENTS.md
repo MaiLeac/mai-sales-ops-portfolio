@@ -7,7 +7,8 @@
 - Đầu phiên chạy `git pull --ff-only origin main`; xong việc và qua kiểm tra thì `git push origin main`.
 
 ## Quy tắc cốt lõi
-- **Tìm hàng có sẵn trước khi tự viết:** tìm thư viện/mẫu có sẵn (GitHub, npm, PyPI) trước khi tự viết mới; ghi 1–2 dòng kết quả tìm vào commit message.
+- **Tìm vàng.** So diff thật với Excel Lab, ghi trong commit cơ chế dùng/bỏ. Thử cùng SKU, sau 5 giây người xem có chỉ đúng thay đổi và lý do giữ Exception Hold không? Chưa thử với người thì ghi rõ.
+UI sản phẩm mới → `design-director` phối hợp `research-first-uiux` và `taste-skill` trên cùng bản thử. So diff trên điện thoại khi tắt motion.
 - **Trung thực dữ liệu:** không bịa thành tích hay số liệu; giữ nguyên tách biệt `Auto-correct` vs `Exception Hold` trong `js/data.js` và `js/excel-lab.js`.
 - **Tài nguyên & Mockup:** tài nguyên sản phẩm lưu vào `assets/` hoặc `templates/`; mockup/screenshot đối chiếu lưu vào `design/`. Không để kẹt ở Desktop hay thư mục tạm.
 - **Tiết kiệm token:** chỉ đọc file cần sửa; khi đổi lệnh kiểm tra hoặc đường dẫn chuẩn, cập nhật đồng bộ `AGENTS.md` và `README.md` trong cùng commit.
