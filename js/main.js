@@ -87,10 +87,10 @@ document.addEventListener('DOMContentLoaded', () => {
       },
       legend: {
         bottom: 0,
-        itemGap: 16,
-        textStyle: { color: '#94a3b8', fontFamily: FONT_VI, fontSize: 11 },
+        itemGap: 12,
+        textStyle: { color: '#94a3b8', fontFamily: FONT_VI, fontSize: 10.5 },
       },
-      grid: { top: 24, left: 44, right: 34, bottom: 42 },
+      grid: { top: 24, left: 42, right: 44, bottom: 58 },
       xAxis: {
         type: 'category',
         boundaryGap: false,

@@ -2,6 +2,8 @@
 
 Live website: https://maileac.github.io/mai-sales-ops-portfolio/
 
+> **Agent & Repo Rules:** See [AGENTS.md](AGENTS.md) for workspace paths, asset rules, and verification checks.
+
 ## Architecture & Narrative Structure
 
 Dual-Tone Editorial Narrative built for recruiters across **Business / Sales Operations, Data & Finance Analysis, QA / Testing, and AI-Assisted Workflows**:
